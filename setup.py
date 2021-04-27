@@ -11,3 +11,5 @@ class Ball:
     def radius():
         r = 10
         return r
+    def prop3():
+        pass
