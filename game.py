@@ -16,8 +16,11 @@ def play():
     while not done:
        
         for event in pygame.event.get():
-            pygame.draw.rect(screen,(0,175,0),[0,0,1920,1080])
-            pygame.draw.rect(screen,(0,0,0),[20,20,10,1051.712])
+            pygame.draw.rect(screen2,(0,175,0),[0,0,1920,1080])
+            pygame.draw.rect(screen2,(0,0,0),[30,30,10,1027]) #Right
+            pygame.draw.rect(screen2,(0,0,0),[30,1050,1867,10]) #lower
+            pygame.draw.rect(screen2,(0,0,0),[30,30,1867,10]) #Upper
+            pygame.draw.rect(screen2,(0,0,0),[1890,30,10,1027]) #Left
             pygame.draw.circle(screen,Ball.colour(),(960,540),Ball.radius())
             if(event.type == pygame.QUIT):
                 done = True
