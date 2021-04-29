@@ -1,4 +1,3 @@
-#balcham
 import pygame
 from setup import Ball
 import time
