@@ -1,4 +1,6 @@
+
 #Sathya did this
+#balcham
 import pygame
 from setup import Ball
 import time
@@ -49,7 +51,7 @@ def play():
                 else:
                     t2 = time.time() # => count = 1,3,5,7,.....
                     T = t2 - t1
-                    u,a = Ball.move(T)
+                    Ball.move(T)
                     i = 0
                    
                     while(u>0):
@@ -62,6 +64,7 @@ def play():
                                 balls.remove(ball)
 
                         u -= a
+                        print(balls)
                         
                     count += 1
 
