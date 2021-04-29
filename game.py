@@ -1,6 +1,9 @@
 import pygame
 from setup import Ball
 import time
+
+balls=[]
+
 pygame.init()
 screen = pygame.display.set_mode()
 pygame.display.toggle_fullscreen()
@@ -16,14 +19,23 @@ def plot(ball,screen2):
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
     pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Left
     pygame.draw.circle(screen2,Ball.colour(),(ball.x,ball.y),Ball.radius())
+    pygame.draw.circle(screen2,(0,0,0),(1770,540),20)
     pygame.display.update()
 
 def play():
     screen2 = pygame.display.set_mode()
+
     pygame.display.toggle_fullscreen()
+
     pygame.display.set_caption("MiniGolf!")
+
     done = False
-    ball = pygame.Rect(960, 540, 20, 20)
+
+    ball = pygame.Rect(150, 540, 20, 20)
+    balls.append(ball)
+
+    hole=pygame.Rect(1750,540,30,30)
+
     count = 0
    
     while not done:
@@ -41,9 +53,13 @@ def play():
                    
                     while(u>0):
                        
-                        ball.x += u-(a/2)
+                        ball.x += u//6
                         plot(ball, screen2)
-                        i+=u-(a/2)
+                        i+=u//6
+                        if ball.x-5>hole.x-10:
+                            if ball.x+5<hole.x-10:
+                                balls.remove(ball)
+
                         u -= a
                         
                     count += 1

@@ -2,7 +2,7 @@ import pygame
 class Ball:
     def move(T):
         if(T>0 and T<1):
-            u,a = 15,0.5
+            u,a = 25,0.1
             return u,a
     def prop2():
         pass
