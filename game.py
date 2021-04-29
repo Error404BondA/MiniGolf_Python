@@ -11,12 +11,13 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 
 def plot(ball,screen2):
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1027])  # Right
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1867, 10])  # lower
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1867, 10])  # Upper
-    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1027])  # Left
+    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Right
+    pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # lower
+    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
+    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Left
     pygame.draw.circle(screen2,Ball.colour(),(ball.x,ball.y),Ball.radius())
     pygame.display.update()
+
 def play():
     screen2 = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -29,20 +30,20 @@ def play():
         for event in pygame.event.get():
 
             if event.type == pygame.MOUSEBUTTONDOWN:
-                if(count == 0 or count%2 == 0):
+                if(count%2 == 0): # => count = 0,2,4,6,8....
                     t1 = time.time()
                     count += 1
                 else:
-                    t2 = time.time()
+                    t2 = time.time() # => count = 1,3,5,7,.....
                     T = t2 - t1
                     u,a = Ball.move(T)
+                    i = 0
                    
                     while(u>0):
-                        i = 0
-                        while(i<u):
-                            ball.x += 1
-                            plot(ball, screen2)
-                            i+=1
+                       
+                        ball.x += u-(a/2)
+                        plot(ball, screen2)
+                        i+=u-(a/2)
                         u -= a
                         
                     count += 1
@@ -66,6 +67,9 @@ while not done:
         if(895<=mouse[0]<=1000 and 590<=mouse[1]<=650):
             if(event.type == pygame.MOUSEBUTTONDOWN):
                 done = True
+        if(event.type == pygame.QUIT):
+            done = True
+
     mouse = pygame.mouse.get_pos()
     if(900 <= mouse[0] <= 949 and 530 <= mouse[1] <= 579):
         text11 = smallfont.render("< Play >", True, (255, 0, 0))
@@ -73,9 +77,5 @@ while not done:
     if(895 <= mouse[0] <= 1000 and 590 <= mouse[1] <= 650):
         text22 = smallfont.render("< Close >", True, (255, 0, 0))
         screen.blit(text22, (895, 590))
-                
-        if(event.type == pygame.QUIT):
-            done = True
-    
         
     pygame.display.flip()
