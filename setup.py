@@ -1,6 +1,4 @@
 import pygame
-#hello everyone
-#hello everyone again
 class Ball:
     def move(T):
         if(T>0 and T<1):
