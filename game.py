@@ -67,58 +67,57 @@ def play():
                 theta = v/150
                 cos = math.cos(theta)
                 sin = math.sin(theta)
-                while(balls.count(ball) != 0):
-                    ph = ball.x+150
-                    pk = ball.y
-                    count2 = 0
-                    while((event.type == pygame.KEYDOWN) and (event.key == pygame.K_d)):
-                        if(count2 == 0):
-                            ph -= v*sin
-                            pk += v*cos
-                            plot(ball,screen2,lineplot = True,h = ph, k = pk)
-                            theta += v/150
-                            cos = math.cos(theta)
-                            sin = math.sin(theta)
-                            for event1 in pygame.event.get():
-                                if(event1.type == pygame.KEYDOWN and event.key == pygame.K_d):
-                                    count2 += 1
-                                    endph = ph
-                                    endpk = pk
-                                    plot(ball, screen2, lineplot=True,h=endph, k=endpk)
-                                    break
-                                if(event1.type == pygame.QUIT):
-                                    pygame.quit()
-                                    break
-                        elif(count2 == 1):
-                            for event1 in pygame.event.get():
-                                if event1.type == pygame.MOUSEBUTTONDOWN:
-                                    if(count % 2 == 0):  # => count = 0,2,4,6,8....
-                                        t1 = time.time()
-                                        count += 1
-                                    else:
-                                        t2 = time.time()  # => count = 1,3,5,7,.....
-                                        T = t2 - t1
-                                        u, a = Ball.move(T)
-                                        i = 0
+                ph = ball.x+150
+                pk = ball.y
+                count2 = 0
+                while((event.type == pygame.KEYDOWN) and (event.key == pygame.K_d)):
+                    if(count2 == 0):
+                        ph -= v*sin
+                        pk += v*cos
+                        plot(ball,screen2,lineplot = True,h = ph, k = pk)
+                        theta += v/150
+                        cos = math.cos(theta)
+                        sin = math.sin(theta)
+                        for event1 in pygame.event.get():
+                            if(event1.type == pygame.KEYDOWN and event.key == pygame.K_d):
+                                count2 += 1
+                                endph = ph
+                                endpk = pk
+                                plot(ball, screen2, lineplot=True,h=endph, k=endpk)
+                                break
+                            if(event1.type == pygame.QUIT):
+                                pygame.quit()
+                                break
+                    elif(count2 == 1):
+                        for event1 in pygame.event.get():
+                            if event1.type == pygame.MOUSEBUTTONDOWN:
+                                if(count % 2 == 0):  # => count = 0,2,4,6,8....
+                                    t1 = time.time()
+                                    count += 1
+                                else:
+                                    t2 = time.time()  # => count = 1,3,5,7,.....
+                                    T = t2 - t1
+                                    u, a = Ball.move(T)
+                                    i = 0
 
-                                        while(u > 0):
+                                    while(u > 0):
 
-                                            ball.x += u//6
-                                            plot(ball, screen2, lineplot=False, h=endph, k=endpk)
-                                            i += u//6
-                                            if ball.x-5 > hole.x-10:
-                                                if ball.x+5 < hole.x-10:
-                                                    balls.remove(ball)
+                                        ball.x += u//6
+                                        plot(ball, screen2, lineplot=False, h=endph, k=endpk)
+                                        i += u//6
+                                        if ball.x-5 > hole.x-10:
+                                            if ball.x+5 < hole.x-10:
+                                                balls.remove(ball)
 
-                                            u -= a
+                                        u -= a
 
-                                        count += 1
-                                        count2+=1
-                                if(event1.type == pygame.QUIT):
-                                    pygame.quit()
-                                    break
-                        else:
-                            break
+                                    count += 1
+                                    count2+=1
+                            if(event1.type == pygame.QUIT):
+                                pygame.quit()
+                                break
+                    else:
+                        break
                
             if(event.type == pygame.QUIT):
                 done = True
