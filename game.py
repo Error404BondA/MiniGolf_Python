@@ -48,7 +48,7 @@ def play():
                 else:
                     t2 = time.time() # => count = 1,3,5,7,.....
                     T = t2 - t1
-                    Ball.move(T)
+                    u,a=Ball.move(T)
                     i = 0
                    
                     while(u>0):
