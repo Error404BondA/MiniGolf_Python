@@ -79,7 +79,7 @@ def play():
                         cos = math.cos(theta)
                         sin = math.sin(theta)
                         for event1 in pygame.event.get():
-                            if(event1.type == pygame.KEYDOWN and event.key == pygame.K_d):
+                            if(event1.type == pygame.KEYDOWN and event1.key == pygame.K_d):
                                 count2 += 1
                                 endph = ph
                                 endpk = pk
@@ -102,9 +102,12 @@ def play():
                                     i = 0
 
                                     while(u > 0):
-
-                                        ball.x += (u-(a/2))*(math.cos(endtheta))
-                                        ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        if(endtheta <= math.pi/2):
+                                            ball.x += (u-(a/2))*(math.cos(endtheta))
+                                            ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        else:
+                                            ball.x -= (u-(a/2))*(math.cos(endtheta))
+                                            ball.y -= (u-(a/2))*(math.sin(endtheta))
                                         plot(ball, screen2, lineplot=False, h=endph, k=endpk)
                                         i += u - a/2
                                         if ball.x-5 > hole.x-10:
@@ -129,7 +132,7 @@ def play():
                         cos = math.cos(theta)
                         sin = math.sin(theta)
                         for event1 in pygame.event.get():
-                            if(event1.type == pygame.KEYDOWN and event.key == pygame.K_a):
+                            if(event1.type == pygame.KEYDOWN and event1.key == pygame.K_a):
                                 count2 += 1
                                 endph = ph
                                 endpk = pk
@@ -153,9 +156,12 @@ def play():
                                     i = 0
 
                                     while(u > 0):
-
-                                        ball.x += (u-(a/2))*(math.cos(endtheta))
-                                        ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        if(endtheta <= math.pi/2):
+                                            ball.x += (u-(a/2))*(math.cos(endtheta))
+                                            ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        else:
+                                            ball.x -= (u-(a/2))*(math.cos(endtheta))
+                                            ball.y -= (u-(a/2))*(math.sin(endtheta))
                                         plot(ball, screen2, lineplot=False,h=endph, k=endpk)
                                         i += u - a/2
                                         if ball.x-5 > hole.x-10:
