@@ -79,7 +79,7 @@ def play():
                         cos = math.cos(theta)
                         sin = math.sin(theta)
                         for event1 in pygame.event.get():
-                            if(event1.type == pygame.KEYDOWN and event.key == pygame.K_d):
+                            if(event1.type == pygame.KEYDOWN and event1.key == pygame.K_d):
                                 count2 += 1
                                 endph = ph
                                 endpk = pk
@@ -132,7 +132,7 @@ def play():
                         cos = math.cos(theta)
                         sin = math.sin(theta)
                         for event1 in pygame.event.get():
-                            if(event1.type == pygame.KEYDOWN and event.key == pygame.K_a):
+                            if(event1.type == pygame.KEYDOWN and event1.key == pygame.K_a):
                                 count2 += 1
                                 endph = ph
                                 endpk = pk
