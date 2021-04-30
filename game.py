@@ -102,9 +102,12 @@ def play():
                                     i = 0
 
                                     while(u > 0):
-
-                                        ball.x += (u-(a/2))*(math.cos(endtheta))
-                                        ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        if(endtheta <= math.pi/2):
+                                            ball.x += (u-(a/2))*(math.cos(endtheta))
+                                            ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        else:
+                                            ball.x -= (u-(a/2))*(math.cos(endtheta))
+                                            ball.y -= (u-(a/2))*(math.sin(endtheta))
                                         plot(ball, screen2, lineplot=False, h=endph, k=endpk)
                                         i += u - a/2
                                         if ball.x-5 > hole.x-10:
@@ -153,9 +156,12 @@ def play():
                                     i = 0
 
                                     while(u > 0):
-
-                                        ball.x += (u-(a/2))*(math.cos(endtheta))
-                                        ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        if(endtheta <= math.pi/2):
+                                            ball.x += (u-(a/2))*(math.cos(endtheta))
+                                            ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        else:
+                                            ball.x -= (u-(a/2))*(math.cos(endtheta))
+                                            ball.y -= (u-(a/2))*(math.sin(endtheta))
                                         plot(ball, screen2, lineplot=False,h=endph, k=endpk)
                                         i += u - a/2
                                         if ball.x-5 > hole.x-10:
