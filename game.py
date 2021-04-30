@@ -84,6 +84,7 @@ def play():
                                 endph = ph
                                 endpk = pk
                                 plot(ball, screen2, lineplot=True,h=endph, k=endpk)
+                                endtheta = math.atan((endpk - ball.y)/(endph-ball.x))
                                 break
                             if(event1.type == pygame.QUIT):
                                 pygame.quit()
@@ -102,9 +103,10 @@ def play():
 
                                     while(u > 0):
 
-                                        ball.x += u//6
+                                        ball.x += (u-(a/2))*(math.cos(endtheta))
+                                        ball.y += (u-(a/2))*(math.sin(endtheta))
                                         plot(ball, screen2, lineplot=False, h=endph, k=endpk)
-                                        i += u//6
+                                        i += u - a/2
                                         if ball.x-5 > hole.x-10:
                                             if ball.x+5 < hole.x-10:
                                                 balls.remove(ball)
@@ -132,6 +134,7 @@ def play():
                                 endph = ph
                                 endpk = pk
                                 plot(ball, screen2, lineplot=True,h=endph, k=endpk)
+                                endtheta = math.atan((endpk-ball.y)/(endph-ball.x))
                                 break
                             if(event1.type == pygame.QUIT):
                                 pygame.quit()
@@ -151,10 +154,10 @@ def play():
 
                                     while(u > 0):
 
-                                        ball.x += u//6
-                                        plot(ball, screen2, lineplot=False,
-                                             h=endph, k=endpk)
-                                        i += u//6
+                                        ball.x += (u-(a/2))*(math.cos(endtheta))
+                                        ball.y += (u-(a/2))*(math.sin(endtheta))
+                                        plot(ball, screen2, lineplot=False,h=endph, k=endpk)
+                                        i += u - a/2
                                         if ball.x-5 > hole.x-10:
                                             if ball.x+5 < hole.x-10:
                                                 balls.remove(ball)
