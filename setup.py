@@ -14,10 +14,3 @@ class Ball:
         return r
     def prop3():
         pass
-class Line:
-    def move(timeint):
-        if(timeint>0 and timeint <1):
-            theta = 0.5*timeint
-            cos = math.cos(theta)
-            sin = math.sin(theta)
-            return cos,sin

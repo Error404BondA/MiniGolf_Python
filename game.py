@@ -1,6 +1,5 @@
 import pygame
 from setup import Ball
-from setup import Line
 import math
 import time
 
@@ -13,6 +12,7 @@ capt = pygame.display.set_caption("MiniGolf!")
 smallfont = pygame.font.SysFont("Corbel",45)
 text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
+
 
 def plot(ball, screen2, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
@@ -42,63 +42,84 @@ def play():
 
     hole=pygame.Rect(1750,540,30,30)
     
+    
     count1 = 0
     count = 0
    
     while not done:
         
+        
         for event in pygame.event.get():
+            count3 = 0
             if(count1 == 0):
                 ab = ball.x+150
                 plot(ball, screen2, lineplot = False, h = ab, k = ball.y)
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
             else:
-                ab = ball.x+150
-                plot(ball,screen2,lineplot = True,h = ab, k = ball.y)
-                if(event.type == pygame.KEYDOWN):
-                    if(event.key == pygame.K_d):
-                        timed1 = time.time()
-                    if(event.key == pygame.K_a):
-                        timea1 = time.time()
-                if(event.type == pygame.KEYUP):
-                    if(event.key == pygame.K_d):
-                        timed2 = time.time()
-                        timeint = timed2 - timed1
-                        '''
-                        moving the line based on the time of holding the button (needs to be done still)
-                        '''
-
-                        if event.type == pygame.MOUSEBUTTONDOWN:
-                            if(count % 2 == 0):  # => count = 0,2,4,6,8....
-                                t1 = time.time()
-                                count += 1
-                            else:
-                                t2 = time.time()  # => count = 1,3,5,7,.....
-                                T = t2 - t1
-                                u, a = Ball.move(T)
-                                i = 0
-
-                                while(u > 0):
-
-                                    ball.x += u//6
-                                    plot(ball, screen2, lineplot=False, h=0, k=0)
-                                    i += u//6
-                                    if ball.x-5 > hole.x-10:
-                                        if ball.x+5 < hole.x-10:
-                                            balls.remove(ball)
-
-                                    u -= a
-
-                                count += 1
-                        
-                    if(event.key == pygame.K_a):
-                        timea2 = time.time()
-                        timeint = timea2 - timea1
+                if(count3 == 0):
+                    ab = ball.x+150
+                    plot(ball,screen,lineplot = True,h =ab , k = ball.y)
+                    count3 += 1
                 
+                    
+                v = 1
+                theta = v/150
+                cos = math.cos(theta)
+                sin = math.sin(theta)
+                while(balls.count(ball) != 0):
+                    ph = ball.x+150
+                    pk = ball.y
+                    count2 = 0
+                    while((event.type == pygame.KEYDOWN) and (event.key == pygame.K_d)):
+                        if(count2 == 0):
+                            ph -= v*sin
+                            pk += v*cos
+                            plot(ball,screen2,lineplot = True,h = ph, k = pk)
+                            theta += v/150
+                            cos = math.cos(theta)
+                            sin = math.sin(theta)
+                            for event1 in pygame.event.get():
+                                if(event1.type == pygame.KEYDOWN and event.key == pygame.K_d):
+                                    count2 += 1
+                                    endph = ph
+                                    endpk = pk
+                                    plot(ball, screen2, lineplot=True,h=endph, k=endpk)
+                                    break
+                                if(event1.type == pygame.QUIT):
+                                    pygame.quit()
+                                    break
+                        elif(count2 == 1):
+                            for event1 in pygame.event.get():
+                                if event1.type == pygame.MOUSEBUTTONDOWN:
+                                    if(count % 2 == 0):  # => count = 0,2,4,6,8....
+                                        t1 = time.time()
+                                        count += 1
+                                    else:
+                                        t2 = time.time()  # => count = 1,3,5,7,.....
+                                        T = t2 - t1
+                                        u, a = Ball.move(T)
+                                        i = 0
 
+                                        while(u > 0):
 
+                                            ball.x += u//6
+                                            plot(ball, screen2, lineplot=False, h=endph, k=endpk)
+                                            i += u//6
+                                            if ball.x-5 > hole.x-10:
+                                                if ball.x+5 < hole.x-10:
+                                                    balls.remove(ball)
 
+                                            u -= a
+
+                                        count += 1
+                                        count2+=1
+                                if(event1.type == pygame.QUIT):
+                                    pygame.quit()
+                                    break
+                        else:
+                            break
+               
             if(event.type == pygame.QUIT):
                 done = True
        
