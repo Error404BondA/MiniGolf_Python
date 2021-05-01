@@ -42,7 +42,22 @@ def game(ball,screen2,balls,event,count,hole):
                     endph = ph
                     endpk = pk
                     plot(ball, screen2, lineplot=True, h=endph, k=endpk)
-                    endtheta = math.atan((endpk - ball.y)/(endph-ball.x))
+                    
+                    if(endph>ball.x and endpk>ball.y):
+                        tanendtheta = (endpk - ball.y)/(endph - ball.x)
+                        case = 1
+
+                    elif(endph<ball.x and endpk>ball.y):
+                        tanendtheta = (endpk - ball.y)/(ball.x - endph)
+                        case = 2
+
+                    elif(endph<ball.x and endpk<ball.y):
+                        tanendtheta = (ball.y - endpk)/(ball.x - endph)
+                        case = 3
+
+                    else:
+                        tanendtheta = (ball.y - endpk)/(endph - ball.x)
+                        case = 4
                     break
 
                 if(event1.type == pygame.QUIT):
@@ -64,17 +79,26 @@ def game(ball,screen2,balls,event,count,hole):
                         u, a = Ball.move(T)
                         i = 0
 
+                        sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
+                        cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
+
                         while(u > 0):
 
-                            if(endtheta <= math.pi/2):
+                            if(case == 1):
+                                ball.x += (u-(a/2))*(cosendtheta)
+                                ball.y += (u-(a/2))*(sinendtheta)
 
-                                ball.x += (u-(a/2)) *(math.cos(endtheta))
-                                ball.y += (u-(a/2)) *(math.sin(endtheta))
+                            elif(case == 2):
+                                ball.x -= (u-a/2)*(cosendtheta)
+                                ball.y += (u-a/2)*(sinendtheta)
+
+                            elif(case == 3):
+                                ball.x -= (u-(a/2))*(cosendtheta)
+                                ball.y -= (u-(a/2))*(sinendtheta)
 
                             else:
-
-                                ball.x -= (u-(a/2)) *(math.cos(endtheta))
-                                ball.y -= (u-(a/2)) *(math.sin(endtheta))
+                                ball.x += (u-(a/2))*(cosendtheta)
+                                ball.y -= (u-(a/2))*(sinendtheta)
 
                             plot(ball, screen2, lineplot=False,h=endph, k=endpk)
 
@@ -115,7 +139,22 @@ def game(ball,screen2,balls,event,count,hole):
                     endph = ph
                     endpk = pk
                     plot(ball, screen2, lineplot=True,h=endph, k=endpk)
-                    endtheta = math.atan((endpk-ball.y)/(endph-ball.x))
+
+                    if(endph > ball.x and endpk < ball.y):
+                        tanendtheta = (ball.y - endpk)/(endph - ball.x)
+                        case = 1
+
+                    elif(endph < ball.x and endpk < ball.y):
+                        tanendtheta = (ball.y - endpk)/(ball.x - endph)
+                        case = 2
+
+                    elif(endph < ball.x and endpk > ball.y):
+                        tanendtheta = (endpk - ball.y)/(ball.x - endph)
+                        case = 3
+
+                    else:
+                        tanendtheta = (endpk - ball.y)/(endph - ball.x)
+                        case = 4
                     break
 
                 if(event1.type == pygame.QUIT):
@@ -139,15 +178,23 @@ def game(ball,screen2,balls,event,count,hole):
                         u, a = Ball.move(T)
                         i = 0
 
+                        sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
+                        cosendtheta = (1) / (1+(tanendtheta)**2)**(1/2)
+
                         while(u > 0):
 
-                            if(endtheta <= math.pi/2):
-                                ball.x += (u-(a/2)) *(math.cos(endtheta))
-                                ball.y += (u-(a/2)) *(math.sin(endtheta))
-
+                            if(case == 1):
+                                ball.x += (u-(a/2))*(cosendtheta)
+                                ball.y -= (u-(a/2))*(sinendtheta)
+                            elif(case == 2):
+                                ball.x -= (u-(a/2))*(cosendtheta)
+                                ball.y -= (u-(a/2))*(sinendtheta)
+                            elif(case == 3):
+                                ball.x -= (u-(a/2))*(cosendtheta)
+                                ball.y += (u-(a/2))*(sinendtheta)
                             else:
-                                ball.x -= (u-(a/2)) *(math.cos(endtheta))
-                                ball.y -= (u-(a/2)) *(math.sin(endtheta))
+                                ball.x += (u-(a/2))*(cosendtheta)
+                                ball.y += (u-(a/2))*(sinendtheta)
 
                             plot(ball, screen2, lineplot=False,h=endph, k=endpk)
 
