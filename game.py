@@ -14,7 +14,7 @@ text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
 
 def game(ball,screen2,balls,event,count,hole):
-
+    
     v = 1
     theta = v/150
     cos = math.cos(theta)
@@ -82,7 +82,6 @@ def game(ball,screen2,balls,event,count,hole):
 
                             if ball.x-5 > hole.x-10:
                                 if ball.x+5 < hole.x-10:
-
                                     balls.remove(ball)
 
                             u -= a
