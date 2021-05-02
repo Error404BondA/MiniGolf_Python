@@ -18,7 +18,7 @@ class Ball:
             return u,a
 
         if(T>=3):
-            u,a = 19,0.1
+            u,a = 18,0.1
             return u,a
 
         
