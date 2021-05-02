@@ -1,4 +1,4 @@
-#Gomma Vainko , Gomma Vaiko - I don't know what else to type da 
+
 
 import pygame
 from setup import Ball
