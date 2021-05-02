@@ -15,10 +15,7 @@ smallfont = pygame.font.SysFont("Corbel",45)
 text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
 
-'''
-flag=pygame.image.load('flagg.png')
-flag=pygame.transform.scale(flag,(500,500))
-'''
+
 
 def game(ball,screen2,balls,event,count,hole):
     
@@ -36,7 +33,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk += v*cos
-            plot(ball, screen2, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole, lineplot=True, h=ph, k=pk)
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -48,7 +45,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, lineplot=True, h=endph, k=endpk)
+                    plot(ball, screen2, hole, lineplot=True, h=endph, k=endpk)
                     
                     if(endph>ball.x and endpk>ball.y):
                         tanendtheta = (endpk - ball.y)/(endph - ball.x)
@@ -107,17 +104,17 @@ def game(ball,screen2,balls,event,count,hole):
                                 ball.x += (u-(a/2))*(cosendtheta)
                                 ball.y -= (u-(a/2))*(sinendtheta)
 
-                            plot(ball, screen2, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, lineplot=False,h=endph, k=endpk)
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
-                            #print(balls)
+                            
                             
                             if ball.colliderect(hole):
                                 
-                                print("hi")
+                               
                                 balls.clear()
-                                print(balls)
+                                
                                 break
                             u -= a
 
@@ -137,7 +134,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk -= v*cos
-            plot(ball, screen2, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole, lineplot=True, h=ph, k=pk)
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -149,7 +146,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, lineplot=True,h=endph, k=endpk)
+                    plot(ball, screen2, hole, lineplot=True,h=endph, k=endpk)
 
                     if(endph > ball.x and endpk < ball.y):
                         tanendtheta = (ball.y - endpk)/(endph - ball.x)
@@ -207,7 +204,7 @@ def game(ball,screen2,balls,event,count,hole):
                                 ball.x += (u-(a/2))*(cosendtheta)
                                 ball.y += (u-(a/2))*(sinendtheta)
 
-                            plot(ball, screen2, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, lineplot=False,h=endph, k=endpk)
 
                             i += u - a/2
                             k=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
@@ -216,9 +213,9 @@ def game(ball,screen2,balls,event,count,hole):
 
 
 
-                                print("hi")
+                                
                                 balls.clear()
-                                print(balls)
+                                
                                 break
 
 
@@ -236,7 +233,7 @@ def game(ball,screen2,balls,event,count,hole):
         else:
             break
 
-def plot(ball, screen2, lineplot, h , k):
+def plot(ball, screen2, hole, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
 
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Right
@@ -246,12 +243,12 @@ def plot(ball, screen2, lineplot, h , k):
 
     #pygame.display.blit(screen2,(600,600))
 
-    pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
+    pygame.draw.circle(screen2,Ball.colour(),(ball.x+(4/math.sqrt(2)),ball.y+(4/math.sqrt(2))),Ball.radius())
 
     if(lineplot == True) and len(balls)==1:
         line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x+(4/(math.sqrt(2))), ball.y+(4/(math.sqrt(2)))), (h+(4/math.sqrt(2)),k+(4/math.sqrt(2))))
 
-    pygame.draw.circle(screen2,(0,0,0),(1770,540),20)
+    pygame.draw.circle(screen2,(0,0,0),(hole.x+(6/math.sqrt(2)),hole.y+(6/math.sqrt(2))),20)
     pygame.display.update()
 
 def play():
@@ -282,7 +279,7 @@ def play():
             if(count1 == 0):
 
                 ab = ball.x+150
-                plot(ball, screen2, lineplot = False, h = ab, k = ball.y)
+                plot(ball, screen2, hole, lineplot = False, h = ab, k = ball.y)
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
@@ -290,7 +287,7 @@ def play():
                 if(count3 == 0):
 
                     ab = ball.x+150
-                    plot(ball,screen,lineplot = True,h =ab , k = ball.y)
+                    plot(ball,screen,hole, lineplot = True,h =ab , k = ball.y)
                     count3 += 1
                 
                     game(ball,screen2,balls,event,count,hole)
