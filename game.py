@@ -111,13 +111,10 @@ def game(ball,screen2,balls,event,count,hole):
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
-                            #print(balls)
-                            
+    
                             if ball.colliderect(hole):
                                 
-                                print("hi")
                                 balls.clear()
-                                print(balls)
                                 break
                             u -= a
 
@@ -215,10 +212,7 @@ def game(ball,screen2,balls,event,count,hole):
                             if ball.colliderect(hole):
 
 
-
-                                print("hi")
                                 balls.clear()
-                                print(balls)
                                 break
 
 
