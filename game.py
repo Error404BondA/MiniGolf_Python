@@ -13,10 +13,7 @@ smallfont = pygame.font.SysFont("Corbel",45)
 text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
 
-'''
-flag=pygame.image.load('flagg.png')
-flag=pygame.transform.scale(flag,(500,500))
-'''
+
 
 def game(ball,screen2,balls,event,count,hole):
     
