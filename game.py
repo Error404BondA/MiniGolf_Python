@@ -18,7 +18,7 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 
 def game(ball,screen2,balls,event,count,hole):
     
-    v = 2
+    v = 1
     theta = v/150
     cos = math.cos(theta)
     sin = math.sin(theta)
@@ -84,24 +84,87 @@ def game(ball,screen2,balls,event,count,hole):
 
                         sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                         cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
+                        uy = u*(sinendtheta)
+                        ux = u*(cosendtheta)
 
                         while(u > 0):
 
-                            if(case == 1):
-                                ball.x += (u-(a/2))*(cosendtheta)
-                                ball.y += (u-(a/2))*(sinendtheta)
+                            if(ball.y+10 <= 1040 and ball.y-10 >= 40 and ball.x+10 <= 1880 and ball.x-10 >=40):
+                                
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
 
-                            elif(case == 2):
-                                ball.x -= (u-a/2)*(cosendtheta)
-                                ball.y += (u-a/2)*(sinendtheta)
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
 
-                            elif(case == 3):
-                                ball.x -= (u-(a/2))*(cosendtheta)
-                                ball.y -= (u-(a/2))*(sinendtheta)
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
 
-                            else:
-                                ball.x += (u-(a/2))*(cosendtheta)
-                                ball.y -= (u-(a/2))*(sinendtheta)
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                
+                            elif(ball.y+10 > 1040 or ball.y-10 < 40):
+                                uy = (-u)*(sinendtheta)
+                                ux = u*cosendtheta
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+
+                            if(ball.x+10 <= 1880 and ball.x-10 >= 40 and ball.y+10 <= 1040 and ball.y-10 >= 40):
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+
+                            elif(ball.x+10 > 1880 or ball.x-10 < 40):
+                                ux = (-u)*cosendtheta
+                                uy = u*sinendtheta
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                
+
+                            
+
 
                             plot(ball, screen2, hole, lineplot=False,h=endph, k=endpk)
 
@@ -184,21 +247,71 @@ def game(ball,screen2,balls,event,count,hole):
 
                         sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                         cosendtheta = (1) / (1+(tanendtheta)**2)**(1/2)
+                        ux = u*cosendtheta
+                        uy = u*sinendtheta
 
                         while(u > 0):
 
-                            if(case == 1):
-                                ball.x += (u-(a/2))*(cosendtheta)
-                                ball.y -= (u-(a/2))*(sinendtheta)
-                            elif(case == 2):
-                                ball.x -= (u-(a/2))*(cosendtheta)
-                                ball.y -= (u-(a/2))*(sinendtheta)
-                            elif(case == 3):
-                                ball.x -= (u-(a/2))*(cosendtheta)
-                                ball.y += (u-(a/2))*(sinendtheta)
-                            else:
-                                ball.x += (u-(a/2))*(cosendtheta)
-                                ball.y += (u-(a/2))*(sinendtheta)
+                            if(ball.y+10 <= 1040 and ball.y-10 >= 40 and ball.x+10 <= 1880 and ball.x-10 >= 40):
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                            elif(ball.y+10 > 1040 or ball.y-10 < 40):
+                                uy = (-u)*sinendtheta
+                                ux = u*cosendtheta
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                            if(ball.x+10 <= 1880 and ball.x-10 >= 40 and ball.y+10 <= 1040 and ball.y-10 >= 40):
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+
+                            elif(ball.x+10 > 1880 or ball.x-10 < 40):
+                                ux = (-u)*cosendtheta
+                                uy = u*sinendtheta
+                                if(case == 1):
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 2):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y -= uy - (a/2)*(sinendtheta)
+                                elif(case == 3):
+                                    ball.x -= ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                                else:
+                                    ball.x += ux - (a/2)*(cosendtheta)
+                                    ball.y += uy - (a/2)*(sinendtheta)
+                            
+
+                            
 
                             plot(ball, screen2, hole, lineplot=False,h=endph, k=endpk)
 
@@ -229,10 +342,10 @@ def game(ball,screen2,balls,event,count,hole):
 def plot(ball, screen2, hole, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
 
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Right
+    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left
     pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # lower
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
-    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Left
+    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right
 
     #screen2.blit(flag,(1740,570))
 
