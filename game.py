@@ -1,4 +1,4 @@
-#2
+
 import pygame
 from setup import Ball
 import math
