@@ -16,10 +16,9 @@ text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
 
 
-
 def game(ball,screen2,balls,event,count,hole):
     
-    v = 1
+    v = 2
     theta = v/150
     cos = math.cos(theta)
     sin = math.sin(theta)
@@ -235,7 +234,7 @@ def plot(ball, screen2, hole, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
     pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Left
 
-    #pygame.display.blit(screen2,(600,600))
+    #screen2.blit(flag,(1740,570))
 
     pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
 
@@ -273,7 +272,7 @@ def play():
             if(count1 == 0):
 
                 ab = ball.x+150
-                plot(ball, screen2, lineplot = False, h = ab, k = ball.y)
+                plot(ball, screen2,hole, lineplot = False, h = ab, k = ball.y)
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
