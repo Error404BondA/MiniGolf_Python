@@ -18,11 +18,7 @@ class Ball:
             return u,a
 
         if(T>=3):
-<<<<<<< HEAD
-            u,a = 19.5,0.1
-=======
             u,a = 19,0.1
->>>>>>> New
             return u,a
 
         
