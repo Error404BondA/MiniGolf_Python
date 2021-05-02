@@ -107,6 +107,7 @@ def game(ball,screen2,balls,event,count,hole):
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
+<<<<<<< HEAD
                             
                             
                             if ball.colliderect(hole):
@@ -114,6 +115,12 @@ def game(ball,screen2,balls,event,count,hole):
                                
                                 balls.clear()
                                 
+=======
+    
+                            if ball.colliderect(hole):
+                                
+                                balls.clear()
+>>>>>>> New
                                 break
                             u -= a
 
@@ -211,10 +218,14 @@ def game(ball,screen2,balls,event,count,hole):
                             if ball.colliderect(hole):
 
 
+<<<<<<< HEAD
 
                                 
                                 balls.clear()
                                 
+=======
+                                balls.clear()
+>>>>>>> New
                                 break
 
 
@@ -286,7 +297,11 @@ def play():
                 if(count3 == 0):
 
                     ab = ball.x+150
+<<<<<<< HEAD
                     plot(ball,screen,hole, lineplot = True,h =ab , k = ball.y)
+=======
+                    plot(ball,screen,hole,lineplot = True,h =ab , k = ball.y)
+>>>>>>> New
                     count3 += 1
                 
                     game(ball,screen2,balls,event,count,hole)
