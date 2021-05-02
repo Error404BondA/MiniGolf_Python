@@ -228,12 +228,14 @@ def game(ball,screen2,balls,event,count,hole):
 def plot(ball, screen2, hole, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
 
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Right
+    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left
     pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # lower
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
-    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Left
+    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right
 
     #screen2.blit(flag,(1740,570))
+    pygame.draw.circle(screen2,(0,0,0),(hole.x+(6/math.sqrt(2)),hole.y+(6/math.sqrt(2))),20)
+
 
     pygame.draw.circle(screen2,Ball.colour(),(ball.x+(4/math.sqrt(2)),ball.y+(4/math.sqrt(2))),Ball.radius())
 
@@ -271,11 +273,7 @@ def play():
             if(count1 == 0):
 
                 ab = ball.x+150
-<<<<<<< HEAD
-                plot(ball, screen2, hole, lineplot = False, h = ab, k = ball.y)
-=======
                 plot(ball, screen2,hole, lineplot = False, h = ab, k = ball.y)
->>>>>>> New
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
