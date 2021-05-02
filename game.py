@@ -1,3 +1,5 @@
+
+
 import pygame
 from setup import Ball
 import math
@@ -106,13 +108,10 @@ def game(ball,screen2,balls,event,count,hole):
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
-                            #print(balls)
-                            
+    
                             if ball.colliderect(hole):
                                 
-                                print("hi")
                                 balls.clear()
-                                print(balls)
                                 break
                             u -= a
 
@@ -210,10 +209,7 @@ def game(ball,screen2,balls,event,count,hole):
                             if ball.colliderect(hole):
 
 
-
-                                print("hi")
                                 balls.clear()
-                                print(balls)
                                 break
 
 
@@ -241,12 +237,12 @@ def plot(ball, screen2, lineplot, h , k):
 
     #pygame.display.blit(screen2,(600,600))
 
-    pygame.draw.circle(screen2,Ball.colour(),(ball.x+(10/math.sqrt(2)),ball.y+(10/math.sqrt(2))),Ball.radius())
+    pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
 
     if(lineplot == True) and len(balls)==1:
-        line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x+(10/(math.sqrt(2))), ball.y+(10/(math.sqrt(2)))), (h+(10/math.sqrt(2)),k+(10/math.sqrt(2))))
+        line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x+(4/(math.sqrt(2))), ball.y+(4/(math.sqrt(2)))), (h+(4/math.sqrt(2)),k+(4/math.sqrt(2))))
 
-    pygame.draw.circle(screen2,(0,0,0),(1750,530),20)
+    pygame.draw.circle(screen2,(0,0,0),(1770,540),20)
     pygame.display.update()
 
 def play():
@@ -258,11 +254,11 @@ def play():
 
     done = False
 
-    ball = pygame.Rect(140-(10/math.sqrt(2)), 530-(10/math.sqrt(2)), 20/math.sqrt(2), 20/math.sqrt(2))
+    ball = pygame.Rect(150-(4/math.sqrt(2)), 540-(4/math.sqrt(2)), 4,4)
     balls.append(ball)
 
 
-    hole=pygame.Rect(1750-(20/math.sqrt(2)),530-(20/math.sqrt(2)),40,40)
+    hole=pygame.Rect(1770-(6/math.sqrt(2)),540-(6/math.sqrt(2)),6,6)
     
     
     count1 = 0
