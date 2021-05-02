@@ -86,6 +86,7 @@ def game(ball,screen2,balls,event,count,hole):
                         cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
                         uy = u*(sinendtheta)
                         ux = u*(cosendtheta)
+                        
 
                         while(u > 0):
 
@@ -347,9 +348,22 @@ def plot(ball, screen2, hole, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper
     pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right
 
+    #obstacles for hole 1
+    pygame.draw.rect(screen2,(0,0,0),(500,390,80,300))
+
+    pygame.draw.rect(screen2,(0,0,0),(750,100,300,80))
+    
+    pygame.draw.rect(screen2,(0,0,0),(800,400,80,300))
+
+
+
     #screen2.blit(flag,(1740,570))
 
+    
     pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
+
+    pygame.draw.circle(screen2,(0,0,0),(1770,540),20)
+
 
     if(lineplot == True) and len(balls)==1:
         line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x+(4/(math.sqrt(2))), ball.y+(4/(math.sqrt(2)))), (h+(4/math.sqrt(2)),k+(4/math.sqrt(2))))
@@ -371,6 +385,10 @@ def play():
 
 
     hole=pygame.Rect(1770-(6/math.sqrt(2)),540-(6/math.sqrt(2)),6,6)
+
+    Ob1=pygame.Rect(500,390,80,300)
+    Ob2=pygame.Rect(750,100,300,80)
+    Ob3=pygame.Rect(500,390,80,300)
     
     
     count1 = 0
