@@ -2,7 +2,7 @@ import math
 class Ball:
     def move(T):
         if(T>0 and T<1):
-            u,a = 4,0.1
+            u,a = 5,0.1
             return u,a
         
         if(T>=1 and T<2):
