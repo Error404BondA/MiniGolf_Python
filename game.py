@@ -17,12 +17,12 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 
 
 Strokes=0
-Strokes_font=pygame.font.SysFont("Corbel",30)
+Strokes_font=pygame.font.SysFont("Corbel",40)
 
 
-def game(ball,screen2,balls,Strokes,event,count,hole):
+def game(ball,screen2,balls,event,count,hole):
 
-    
+    global Strokes
     
     v = 1
     theta = v/150
@@ -87,7 +87,7 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         t2 = time.time()
                         
                         
-                        #Strokes+=1
+                        Strokes+=1
                         
                         
 
@@ -102,8 +102,308 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         ax = a*cosendtheta
                         ay = a*sinendtheta
 
+                        
+
                         while(u > 0):
+                            if(ball.colliderect(Ob1)):
+                                if(ball.x - ux < 500):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.x + ux > 580):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y - uy < 390):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y + uy > 690):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+
+
+                            if(ball.colliderect(Ob2)):
+                                if(ball.x - ux < 700):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.x + ux > 1000):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y - uy < 100):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y + uy > 180):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+
                             
+                            if(ball.colliderect(Ob3)):
+                                if(ball.x - ux < 800):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.x + ux > 880):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y - uy < 750):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y + uy > 1050):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+
+
+                            if(ball.colliderect(Ob4)):
+                                if(ball.x - ux < 1200):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.x + ux > 1500):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y - uy < 450):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                if(ball.y + uy > 750):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    
                             if(ball.colliderect(lower)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
@@ -275,7 +575,7 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         t2 = time.time()
                         T = t2 - t1
                         
-                        #Strokes+=1
+                        Strokes+=1
                         
 
                         u, a = Ball.move(T)
@@ -288,7 +588,262 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         ax = a*cosendtheta
                         ay = a*sinendtheta
 
+                        '''
+                        Ob1 = pygame.Rect(500, 390, 80, 300)
+                        Ob2 = pygame.Rect(750, 100, 300, 80)
+                        Ob3 = pygame.Rect(800, 750, 80, 300)
+                        Ob4 = pygame.Rect(1200, 450,300, 300)
+                        '''
+
                         while(u > 0):
+
+                            if(ball.colliderect(Ob1)):
+                                if(ball.x - ux < 500):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.x + ux >= 580):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y - uy <= 390):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y + uy >= 690):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                            
+                            if(ball.colliderect(Ob2)):
+                                if(ball.x - ux < 750):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.x + ux >= 1050):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y - uy <= 100):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y + uy >= 180):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+
+                            if(ball.colliderect(Ob3)):
+                                if(ball.x - ux < 800):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.x + ux >= 880):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y - uy <= 750):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y + uy >= 1050):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                
+                            if(ball.colliderect(Ob4)):
+                                if(ball.x - ux < 1200):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.x + ux >= 1500):
+                                    ux = (-u)*cosendtheta
+                                    ax = (-a)*cosendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y - uy <= 450):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
+                                if(ball.y + uy >= 750):
+                                    uy = (-u)*sinendtheta
+                                    ay = (-a)*sinendtheta
+                                    if(case == 1):
+                                        ball.x += ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 2):
+                                        ball.x -= ux - ax/2
+                                        ball.y -= uy - ay/2
+                                    elif(case == 3):
+                                        ball.x -= ux - ax/2
+                                        ball.y += uy - ay/2
+                                    else:
+                                        ball.x += ux - ax/2
+                                        ball.y += uy - ay/2
 
                             if(ball.colliderect(lower)):
                                 uy = (-u)*sinendtheta
@@ -422,8 +977,8 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
 
     
 
-    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(0,0,0))            #NUMBER OF STROKES
-    screen2.blit(stroke_text,(1750,5))
+    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
+    screen2.blit(stroke_text,(880,0))
 
     Strokes+=1
     
@@ -483,12 +1038,12 @@ def play():
     upper = pygame.Rect(30, 30, 1860, 10)
     right = pygame.Rect(1890, 30, 10, 1020)
 
+    global Ob1,Ob2,Ob3,Ob4
     Ob1=pygame.Rect(500,390,80,300)
     Ob2=pygame.Rect(750,100,300,80)
     Ob3=pygame.Rect(800,750,80,300)
     Ob4=pygame.Rect(1200,450,300,300)
 
-    #Strokes=0                                                           #  STROKES
     
     count1 = 0
     count = 0
@@ -514,7 +1069,7 @@ def play():
                     plot(ball,screen,hole, Strokes, lineplot = True,h =ab , k = ball.y)
                     count3 += 1
                 
-                    game(ball,screen2,balls,Strokes,event,count,hole)
+                    game(ball,screen2,balls,event,count,hole)
                     
                
             if(event.type == pygame.QUIT):
