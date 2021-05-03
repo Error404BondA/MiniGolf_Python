@@ -1,4 +1,4 @@
-#1
+
 
 import pygame
 from setup import Ball
@@ -426,7 +426,11 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
     screen2.blit(stroke_text,(1750,5))
 
     Strokes+=1
+<<<<<<< HEAD
     print(Strokes)
+=======
+    
+>>>>>>> New
     
     
 
