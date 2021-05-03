@@ -1,4 +1,4 @@
-#1
+
 
 import pygame
 from setup import Ball
@@ -15,11 +15,14 @@ smallfont = pygame.font.SysFont("Corbel",45)
 text1 = smallfont.render("< Play >",True, (255,255,255))
 text2 = smallfont.render("< Close >",True,(255,255,255))
 
-Strokes_font=pygame.font.SysFont("Corbel",20)
 
 Strokes=0
+Strokes_font=pygame.font.SysFont("Corbel",30)
 
-def game(ball,screen2,balls,event,count,hole):
+
+def game(ball,screen2,balls,Strokes,event,count,hole):
+
+    
     
     v = 1
     theta = v/150
@@ -82,11 +85,16 @@ def game(ball,screen2,balls,event,count,hole):
                     else:
                         # => count = 1,3,5,7,.....
                         t2 = time.time()
-                        Strokes+=1
+                        
+                        
+                        #Strokes+=1
+                        
+                        
+
                         T = t2 - t1
                         u, a = Ball.move(T)
                         i = 0
-
+                        
                         sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                         cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
                         uy = u*(sinendtheta)
@@ -95,7 +103,7 @@ def game(ball,screen2,balls,event,count,hole):
                         ay = a*sinendtheta
 
                         while(u > 0):
-
+                            
                             if(ball.colliderect(lower)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
@@ -199,6 +207,8 @@ def game(ball,screen2,balls,event,count,hole):
                                 break
                             u -= a
 
+                        
+
                         count += 1
                         count2 += 1
 
@@ -264,7 +274,10 @@ def game(ball,screen2,balls,event,count,hole):
                         # => count = 1,3,5,7,.....
                         t2 = time.time()
                         T = t2 - t1
-                        Strokes+=1
+                        
+                        #Strokes+=1
+                        
+
                         u, a = Ball.move(T)
                         i = 0
 
@@ -357,13 +370,15 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.y += uy - ay/2
                             
                             
-
-                            
-
+                                                        
+                                                        
                             plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk)
+                            
 
                             i += u - a/2
                             k=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
+
+                            
 
                             if ball.colliderect(hole):
 
@@ -376,15 +391,21 @@ def game(ball,screen2,balls,event,count,hole):
                                     
 
                             u -= a
-
+                        
+                        
+                        
+                        
                         count += 1
                         count2 += 1
+                    
 
                 if(event1.type == pygame.QUIT):
                     pygame.quit()
                     break
         else:
             break
+
+
 
 
 def plot(ball, screen2, hole, Strokes, lineplot, h , k):
@@ -400,7 +421,13 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
     pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right
 
     
-    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(0,0,0))
+
+    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(0,0,0))            #NUMBER OF STROKES
+    screen2.blit(stroke_text,(1750,5))
+
+    Strokes+=1
+    
+    
     
 
     #obstacles for hole 1
@@ -415,6 +442,8 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
 
 
     #screen2.blit(flag,(1740,570))
+    pygame.draw.circle(screen2,(0,0,0),(hole.x+(6/math.sqrt(2)),hole.y+(6/math.sqrt(2))),20)
+
 
     
     pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
@@ -428,6 +457,9 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
 
     
     pygame.display.update()
+
+
+
 
 
 def play():
@@ -456,7 +488,7 @@ def play():
     Ob3=pygame.Rect(800,750,80,300)
     Ob4=pygame.Rect(1200,450,300,300)
 
-    Strokes=0                                                           #  STROKES
+    #Strokes=0                                                           #  STROKES
     
     count1 = 0
     count = 0
@@ -470,6 +502,7 @@ def play():
             if(count1 == 0):
 
                 ab = ball.x+150
+                
                 plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y)
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -481,8 +514,8 @@ def play():
                     plot(ball,screen,hole, Strokes, lineplot = True,h =ab , k = ball.y)
                     count3 += 1
                 
-                    game(ball,screen2,balls,event,count,hole)
-                
+                    game(ball,screen2,balls,Strokes,event,count,hole)
+                    
                
             if(event.type == pygame.QUIT):
                 done = True
@@ -490,6 +523,8 @@ def play():
 
 done = False
 while not done:
+
+    
    
     pygame.draw.rect(screen,(0,175,0),[0,0,1920,1080])
     screen.blit(text1,(900,530))
