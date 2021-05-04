@@ -39,7 +39,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk += v*cos
-            plot(ball, screen2, hole,Strokes, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole,Strokes, lineplot=True, h=ph, k=pk,colour = "W")
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -51,7 +51,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True, h=endph, k=endpk)
+                    plot(ball, screen2, hole, Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
                     
                     if(endph>ball.x and endpk>ball.y):
                         tanendtheta = (endpk - ball.y)/(endph - ball.x)
@@ -180,7 +180,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.y -= uy - ay/2
 
 
-                            if(ball.colliderect(Ob2)):
+                            elif(ball.colliderect(Ob2)):
                                 if(ball.x - ux < 700):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -255,7 +255,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.y -= uy - ay/2
 
                             
-                            if(ball.colliderect(Ob3)):
+                            elif(ball.colliderect(Ob3)):
                                 if(ball.x - ux < 800):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -330,7 +330,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.y -= uy - ay/2
 
 
-                            if(ball.colliderect(Ob4)):
+                            elif(ball.colliderect(Ob4)):
                                 if(ball.x - ux < 1200):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -404,7 +404,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.x += ux - ax/2
                                         ball.y -= uy - ay/2
                                     
-                            if(ball.colliderect(lower)):
+                            elif(ball.colliderect(lower)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
                                 if(case == 1):
@@ -422,7 +422,7 @@ def game(ball,screen2,balls,event,count,hole):
                                 else:
                                     ball.x += ux - ax/2
                                     ball.y -= uy - ay/2
-                            if(ball.colliderect(upper)):
+                            elif(ball.colliderect(upper)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
                                 if(case == 1):
@@ -442,7 +442,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.y -= uy - ay/2
                             
 
-                            if(ball.colliderect(right)):
+                            elif(ball.colliderect(right)):
                                 ux = (-u)*cosendtheta
                                 ax = (-a)*cosendtheta
                                 if(case == 1):
@@ -460,7 +460,7 @@ def game(ball,screen2,balls,event,count,hole):
                                 else:
                                     ball.x += ux - ax/2
                                     ball.y -= uy - ay/2
-                            if(ball.colliderect(left)):
+                            elif(ball.colliderect(left)):
                                 ux = (-u)*cosendtheta
                                 ax = (-a)*cosendtheta
                                 if(case == 1):
@@ -479,7 +479,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.x += ux - ax/2
                                     ball.y -= uy - ay/2
                             
-                            if(not ball.colliderect(lower) and not ball.colliderect(upper) and not ball.colliderect(right) and not ball.colliderect(left)):
+                            else:
                                 if(case == 1):
                                     ball.x += ux - ax/2
                                     ball.y += uy - ay/2
@@ -496,7 +496,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.x += ux - ax/2
                                     ball.y -= uy - ay/2
 
-                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
@@ -525,7 +525,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk -= v*cos
-            plot(ball, screen2, hole, Strokes, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole, Strokes, lineplot=True, h=ph, k=pk,colour = "W")
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -537,7 +537,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True,h=endph, k=endpk)
+                    plot(ball, screen2, hole, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
 
                     if(endph > ball.x and endpk < ball.y):
                         tanendtheta = (ball.y - endpk)/(endph - ball.x)
@@ -659,7 +659,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.x += ux - ax/2
                                         ball.y += uy - ay/2
                             
-                            if(ball.colliderect(Ob2)):
+                            elif(ball.colliderect(Ob2)):
                                 if(ball.x - ux < 750):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -721,7 +721,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.x += ux - ax/2
                                         ball.y += uy - ay/2
 
-                            if(ball.colliderect(Ob3)):
+                            elif(ball.colliderect(Ob3)):
                                 if(ball.x - ux < 800):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -783,7 +783,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.x += ux - ax/2
                                         ball.y += uy - ay/2
                                 
-                            if(ball.colliderect(Ob4)):
+                            elif(ball.colliderect(Ob4)):
                                 if(ball.x - ux < 1200):
                                     ux = (-u)*cosendtheta
                                     ax = (-a)*cosendtheta
@@ -845,7 +845,7 @@ def game(ball,screen2,balls,event,count,hole):
                                         ball.x += ux - ax/2
                                         ball.y += uy - ay/2
 
-                            if(ball.colliderect(lower)):
+                            elif(ball.colliderect(lower)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
                                 if(case == 1):
@@ -861,7 +861,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.x += ux - ax/2
                                     ball.y += uy - ay/2
 
-                            if(ball.colliderect(upper)):
+                            elif(ball.colliderect(upper)):
                                 uy = (-u)*sinendtheta
                                 ay = (-a)*sinendtheta
                                 
@@ -878,7 +878,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.x += ux - ax/2
                                     ball.y += uy - ay/2
 
-                            if(ball.colliderect(right)):
+                            elif(ball.colliderect(right)):
                                 ux = (-u)*cosendtheta
                                 ax = (-a)*cosendtheta
                                 if(case == 1):
@@ -894,7 +894,7 @@ def game(ball,screen2,balls,event,count,hole):
                                     ball.x += ux - ax/2
                                     ball.y += uy - ay/2
 
-                            if(ball.colliderect(left)):
+                            elif(ball.colliderect(left)):
                                 ux = (-u)*cosendtheta
                                 ax = (-a)*cosendtheta
                                 
@@ -910,7 +910,7 @@ def game(ball,screen2,balls,event,count,hole):
                                 else:
                                     ball.x += ux - ax/2
                                     ball.y += uy - ay/2
-                            if(not ball.colliderect(lower) and not ball.colliderect(upper) and not ball.colliderect(right) and not ball.colliderect(left)):
+                            else:
                                 if(case == 1):
                                     ball.x += ux - ax/2
                                     ball.y -= uy - ay/2
@@ -927,7 +927,7 @@ def game(ball,screen2,balls,event,count,hole):
                             
                                                         
                                                         
-                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
                             
 
                             i += u - a/2
@@ -963,7 +963,7 @@ def game(ball,screen2,balls,event,count,hole):
 
 
 
-def plot(ball, screen2, hole, Strokes, lineplot, h , k):
+def plot(ball, screen2, hole, Strokes, lineplot, h , k, colour):
 
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
 
@@ -980,8 +980,14 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
     stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
     screen2.blit(stroke_text,(880,0))
 
-    Strokes+=1
     
+
+    if(colour == "R"):
+        text3 = smallfont.render("X", True, (255, 0 , 0))
+        screen2.blit(text3,(1880,0))
+    if(colour == "W"):
+        text3 = smallfont.render("X", True, (255,255,255))
+        screen2.blit(text3,(1880,0))
     
     
 
@@ -1050,7 +1056,7 @@ def play():
    
     while not done:
         
-        
+        mouse = pygame.mouse.get_pos()
         for event in pygame.event.get():
 
             count3 = 0
@@ -1058,7 +1064,7 @@ def play():
 
                 ab = ball.x+150
                 
-                plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y)
+                plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y,colour = "W")
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
@@ -1066,14 +1072,20 @@ def play():
                 if(count3 == 0):
 
                     ab = ball.x+150
-                    plot(ball,screen,hole, Strokes, lineplot = True,h =ab , k = ball.y)
+                    plot(ball,screen2,hole, Strokes, lineplot = True,h =ab , k = ball.y, colour = "W")
                     count3 += 1
                 
                     game(ball,screen2,balls,event,count,hole)
                     
-               
+            
+            if(event.type == pygame.MOUSEBUTTONDOWN):
+                if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
+                    done = True
+            
             if(event.type == pygame.QUIT):
                 done = True
+        if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
+            plot(ball,screen2,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
        
 
 done = False
