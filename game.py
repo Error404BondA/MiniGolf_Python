@@ -19,6 +19,38 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 Strokes=0
 Strokes_font=pygame.font.SysFont("Corbel",40)
 
+def A(ball,ux,uy,ax,ay,case):
+    if(case == 1):
+        ball.x += ux - ax/2
+        ball.y -= uy - ay/2
+    elif(case == 2):
+        ball.x -= ux - ax/2
+        ball.y -= uy - ay/2
+    elif(case == 3):
+        ball.x -= ux - ax/2
+        ball.y += uy - ay/2
+    else:
+        ball.x += ux - ax/2
+        ball.y += uy - ay/2
+    return ball,ux,uy,ax,ay
+
+def D(ball,ux,uy,ax,ay,case):
+    if(case == 1):
+        ball.x += ux - ax/2
+        ball.y += uy - ay/2
+
+    elif(case == 2):
+        ball.x -= ux - ax/2
+        ball.y += uy - ay/2
+
+    elif(case == 3):
+        ball.x -= ux - ax/2
+        ball.y -= uy - ay/2
+
+    else:
+        ball.x += ux - ax/2
+        ball.y -= uy - ay/2
+    return ball,ux,uy,ax,ay
 
 def game(ball,screen2,balls,event,count,hole):
 
@@ -39,7 +71,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk += v*cos
-            plot(ball, screen2, hole,Strokes, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole,Strokes, lineplot=True, h=ph, k=pk,colour = "W")
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -51,7 +83,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True, h=endph, k=endpk)
+                    plot(ball, screen2, hole, Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
                     
                     if(endph>ball.x and endpk>ball.y):
                         tanendtheta = (endpk - ball.y)/(endph - ball.x)
@@ -102,101 +134,152 @@ def game(ball,screen2,balls,event,count,hole):
                         ax = a*cosendtheta
                         ay = a*sinendtheta
 
-                        while(u > 0):
+                        
+
+                        while(u>0):
+                            if(ball.colliderect(Ob1)):
+                                if(ball.x - math.fabs(ux) <= 500):
+                                    ux = -ux
+                                    ax = -ax
+
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+
+                                    ux += ax
+                                    uy -= ay
+                                    
+                                if(ball.x + math.fabs(ux) >= 580):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 390):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 690):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+
+
+                            if(ball.colliderect(Ob2)):
+                                if(ball.x - math.fabs(ux) <= 750):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 1050):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 100):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 180):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+
                             
+                            if(ball.colliderect(Ob3)):
+                                if(ball.x - math.fabs(ux) <= 800):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 880):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 750):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 1050):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+
+                            if(ball.colliderect(Ob4)):
+                                if(ball.x - math.fabs(ux) <= 1200):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 1500):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 450):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 750):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                    
                             if(ball.colliderect(lower)):
-                                uy = (-u)*sinendtheta
-                                ay = (-a)*sinendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
+                                uy = -uy
+                                ay = -ay
+                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                
+                                ux -= ax
+                                uy += ay
                             if(ball.colliderect(upper)):
-                                uy = (-u)*sinendtheta
-                                ay = (-a)*sinendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                            
+                                uy = -uy
+                                ay = -ay
+                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                uy += ay
+                                ux -= ax
+                                
 
                             if(ball.colliderect(right)):
-                                ux = (-u)*cosendtheta
-                                ax = (-a)*cosendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
+                                ux = -ux
+                                ax = -ax
+                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                ux += ax
+                                uy -= ay
+                                
                             if(ball.colliderect(left)):
-                                ux = (-u)*cosendtheta
-                                ax = (-a)*cosendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
+                                ux = -ux
+                                ax = -ax
+                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                ux += ax
+                                uy -= ay
                             
-                            if(not ball.colliderect(lower) and not ball.colliderect(upper) and not ball.colliderect(right) and not ball.colliderect(left)):
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
+                            if(not ball.colliderect(left)):
+                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                
 
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-
-                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
                             i += u - a/2
                             d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
@@ -205,6 +288,8 @@ def game(ball,screen2,balls,event,count,hole):
                                 
                                 balls.clear()
                                 break
+                            ux -= ax
+                            uy -= ay
                             u -= a
 
                         
@@ -225,7 +310,7 @@ def game(ball,screen2,balls,event,count,hole):
 
             ph -= v*sin
             pk -= v*cos
-            plot(ball, screen2, hole, Strokes, lineplot=True, h=ph, k=pk)
+            plot(ball, screen2, hole, Strokes, lineplot=True, h=ph, k=pk,colour = "W")
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -237,7 +322,7 @@ def game(ball,screen2,balls,event,count,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True,h=endph, k=endpk)
+                    plot(ball, screen2, hole, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
 
                     if(endph > ball.x and endpk < ball.y):
                         tanendtheta = (ball.y - endpk)/(endph - ball.x)
@@ -288,91 +373,153 @@ def game(ball,screen2,balls,event,count,hole):
                         ax = a*cosendtheta
                         ay = a*sinendtheta
 
+                        '''
+                        Ob1 = pygame.Rect(500, 390, 80, 300)
+                        Ob2 = pygame.Rect(750, 100, 300, 80)
+                        Ob3 = pygame.Rect(800, 750, 80, 300)
+                        Ob4 = pygame.Rect(1200, 450,300, 300)
+                        '''
+
                         while(u > 0):
 
-                            if(ball.colliderect(lower)):
-                                uy = (-u)*sinendtheta
-                                ay = (-a)*sinendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
+                            if(ball.colliderect(Ob1)):
+                                if(ball.x - math.fabs(ux) <= 500):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 580):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 390):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 690):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                            
+                            elif(ball.colliderect(Ob2)):
+                                if(ball.x - math.fabs(ux) <= 750):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 1050):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 100):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 180):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
 
-                            if(ball.colliderect(upper)):
-                                uy = (-u)*sinendtheta
-                                ay = (-a)*sinendtheta
+                            elif(ball.colliderect(Ob3)):
+                                if(ball.x - math.fabs(ux) <= 800):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 880):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 750):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 1050):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
                                 
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
+                            elif(ball.colliderect(Ob4)):
+                                if(ball.x - math.fabs(ux) < 1200):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.x + math.fabs(ux) >= 1500):
+                                    ux = -ux
+                                    ax = -ax
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    ux += ax
+                                    uy -= ay
+                                if(ball.y - math.fabs(uy) <= 450):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
+                                if(ball.y + math.fabs(uy) >= 750):
+                                    uy = -uy
+                                    ay = -ay
+                                    ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                    uy += ay
+                                    ux -= ax
 
-                            if(ball.colliderect(right)):
-                                ux = (-u)*cosendtheta
-                                ax = (-a)*cosendtheta
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
+                            elif(ball.colliderect(lower)):
+                                uy = -uy
+                                ay = -ay
+                                ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                uy += ay
+                                ux -= ax
 
-                            if(ball.colliderect(left)):
-                                ux = (-u)*cosendtheta
-                                ax = (-a)*cosendtheta
-                                
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
-                            if(not ball.colliderect(lower) and not ball.colliderect(upper) and not ball.colliderect(right) and not ball.colliderect(left)):
-                                if(case == 1):
-                                    ball.x += ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 2):
-                                    ball.x -= ux - ax/2
-                                    ball.y -= uy - ay/2
-                                elif(case == 3):
-                                    ball.x -= ux - ax/2
-                                    ball.y += uy - ay/2
-                                else:
-                                    ball.x += ux - ax/2
-                                    ball.y += uy - ay/2
+                            elif(ball.colliderect(upper)):
+                                uy = -uy
+                                ay = -ay
+                                ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                uy += ay
+                                ux -= ax
+
+                            elif(ball.colliderect(right)):
+                                ux = -ux
+                                ax = -ax
+                                ball,ux,uy,ax,ax = A(ball,ux,uy,ax,ay,case)
+                                ux += ax
+                                uy -= ay
+
+                            elif(ball.colliderect(left)):
+                                ux = -ux
+                                ax = -ax
+                                ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                ux += ax
+                                uy -= ay
+                            else:
+                                ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
                             
                             
                                                         
                                                         
-                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk)
+                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
                             
 
                             i += u - a/2
@@ -387,9 +534,8 @@ def game(ball,screen2,balls,event,count,hole):
                                 break
 
 
-                                
-                                    
-
+                            ux -= ax
+                            uy -= ay
                             u -= a
                         
                         
@@ -408,7 +554,7 @@ def game(ball,screen2,balls,event,count,hole):
 
 
 
-def plot(ball, screen2, hole, Strokes, lineplot, h , k):
+def plot(ball, screen2, hole, Strokes, lineplot, h , k, colour):
 
     pygame.draw.rect(screen2, (0, 175, 0), [0, 0, 1920, 1080])
 
@@ -422,11 +568,17 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
 
     
 
-    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(255,255,255))            #NUMBER OF STROKES
+    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
     screen2.blit(stroke_text,(880,0))
 
-    Strokes+=1
     
+
+    if(colour == "R"):
+        text3 = smallfont.render("X", True, (255, 0 , 0))
+        screen2.blit(text3,(1880,0))
+    if(colour == "W"):
+        text3 = smallfont.render("X", True, (255,255,255))
+        screen2.blit(text3,(1880,0))
     
     
 
@@ -483,19 +635,19 @@ def play():
     upper = pygame.Rect(30, 30, 1860, 10)
     right = pygame.Rect(1890, 30, 10, 1020)
 
+    global Ob1,Ob2,Ob3,Ob4
     Ob1=pygame.Rect(500,390,80,300)
     Ob2=pygame.Rect(750,100,300,80)
     Ob3=pygame.Rect(800,750,80,300)
     Ob4=pygame.Rect(1200,450,300,300)
 
-    #Strokes=0                                                           #  STROKES
     
     count1 = 0
     count = 0
    
     while not done:
         
-        
+        mouse = pygame.mouse.get_pos()
         for event in pygame.event.get():
 
             count3 = 0
@@ -503,7 +655,7 @@ def play():
 
                 ab = ball.x+150
                 
-                plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y)
+                plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y,colour = "W")
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
@@ -511,14 +663,20 @@ def play():
                 if(count3 == 0):
 
                     ab = ball.x+150
-                    plot(ball,screen,hole, Strokes, lineplot = True,h =ab , k = ball.y)
+                    plot(ball,screen2,hole, Strokes, lineplot = True,h =ab , k = ball.y, colour = "W")
                     count3 += 1
                 
                     game(ball,screen2,balls,event,count,hole)
                     
-               
+            
+            if(event.type == pygame.MOUSEBUTTONDOWN):
+                if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
+                    done = True
+            
             if(event.type == pygame.QUIT):
                 done = True
+        if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
+            plot(ball,screen2,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
        
 
 done = False
