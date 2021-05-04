@@ -17,12 +17,12 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 
 
 Strokes=0
-Strokes_font=pygame.font.SysFont("Corbel",30)
+Strokes_font=pygame.font.SysFont("Corbel",40)
 
 
-def game(ball,screen2,balls,Strokes,event,count,hole):
+def game(ball,screen2,balls,event,count,hole):
 
-    
+    global Strokes
     
     v = 1
     theta = v/150
@@ -87,7 +87,7 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         t2 = time.time()
                         
                         
-                        #Strokes+=1
+                        Strokes+=1
                         
                         
 
@@ -275,7 +275,7 @@ def game(ball,screen2,balls,Strokes,event,count,hole):
                         t2 = time.time()
                         T = t2 - t1
                         
-                        #Strokes+=1
+                        Strokes+=1
                         
 
                         u, a = Ball.move(T)
@@ -422,15 +422,11 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k):
 
     
 
-    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(0,0,0))            #NUMBER OF STROKES
-    screen2.blit(stroke_text,(1750,5))
+    stroke_text=Strokes_font.render("Strokes : "+str(Strokes),1,(255,255,255))            #NUMBER OF STROKES
+    screen2.blit(stroke_text,(880,0))
 
     Strokes+=1
-<<<<<<< HEAD
-    print(Strokes)
-=======
     
->>>>>>> New
     
     
 
@@ -518,7 +514,7 @@ def play():
                     plot(ball,screen,hole, Strokes, lineplot = True,h =ab , k = ball.y)
                     count3 += 1
                 
-                    game(ball,screen2,balls,Strokes,event,count,hole)
+                    game(ball,screen2,balls,event,count,hole)
                     
                
             if(event.type == pygame.QUIT):
