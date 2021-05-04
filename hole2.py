@@ -226,31 +226,7 @@ def hole2():
                                         uy += ay
                                         ux -= ax
 
-                                if(ball.colliderect(Ob4)):
-                                    if(ball.x - math.fabs(ux) <= 1200):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                        ux += ax
-                                        uy -= ay
-                                    if(ball.x + math.fabs(ux) >= 1500):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                        ux += ax
-                                        uy -= ay
-                                    if(ball.y - math.fabs(uy) <= 450):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                        uy += ay
-                                        ux -= ax
-                                    if(ball.y + math.fabs(uy) >= 750):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                        uy += ay
-                                        ux -= ax
+                                
                                         
                                 if(ball.colliderect(lower)):
                                     uy = -uy
@@ -466,31 +442,7 @@ def hole2():
                                         uy += ay
                                         ux -= ax
                                     
-                                elif(ball.colliderect(Ob4)):
-                                    if(ball.x - math.fabs(ux) < 1200):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
-                                        ux += ax
-                                        uy -= ay
-                                    if(ball.x + math.fabs(ux) >= 1500):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
-                                        ux += ax
-                                        uy -= ay
-                                    if(ball.y - math.fabs(uy) <= 450):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
-                                        uy += ay
-                                        ux -= ax
-                                    if(ball.y + math.fabs(uy) >= 750):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
-                                        uy += ay
-                                        ux -= ax
+                                
 
                                 elif(ball.colliderect(lower)):
                                     uy = -uy
@@ -639,7 +591,7 @@ def hole2():
         upper = pygame.Rect(30, 30, 1860, 10)
         right = pygame.Rect(1890, 30, 10, 1020)
 
-        global Ob1,Ob2,Ob3,Ob4
+        global Ob1,Ob2,Ob3
         Ob1=pygame.Rect(400,400,250,250)
         Ob2=pygame.Rect(900,40,700,450)
         Ob3=pygame.Rect(900,560,700,490)
