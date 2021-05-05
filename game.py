@@ -20,6 +20,28 @@ text2 = smallfont.render("< Close >",True,(255,255,255))
 Strokes=0
 Strokes_font=pygame.font.SysFont("Corbel",40)
 
+def transition():
+    screen4 = pygame.display.set_mode()
+    pygame.display.toggle_fullscreen()
+    capt = pygame.display.set_caption("MiniGolf!")
+    smallfont2 = pygame.font.SysFont("Corbel", 70)
+    text31 = smallfont2.render("Level 1 Complete!", True, (255, 255, 255))
+    text32 = smallfont2.render("Strokes = "+str(Strokes),True,(255,255,255))
+    text33 = smallfont2.render("Click anywhere to Continue!",True,(255,255,255))
+    done = False
+    while not done:
+        
+        for event2 in pygame.event.get():
+            screen4.fill((0,175,0))
+            screen4.blit(text31, (710, 270))
+            screen4.blit(text32, (800, 450))
+            screen4.blit(text33, (630, 600))
+            if event2.type == pygame.MOUSEBUTTONDOWN:
+                hole2()
+                done = True
+            if event2.type == pygame.QUIT:
+                done = True
+        pygame.display.flip()
 def A(ball,ux,uy,ax,ay,case):
     if(case == 1):
         ball.x += ux - ax/2
@@ -668,6 +690,10 @@ def play():
                     count3 += 1
                 
                     game(ball,screen2,balls,event,count,hole)
+                    if(balls == []):
+                        done = True
+                        transition()
+                        break
                     
             
             if(event.type == pygame.MOUSEBUTTONDOWN):
@@ -678,6 +704,9 @@ def play():
                 done = True
         if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
             plot(ball,screen2,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+        pygame.display.flip()
+        
+        
        
 
 done = False
@@ -698,6 +727,7 @@ while not done:
 
                 done = True
                 play()
+                break
 
         if(895<=mouse[0]<=1000 and 590<=mouse[1]<=650):
             if(event.type == pygame.MOUSEBUTTONDOWN):

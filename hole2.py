@@ -637,7 +637,7 @@ def hole2():
                     done = True
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(ball,screen3,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
-
+            
     play()
         
 hole2()
