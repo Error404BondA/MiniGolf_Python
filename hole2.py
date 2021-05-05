@@ -7,7 +7,9 @@ import time
 #v,theta,sin,cos,ph,pk,count,count1,count2,count3,ball,hole,Ob1,Ob2,Ob3,Ob4,screen2,balls,event,event1,Strokes,endph,endpk,lineplot,t1,t2,T
 
 
-
+'''
+For Logic refer - game.py - documentation
+'''
 
 def hole2():
 

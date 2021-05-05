@@ -8,7 +8,6 @@ import pygame
 
 
 #defining a function for the transition between Map-1 and Map-2
-
 def transition():
 
     #initialising the required variables to their defaults
