@@ -2,6 +2,7 @@
 
 import pygame
 from setup import Ball
+from hole2 import hole2
 import math
 import time
 
@@ -550,7 +551,7 @@ def game(ball,screen2,balls,event,count,hole):
                     break
         else:
             break
-
+    
 
 
 
