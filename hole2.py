@@ -640,4 +640,3 @@ def hole2():
             
     play()
         
-hole2()
