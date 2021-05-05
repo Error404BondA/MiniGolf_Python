@@ -639,4 +639,5 @@ def hole2():
                 plot(ball,screen3,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
             
     play()
-        
+if(__name__ == "__main__"):
+    hole2()      

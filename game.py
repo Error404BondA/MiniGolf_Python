@@ -1,32 +1,14 @@
 
 #imports
-import pygame
-from setup import Ball
-from hole2 import hole2
-import math
 import time
+import math
+from hole2 import hole2
+from setup import Ball
+import pygame
 
-#a list called balls to check if the ball has fallen into the hole or not
-balls=[]
-
-#initiating pygame and setting all the required variables to their defaults
-pygame.init()
-screen = pygame.display.set_mode()     #the opening screen
-pygame.display.toggle_fullscreen()
-capt = pygame.display.set_caption("MiniGolf!")
-smallfont = pygame.font.SysFont("Corbel",45)   #the font required for the opening screen
-
-#creating the text for the opening screen
-text1 = smallfont.render("< Play >",True, (255,255,255))
-text2 = smallfont.render("< Close >",True,(255,255,255))
-
-#a variable to store the number of strokes
-Strokes=0
-
-#creating the text for the number of strokes
-Strokes_font=pygame.font.SysFont("Corbel",40)
 
 #defining a function for the transition between Map-1 and Map-2
+
 def transition():
 
     #initialising the required variables to their defaults
@@ -818,59 +800,80 @@ def play():
 
         #updating the display after each iteration
         pygame.display.flip()
-        
-        
-       
-#OPENING SCREEN
-done = False
 
-#declaring a while loop to check if the user has QUIT the program
-while not done:
 
-    #drawing the required objects on the OPENING SCREEN
-    pygame.draw.rect(screen,(0,175,0),[0,0,1920,1080])
-    screen.blit(text1,(900,530))                          #<Play> button
-    screen.blit(text2,(895,590))                          #<Close> button
+if(__name__ == "__main__"):
 
-    #initialising an event logger
-    for event in pygame.event.get():
+    #declaring a list called balls to check if the ball has fallen into the hole or not
+    balls = []
 
-        #getting the position of the mouse for the buttons on the screen
+    #initiating pygame and setting all the required variables to their defaults
+    pygame.init()
+    screen = pygame.display.set_mode()  # the opening screen
+    pygame.display.toggle_fullscreen()
+    capt = pygame.display.set_caption("MiniGolf!")
+
+    #declaring the font required for the opening screen
+    smallfont = pygame.font.SysFont("Corbel", 45)
+
+    #creating the text for the opening screen
+    text1 = smallfont.render("< Play >", True, (255, 255, 255))
+    text2 = smallfont.render("< Close >", True, (255, 255, 255))
+
+    #declaring a variable to store the number of strokes
+    Strokes = 0
+
+    #creating the text for the number of strokes
+    Strokes_font = pygame.font.SysFont("Corbel",40)
+
+    #OPENING SCREEN
+    done = False
+
+    #declaring a while loop to check if the user has QUIT the program
+    while not done:
+
+        #drawing the required objects on the OPENING SCREEN
+        pygame.draw.rect(screen,(0,175,0),[0,0,1920,1080])
+        screen.blit(text1,(900,530))                          #<Play> button
+        screen.blit(text2,(895,590))                          #<Close> button
+
+        #initialising an event logger
+        for event in pygame.event.get():
+
+            #getting the position of the mouse for the buttons on the screen
+            mouse = pygame.mouse.get_pos()
+
+            #checking if the user has clicked on the button <Play>
+            if(900<=mouse[0]<=949 and 530<=mouse[1]<=579):
+                if(event.type == pygame.MOUSEBUTTONDOWN):
+
+                    #closing the OPENING SCREEN and calling def play()
+                    done = True
+                    play()
+                    break
+
+            #checking if the user has clicked on the button <Close>
+            if(895<=mouse[0]<=1000 and 590<=mouse[1]<=650):
+                if(event.type == pygame.MOUSEBUTTONDOWN):
+
+                    #closing the OPENING SCREEN
+                    done = True
+
+            #closing the opening screen if the user clicks on the "X" button from the taskbar
+            if(event.type == pygame.QUIT):
+                done = True
+
+        #getting the position of the mouse
         mouse = pygame.mouse.get_pos()
 
-        #checking if the user has clicked on the button <Play>
-        if(900<=mouse[0]<=949 and 530<=mouse[1]<=579):
-            if(event.type == pygame.MOUSEBUTTONDOWN):
+        #checking if the user hovers the mouse over <Play> or <Close> and changing the colour of the button to Red
+        if(900 <= mouse[0] <= 949 and 530 <= mouse[1] <= 579):
+            text11 = smallfont.render("< Play >", True, (255, 0, 0))
+            screen.blit(text11, (900, 530))
 
-                #closing the OPENING SCREEN and calling def play()
-                done = True
-                play()
-                break
-
-        #checking if the user has clicked on the button <Close>
-        if(895<=mouse[0]<=1000 and 590<=mouse[1]<=650):
-            if(event.type == pygame.MOUSEBUTTONDOWN):
-
-                #closing the OPENING SCREEN
-                done = True
-
-        #closing the opening screen if the user clicks on the "X" button from the taskbar
-        if(event.type == pygame.QUIT):
-            done = True
-
-    #getting the position of the mouse
-    mouse = pygame.mouse.get_pos()
-
-    #checking if the user hovers the mouse over <Play> or <Close> and changing the colour of the button to Red
-    if(900 <= mouse[0] <= 949 and 530 <= mouse[1] <= 579):
-        text11 = smallfont.render("< Play >", True, (255, 0, 0))
-        screen.blit(text11, (900, 530))
-
-    if(895 <= mouse[0] <= 1000 and 590 <= mouse[1] <= 650):
-        text22 = smallfont.render("< Close >", True, (255, 0, 0))
-        screen.blit(text22, (895, 590))
-    
-    #updating the display after each iteration
-    pygame.display.flip()
-
-
+        if(895 <= mouse[0] <= 1000 and 590 <= mouse[1] <= 650):
+            text22 = smallfont.render("< Close >", True, (255, 0, 0))
+            screen.blit(text22, (895, 590))
+        
+        #updating the display after each iteration
+        pygame.display.flip()
