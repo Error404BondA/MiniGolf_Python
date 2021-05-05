@@ -1,5 +1,10 @@
+#imports
 import math
+
+#declaring a Ball object with required properties
 class Ball:
+
+    #declaring a function "move" to return the velocity and deceleration based on the Time interval (T)
     def move(T):
         if(T>0 and T<1):
             u,a = 5,0.1
@@ -20,17 +25,13 @@ class Ball:
         if(T>=3):
             u,a = 18,0.1
             return u,a
-
-        
-
-
-    def prop2():
-        pass
+    
+    #declaring a function "colour" to return a tuple of the RGB values of the colour required
     def colour():
         T = (255,255,255)
         return T
+
+    #declaring a function "radius" to return an integer of the radius of the ball
     def radius():
         r = 10
         return r
-    def prop3():
-        pass
