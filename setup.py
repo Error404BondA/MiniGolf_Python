@@ -7,23 +7,23 @@ class Ball:
     #declaring a function "move" to return the velocity and deceleration based on the Time interval (T)
     def move(T):
         if(T>0 and T<1):
-            u,a = 5,0.1
+            u,a = 4,0.1
             return u,a
         
         if(T>=1 and T<2):
-            u,a = 10,0.1
+            u,a = 7,0.1
             return u,a
 
         if(T>=2 and T<2.5):
-            u,a = 14,0.1
+            u,a = 10,0.1
             return u,a
 
         if(T>=2.5 and T<3):
-            u,a = 17,0.1
+            u,a = 12,0.1
             return u,a
 
         if(T>=3):
-            u,a = 18,0.1
+            u,a = 15,0.1
             return u,a
     
     #declaring a function "colour" to return a tuple of the RGB values of the colour required
