@@ -4,9 +4,6 @@ import math
 import time
 
 
-#v,theta,sin,cos,ph,pk,count,count1,count2,count3,ball,hole,Ob1,Ob2,Ob3,Ob4,screen2,balls,event,event1,Strokes,endph,endpk,lineplot,t1,t2,T
-
-
 '''
 For Logic refer - game.py - documentation
 '''
@@ -133,7 +130,6 @@ def hole2():
 
                             T = t2 - t1
                             u, a = Ball.move(T)
-                            i = 0
                             
                             sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                             cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
@@ -141,12 +137,6 @@ def hole2():
                             ux = u*(cosendtheta)
                             ax = a*cosendtheta
                             ay = a*sinendtheta
-
-                            '''
-                            Ob1 = pygame.Rect(400, 400, 250, 250)
-                            Ob2 = pygame.Rect(900, 40, 700, 450)
-                            Ob3 = pygame.Rect(900, 560, 700, 490)
-                            '''
                             
 
                             while(u>0):
@@ -270,8 +260,6 @@ def hole2():
 
                                 plot(ball, screen3, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
-                                i += u - a/2
-                                d=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
         
                                 if ball.colliderect(hole):
                                     
@@ -353,7 +341,6 @@ def hole2():
                             
 
                             u, a = Ball.move(T)
-                            i = 0
 
                             sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                             cosendtheta = (1) / (1+(tanendtheta)**2)**(1/2)
@@ -362,11 +349,6 @@ def hole2():
                             ax = a*cosendtheta
                             ay = a*sinendtheta
 
-                            '''
-                            Ob1=pygame.Rect(400,400,250,250)
-                            Ob2=pygame.Rect(900,40,700,450)
-                            Ob3=pygame.Rect(900,560,700,490)
-                            '''
 
                             while(u > 0):
 
@@ -485,9 +467,6 @@ def hole2():
                                                             
                                 plot(ball, screen3, hole, Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
                                 
-
-                                i += u - a/2
-                                k=math.sqrt((ball.x-hole.x)**2+(ball.y-hole.y)**2)
 
                                 
 
