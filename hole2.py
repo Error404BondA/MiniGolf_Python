@@ -1,5 +1,6 @@
 import pygame
 from setup import Ball
+from hole3 import hole3
 import math
 import time
 
@@ -23,6 +24,33 @@ def hole2():
     Strokes=0
 
     Strokes_font=pygame.font.SysFont("Corbel",40)
+
+    def transition():
+
+        screen5 = pygame.display.set_mode()
+        pygame.display.toggle_fullscreen()
+        capt = pygame.display.set_caption("MiniGolf!")
+
+        smallfont2 = pygame.font.SysFont("Corbel",70)
+        text31 = smallfont2.render("Level 2 Complete!",True,(255,255,255))
+        text32 = smallfont2.render("Strokes = "+str(Strokes),True,(255,255,255))
+        text33 = smallfont2.render("Click anywhere to Continue!",True,(255,255,255))
+
+        done = False
+        while not done:
+            for event2 in pygame.event.get():
+                screen5.fill((0,175,0))
+                screen5.blit(text31,(710,270))
+                screen5.blit(text32,(800,450))
+                screen5.blit(text33,(630,600))
+
+                if event2.type == pygame.MOUSEBUTTONDOWN:
+                    hole3()
+                    done = True
+
+                if event2.type == pygame.QUIT:
+                    done = True
+            pygame.display.flip()
 
     def A(ball,ux,uy,ax,ay,case):
         if(case == 1):
@@ -116,11 +144,10 @@ def hole2():
 
                     if event1.type == pygame.MOUSEBUTTONDOWN:
 
-                        if(count % 2 == 0):  # => count = 0,2,4,6,8....
+                        if(count % 2 == 0):  
                             t1 = time.time()
                             count += 1
                         else:
-                            # => count = 1,3,5,7,.....
                             t2 = time.time()
                             
                             
@@ -300,7 +327,6 @@ def hole2():
                         endph = ph
                         endpk = pk
                         plot(ball, screen3, hole, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
-
                         if(endph > ball.x and endpk < ball.y):
                             tanendtheta = (ball.y - endpk)/(endph - ball.x)
                             case = 1
@@ -328,12 +354,11 @@ def hole2():
 
                     if event1.type == pygame.MOUSEBUTTONDOWN:
 
-                        if(count % 2 == 0):  # => count = 0,2,4,6,8....
+                        if(count % 2 == 0): 
                             t1 = time.time()
                             count += 1
 
                         else:
-                            # => count = 1,3,5,7,.....
                             t2 = time.time()
                             T = t2 - t1
                             
@@ -608,6 +633,11 @@ def hole2():
                         count3 += 1
                     
                         game(ball,screen3,balls,event,count,hole)
+
+                        if(balls == []):
+                            done = True
+                            transition()
+                            break
                         
                 
                 if(event.type == pygame.MOUSEBUTTONDOWN):
@@ -618,6 +648,7 @@ def hole2():
                     done = True
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(ball,screen3,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+            pygame.display.flip()
             
     play()
 if(__name__ == "__main__"):
