@@ -190,7 +190,7 @@ def game(ball,screen2,balls,event,count,hole):
         #checking if the user has exited out of the DIRECTION SETTER
         elif(count2 == 1):
             for event2 in pygame.event.get():
-            #initialising another event logger to set the power of the shot
+                #initialising another event logger to set the power of the shot
                 if event2.type == pygame.MOUSEBUTTONDOWN:
                     t1 = time.time()
                     pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
