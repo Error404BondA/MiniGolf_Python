@@ -189,221 +189,240 @@ def game(ball,screen2,balls,event,count,hole):
         
         #checking if the user has exited out of the DIRECTION SETTER
         elif(count2 == 1):
-
+            for event2 in pygame.event.get():
             #initialising another event logger to set the power of the shot
-            for event1 in pygame.event.get():
-
-                #Power is set from the duration between two MOUSEBUTTONDOWN events. t1 and t2 take the time at which they were done
-                if event1.type == pygame.MOUSEBUTTONDOWN:
-
-                    #a counter variable to check for the nth click where n belongs to {0,1,2,3,4,5,...}
-
-                    if(count % 2 == 0):  # if count = 0,2,4,6,8.... i.e the first clicks(always even numbers)
-                        t1 = time.time()
-                        count += 1
-                    else:
-                        # if  count = 1,3,5,7,..... i.e the second clicks(always odd numbers)
-                        t2 = time.time()
+                if event2.type == pygame.MOUSEBUTTONDOWN:
+                    t1 = time.time()
+                    pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
+                    pygame.display.update()
+                    i = 1040
+                    cu = 0
+                    while(True):
+                        print(i)
+                        if(i == 1040):
+                            pygame.draw.rect(screen2,(0,0,0),[5,840,20,200])
+                            pygame.display.update()
+                            t = -0.25
+                            k = 1
+                        if(i == 840):
+                            pygame.draw.rect(screen2,(0,0,0),[5,840,20,200])
+                            pygame.display.update()
+                            t = 0.25
+                            k = 2
+                        if(k == 1):
+                            pygame.draw.rect(screen2,(255,0,0),[5,i,20,1040-i])
+                        if(k == 2):
+                            pygame.draw.rect(screen2,(255,0,0),[5,i,20,1040-i])
+                        pygame.display.update()
                         
-                        #raising the Strokes varible by 1 to display it on the screen
-                        Strokes+=1
-                        
-                        
-                        #taking the time interval between two clicks from t2 and t1
-                        T = t2 - t1
+                        flag = 0
+                        for event1 in pygame.event.get():
+                            if event1.type == pygame.MOUSEBUTTONDOWN:
+                                t2 = time.time()
+                                
+                                #raising the Strokes varible by 1 to display it on the screen
+                                Strokes+=1
+                                
+                                
+                                #taking the time interval between two clicks from t2 and t1
+                                T = t2 - t1
 
-                        #setting the deceleration and the initial velocity of the ball from the different cases under Ball.move() from class Ball
-                        u, a = Ball.move(T)
-                        
-                        #calculating the sine and cosine of the final angle made by the line with the horizontal from tanendtheta
-                        sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
-                        cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
-                        
-                        #initialising the x component and the y components of the velocity and deceleration of the ball
-                        uy = u*(sinendtheta)
-                        ux = u*(cosendtheta)
-                        ax = a*cosendtheta
-                        ay = a*sinendtheta
+                                #setting the deceleration and the initial velocity of the ball from the different cases under Ball.move() from class Ball
+                                u, a = Ball.move(T)
+                                
+                                #calculating the sine and cosine of the final angle made by the line with the horizontal from tanendtheta
+                                sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
+                                cosendtheta = (1)/(1+(tanendtheta)**2)**(1/2)
+                                
+                                #initialising the x component and the y components of the velocity and deceleration of the ball
+                                uy = u*(sinendtheta)
+                                ux = u*(cosendtheta)
+                                ax = a*cosendtheta
+                                ay = a*sinendtheta
 
-                        #running a while loop till the ball comes to rest and moving the ball till it does
-                        while(u>0):
+                                #running a while loop till the ball comes to rest and moving the ball till it does
+                                while(u>0):
 
-                            #checking if during the motion the ball has collided with any obstacles named as Ob1, Ob2.... Obn (in all the maps)
-                            '''
-                            For this we get the surface with which the ball has collided from the coordinates of the centre of the circle just 1s before the collision
-                            Changing the values of the components that needs to be changed to reflect the ball from that surface
-                            Calling the respective functions to handle the case of direction and return it for plotting on the screen
-                            Same logic holds for each obstacle
-                            '''
+                                    #checking if during the motion the ball has collided with any obstacles named as Ob1, Ob2.... Obn (in all the maps)
+                                    '''
+                                    For this we get the surface with which the ball has collided from the coordinates of the centre of the circle just 1s before the collision
+                                    Changing the values of the components that needs to be changed to reflect the ball from that surface
+                                    Calling the respective functions to handle the case of direction and return it for plotting on the screen
+                                    Same logic holds for each obstacle
+                                    '''
 
-                            if(ball.colliderect(Ob1)):
-                                if(ball.x - math.fabs(ux) <= 500):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
+                                    if(ball.colliderect(Ob1)):
+                                        if(ball.x - math.fabs(ux) <= 500):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                            
+                                        if(ball.x + math.fabs(ux) >= 580):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.y - math.fabs(uy) <= 390):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+                                        if(ball.y + math.fabs(uy) >= 690):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+
+
+                                    if(ball.colliderect(Ob2)):
+                                        if(ball.x - math.fabs(ux) <= 750):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.x + math.fabs(ux) >= 1050):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.y - math.fabs(uy) <= 100):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+                                        if(ball.y + math.fabs(uy) >= 180):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+
                                     
-                                if(ball.x + math.fabs(ux) >= 580):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
+                                    if(ball.colliderect(Ob3)):
+                                        if(ball.x - math.fabs(ux) <= 800):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.x + math.fabs(ux) >= 880):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.y - math.fabs(uy) <= 750):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+                                        if(ball.y + math.fabs(uy) >= 1050):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+
+                                    if(ball.colliderect(Ob4)):
+                                        if(ball.x - math.fabs(ux) <= 1200):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.x + math.fabs(ux) >= 1500):
+                                            ux = -ux
+                                            ax = -ax
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ux += ax
+                                            uy -= ay
+                                        if(ball.y - math.fabs(uy) <= 450):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+                                        if(ball.y + math.fabs(uy) >= 750):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            uy += ay
+                                            ux -= ax
+                                    
+                                    #checking if the ball has collided with the lower boundary of the Map
+                                    if(ball.colliderect(lower)):
+                                        uy = -uy
+                                        ay = -ay
+                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ux -= ax
+                                        uy += ay
+
+                                    #checking if the ball has collided with the upper boundary of the Map
+                                    if(ball.colliderect(upper)):
+                                        uy = -uy
+                                        ay = -ay
+                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        uy += ay
+                                        ux -= ax
+                                        
+                                    #checking if the ball has collided with the right boundary of the Map
+                                    if(ball.colliderect(right)):
+                                        ux = -ux
+                                        ax = -ax
+                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ux += ax
+                                        uy -= ay
+                                    
+                                    #checking if the ball has collided with the upper boundary of the Map
+                                    if(ball.colliderect(left)):
+                                        ux = -ux
+                                        ax = -ax
+                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ux += ax
+                                        uy -= ay
+                                    
+                                    #checking if it is the normal case
+                                    if(not ball.colliderect(left)):
+                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        
+
+                                    #plotting the new coordinates of the ball from def plot()
+                                    plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
+
+
+                                    #checking if the ball has fallen into the hole
+                                    if ball.colliderect(hole):
+                                        #clearing the list balls i.e. removing the element ball from the list balls
+                                        balls.clear()
+                                        break
+
+                                    #changing the components of velocity for the normal case
+                                    ux -= ax
                                     uy -= ay
-                                if(ball.y - math.fabs(uy) <= 390):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-                                if(ball.y + math.fabs(uy) >= 690):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
 
+                                    #changing the net velocity
+                                    u -= a
 
-                            if(ball.colliderect(Ob2)):
-                                if(ball.x - math.fabs(ux) <= 750):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.x + math.fabs(ux) >= 1050):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.y - math.fabs(uy) <= 100):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-                                if(ball.y + math.fabs(uy) >= 180):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
+                                flag = 1
+                                #raising the count for the next iteration of the whole loop
+                                count += 1
 
-                            
-                            if(ball.colliderect(Ob3)):
-                                if(ball.x - math.fabs(ux) <= 800):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.x + math.fabs(ux) >= 880):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.y - math.fabs(uy) <= 750):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-                                if(ball.y + math.fabs(uy) >= 1050):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-
-                            if(ball.colliderect(Ob4)):
-                                if(ball.x - math.fabs(ux) <= 1200):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.x + math.fabs(ux) >= 1500):
-                                    ux = -ux
-                                    ax = -ax
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    ux += ax
-                                    uy -= ay
-                                if(ball.y - math.fabs(uy) <= 450):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-                                if(ball.y + math.fabs(uy) >= 750):
-                                    uy = -uy
-                                    ay = -ay
-                                    ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                    uy += ay
-                                    ux -= ax
-                            
-                            #checking if the ball has collided with the lower boundary of the Map
-                            if(ball.colliderect(lower)):
-                                uy = -uy
-                                ay = -ay
-                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                ux -= ax
-                                uy += ay
-
-                            #checking if the ball has collided with the upper boundary of the Map
-                            if(ball.colliderect(upper)):
-                                uy = -uy
-                                ay = -ay
-                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                uy += ay
-                                ux -= ax
-                                
-                            #checking if the ball has collided with the right boundary of the Map
-                            if(ball.colliderect(right)):
-                                ux = -ux
-                                ax = -ax
-                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                ux += ax
-                                uy -= ay
-                            
-                            #checking if the ball has collided with the upper boundary of the Map
-                            if(ball.colliderect(left)):
-                                ux = -ux
-                                ax = -ax
-                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                ux += ax
-                                uy -= ay
-                            
-                            #checking if it is the normal case
-                            if(not ball.colliderect(left)):
-                                ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
-                                
-
-                            #plotting the new coordinates of the ball from def plot()
-                            plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
-
-
-                            #checking if the ball has fallen into the hole
-                            if ball.colliderect(hole):
-                                #clearing the list balls i.e. removing the element ball from the list balls
-                                balls.clear()
-                                break
-
-                            #changing the components of velocity for the normal case
-                            ux -= ax
-                            uy -= ay
-
-                            #changing the net velocity
-                            u -= a
-
+                                #raising count2 to signify that one cycle of direction setting and shooting is done
+                                count2 += 1
+                        i += t
+                        if(flag == 1):
+                            break
                         
-                        #raising the count for the next iteration of the whole loop
-                        count += 1
-
-                        #raising count2 to signify that one cycle of direction setting and shooting is done
-                        count2 += 1
-
+                        
                 #to check if the user has clicked on the "X" button from the taskbar
                 if(event1.type == pygame.QUIT):
                     pygame.quit()
