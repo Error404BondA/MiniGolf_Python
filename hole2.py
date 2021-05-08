@@ -141,7 +141,7 @@ def hole2():
 
             elif(count2 == 1):
                 for event1 in pygame.event.get():
-
+    
                     if event1.type == pygame.MOUSEBUTTONDOWN:
 
                         if(count % 2 == 0):  
