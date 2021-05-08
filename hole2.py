@@ -327,7 +327,6 @@ def hole2():
                         endph = ph
                         endpk = pk
                         plot(ball, screen3, hole, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
-
                         if(endph > ball.x and endpk < ball.y):
                             tanendtheta = (ball.y - endpk)/(endph - ball.x)
                             case = 1
