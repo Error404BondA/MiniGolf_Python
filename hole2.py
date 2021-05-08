@@ -10,7 +10,7 @@ For Logic refer - game.py - documentation
 '''
 
 def hole2():
-
+    
     balls=[]
 
     pygame.init()
