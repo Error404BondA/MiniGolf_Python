@@ -209,10 +209,8 @@ def game(ball,screen2,balls,event,count,hole):
                             pygame.display.update()
                             t = 0.25
                             k = 2
-                        '''
                         if(k == 1):
                             pygame.draw.rect(screen2,(255,0,0),[5,i,20,1040-i])
-                        '''
                         if(k == 2):
                             pygame.draw.rect(screen2,(255,0,0),[5,i,20,1040-i])
                         pygame.display.update()
