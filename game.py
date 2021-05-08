@@ -104,7 +104,7 @@ def D(ball,ux,uy,ax,ay,case):
     #returning the changed values to def game()
     return ball,ux,uy,ax,ay
 
-def game(ball,screen2,balls,event,count,hole):
+def game(ball,screen2,balls,event,hole):
 
     #making the variable Strokes global
     global Strokes
@@ -810,7 +810,6 @@ def play():
 
     #initialising the counter variables count1 (to check for the initialising click on the screen by the user) and count (to check for the power setting clicks by the user)
     count1 = 0
-    count = 0
 
     #declaring a while loop to run until the user is not done
     while not done:
@@ -846,7 +845,7 @@ def play():
                     count3 += 1
 
                     #calling the function def game() to start the game
-                    game(ball,screen2,balls,event,count,hole)
+                    game(ball,screen2,balls,event,hole)
 
                     #checking if the ball has fallen into the hole and calling def transition() by closing the game screen
                     if(balls == []):
