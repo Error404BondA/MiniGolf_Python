@@ -329,8 +329,7 @@ def hole2():
 
                 ph -= v*sin
                 pk -= v*cos
-                plot(ball, screen3, hole, Strokes,
-                     lineplot=True, h=ph, k=pk, colour="W")
+                plot(ball, screen3, hole, Strokes,lineplot=True, h=ph, k=pk, colour="W")
                 theta += v/150
                 cos = math.cos(theta)
                 sin = math.sin(theta)
@@ -342,8 +341,7 @@ def hole2():
                         count2 += 1
                         endph = ph
                         endpk = pk
-                        plot(ball, screen3, hole, Strokes,
-                             lineplot=True, h=endph, k=endpk, colour="W")
+                        plot(ball, screen3, hole, Strokes,lineplot=True, h=endph, k=endpk, colour="W")
                         if(endph > ball.x and endpk < ball.y):
                             tanendtheta = (ball.y - endpk)/(endph - ball.x)
                             case = 1
