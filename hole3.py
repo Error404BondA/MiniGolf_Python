@@ -329,6 +329,9 @@ def hole3():
                                     flag=1
                                     count2 += 1
                             i+=t
+                            if(flag == 1):
+                                break
+                            
                     if(event1.type == pygame.QUIT):
                         pygame.quit()
                         break
