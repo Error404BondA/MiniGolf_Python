@@ -22,10 +22,10 @@ class Ball:
             u,a=5,0.1
 
         elif TIME>=1 and TIME<2:
-            u,a=10,0.1
+            u,a=8,0.1
         
         elif TIME>=2 and TIME<3:
-            u,a=15,0.1
+            u,a=11,0.1
 
         return u,a
 
