@@ -321,6 +321,11 @@ def hole3():
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
+
+                                            j = 0
+                                            while(j<=10**7):
+                                                j += 1
+                                            
                                             balls.clear()
                                             break
                                         ux -= ax
