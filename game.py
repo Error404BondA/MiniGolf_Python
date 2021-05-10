@@ -48,7 +48,7 @@ def transition():
         pygame.display.flip()
 
 #defining a function to repetitively move the ball according to the case from def game()
-def A(ball,ux,uy,ax,ay,case):
+def A(ux,uy,ax,ay,case):
 
     ''' 
     When the key A is pressed, moving the ball along the direction set by the User(all angles are taken in the direction of rotation of the line)
@@ -75,7 +75,7 @@ def A(ball,ux,uy,ax,ay,case):
     #returning the changed values to def game()
     return ball,ux,uy,ax,ay
 
-def D(ball,ux,uy,ax,ay,case):
+def D(ux,uy,ax,ay,case):
 
     '''
     When the key D is pressed, moving the ball along the direction set by the User(all angles are taken in the direction of rotation of the line)
@@ -105,10 +105,10 @@ def D(ball,ux,uy,ax,ay,case):
     #returning the changed values to def game()
     return ball,ux,uy,ax,ay
 
-def game(ball,screen2,balls,event,hole):
+def game(screen2,balls,event):
 
     #making the variable Strokes global
-    global Strokes
+    global Strokes,ball
     
     #declaring a variable v to set the speed of the line around the centre of the ball
     v = 1
@@ -138,7 +138,7 @@ def game(ball,screen2,balls,event,hole):
             #changing the values of the end points of the line ph and pk and calling the function def plot() to plot the new position of the line
             ph -= v*sin
             pk += v*cos
-            plot(ball, screen2, hole,Strokes, lineplot=True, h=ph, k=pk,colour = "W")
+            plot(screen2,Strokes, lineplot=True, h=ph, k=pk,colour = "W")
 
             #changing the value of theta as per the series (1/150),(2/150),(3/150) .... 
             theta += v/150
@@ -159,7 +159,7 @@ def game(ball,screen2,balls,event,hole):
                     #extracting the values of the last endpoint of the line i.e. endph and endpk and plotting the line at that position
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
+                    plot(screen2,Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
                     
                     #setting the cases according to the nature of the endph and endpk with respect to the centre of the ball(all the cases are documented under def A() and def D())
                     #calculating tan theta which is the slope of the line w.r.t the horizontal and storing it in tanendtheta
@@ -280,26 +280,26 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 500):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                             
                                         if(ball.x + math.fabs(ux) >= 580):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 390):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 690):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
 
@@ -308,25 +308,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 750):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 1050):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 100):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 180):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
 
@@ -335,25 +335,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 800):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 880):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 750):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 1050):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
 
@@ -361,25 +361,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 1200):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 1500):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 450):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 750):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                     
@@ -387,7 +387,7 @@ def game(ball,screen2,balls,event,hole):
                                     if(ball.colliderect(lower)):
                                         uy = -uy
                                         ay = -ay
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                         ux -= ax
                                         uy += ay
 
@@ -395,7 +395,7 @@ def game(ball,screen2,balls,event,hole):
                                     if(ball.colliderect(upper)):
                                         uy = -uy
                                         ay = -ay
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                         uy += ay
                                         ux -= ax
                                         
@@ -403,7 +403,7 @@ def game(ball,screen2,balls,event,hole):
                                     if(ball.colliderect(right)):
                                         ux = -ux
                                         ax = -ax
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                         ux += ax
                                         uy -= ay
                                     
@@ -411,17 +411,17 @@ def game(ball,screen2,balls,event,hole):
                                     if(ball.colliderect(left)):
                                         ux = -ux
                                         ax = -ax
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                         ux += ax
                                         uy -= ay
                                     
                                     #checking if it is the normal case
                                     if(not ball.colliderect(left)):
-                                        ball,ux,uy,ax,ay = D(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
                                         
 
                                     #plotting the new coordinates of the ball from def plot()
-                                    plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
+                                    plot(screen2, Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
 
                                     #checking if the ball has fallen into the hole
@@ -470,7 +470,7 @@ def game(ball,screen2,balls,event,hole):
 
             ph -= v*sin
             pk -= v*cos
-            plot(ball, screen2, hole, Strokes, lineplot=True, h=ph, k=pk,colour = "W")
+            plot(screen2, Strokes, lineplot=True, h=ph, k=pk,colour = "W")
             theta += v/150
             cos = math.cos(theta)
             sin = math.sin(theta)
@@ -482,7 +482,7 @@ def game(ball,screen2,balls,event,hole):
                     count2 += 1
                     endph = ph
                     endpk = pk
-                    plot(ball, screen2, hole, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
+                    plot(screen2, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
 
                     if(endph > ball.x and endpk < ball.y):
                         tanendtheta = (ball.y - endpk)/(endph - ball.x)
@@ -562,25 +562,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 500):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 580):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 390):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 690):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                     
@@ -588,25 +588,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 750):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 1050):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 100):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 180):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
 
@@ -614,25 +614,25 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) <= 800):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 880):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 750):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 1050):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         
@@ -640,60 +640,60 @@ def game(ball,screen2,balls,event,hole):
                                         if(ball.x - math.fabs(ux) < 1200):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.x + math.fabs(ux) >= 1500):
                                             ux = -ux
                                             ax = -ax
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             ux += ax
                                             uy -= ay
                                         if(ball.y - math.fabs(uy) <= 450):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
                                         if(ball.y + math.fabs(uy) >= 750):
                                             uy = -uy
                                             ay = -ay
-                                            ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                            ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                             uy += ay
                                             ux -= ax
 
                                     elif(ball.colliderect(lower)):
                                         uy = -uy
                                         ay = -ay
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                         uy += ay
                                         ux -= ax
 
                                     elif(ball.colliderect(upper)):
                                         uy = -uy
                                         ay = -ay
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                         uy += ay
                                         ux -= ax
 
                                     elif(ball.colliderect(right)):
                                         ux = -ux
                                         ax = -ax
-                                        ball,ux,uy,ax,ax = A(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ax = A(ux,uy,ax,ay,case)
                                         ux += ax
                                         uy -= ay
 
                                     elif(ball.colliderect(left)):
                                         ux = -ux
                                         ax = -ax
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                         ux += ax
                                         uy -= ay
                                     else:
-                                        ball,ux,uy,ax,ay = A(ball,ux,uy,ax,ay,case)
+                                        ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                     
                                                 
-                                    plot(ball, screen2, hole, Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+                                    plot(screen2,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
                                     
 
                                     if ball.colliderect(hole):
@@ -723,17 +723,18 @@ def game(ball,screen2,balls,event,hole):
 
 
 #declaring a function plot which plots the required obstacles, ball, etc. on screen2
-def plot(ball, screen2, hole, Strokes, lineplot, h , k, colour):
+def plot(screen2,Strokes, lineplot, h , k, colour):
 
     
     #filling the screen with the required GREEN colour
     screen2.fill((0,175,0))
 
     #plotting the boundaries for the Map
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left boundary
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # Lower boundary
-    pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper boundary
-    pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right boundary
+    global left,lower,upper,right
+    left = pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left boundary
+    lower = pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # Lower boundary
+    upper = pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper boundary
+    right = pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right boundary
 
     
     #plotting the new Strokes counter from def game()
@@ -752,28 +753,29 @@ def plot(ball, screen2, hole, Strokes, lineplot, h , k, colour):
     
 
     #drawing the obstacles for hole 1
-    pygame.draw.rect(screen2,(0,0,0),(500,390,80,300))
+    global Ob1,Ob2,Ob3,Ob4
+    Ob1 = pygame.draw.rect(screen2,(0,0,0),(500,390,80,300))
 
-    pygame.draw.rect(screen2,(0,0,0),(750,100,300,80))
+    Ob2 = pygame.draw.rect(screen2,(0,0,0),(750,100,300,80))
     
-    pygame.draw.rect(screen2,(0,0,0),(800,750,80,300))
+    Ob3 = pygame.draw.rect(screen2,(0,0,0),(800,750,80,300))
 
-    pygame.draw.rect(screen2,(0,0,0),(1200,450,300,300))
+    Ob4 = pygame.draw.rect(screen2,(0,0,0),(1200,450,300,300))
 
 
 
     #screen2.blit(flag,(1740,570))
 
+    pygame.draw.circle(screen2,(255,255,255),(ball.x,ball.y),10)
+
     #drawing the hole at the right of the screen
-    pygame.draw.circle(screen2,(0,0,0),(hole.x+(6/math.sqrt(2)),hole.y+(6/math.sqrt(2))),20)
+    global hole
+    hole = pygame.draw.circle(screen2,(0,0,0),(1770,540),20)
 
-
-    #drawing the ball
-    pygame.draw.circle(screen2,Ball.colour(),(ball.x+(1/math.sqrt(2)),ball.y+(1/math.sqrt(2))),Ball.radius())
 
     #drawing the line based on the first click or if the ball has fallen into the hole
     if lineplot == True and len(balls)==1:
-        line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x+(4/(math.sqrt(2))), ball.y+(4/(math.sqrt(2)))), (h+(4/math.sqrt(2)),k+(4/math.sqrt(2))))
+        line =  pygame.draw.line(screen2, (255, 255, 255),(ball.x, ball.y), (h,k))
 
     #updating the display
     pygame.display.update()
@@ -792,31 +794,12 @@ def play():
     #a variable done to check if the user has QUIT the program
     done = False
 
-    #declaring a Rect object for the ball and appending it to list balls
-    ball = pygame.Rect(150-(4/math.sqrt(2)), 540-(4/math.sqrt(2)), 4,4)
+    global ball
+    ball = pygame.draw.circle(screen2,Ball.colour(),(150,540),Ball.radius())
     balls.append(ball)
 
 
-    #declaring a Rect object for the hole
-    hole=pygame.Rect(1770-(6/math.sqrt(2)),540-(6/math.sqrt(2)),6,6)
-
-
-    #globalising the boundary variables and declaring them as Rect objects
-    global left,lower,upper,right
-    left = pygame.Rect(30, 30, 10, 1030)
-    lower = pygame.Rect(30, 1050, 1870, 10)
-    upper = pygame.Rect(30, 30, 1860, 10)
-    right = pygame.Rect(1890, 30, 10, 1020)
-
-
-    #globalising the obstacle variables and declaring them as Rect objects
-    global Ob1,Ob2,Ob3,Ob4
-    Ob1=pygame.Rect(500,390,80,300)
-    Ob2=pygame.Rect(750,100,300,80)
-    Ob3=pygame.Rect(800,750,80,300)
-    Ob4=pygame.Rect(1200,450,300,300)
-
-    #initialising the counter variables count1 (to check for the initialising click on the screen by the user) and count (to check for the power setting clicks by the user)
+    #initialising the counter variables count1 (to check for the initialising click on the screen by the user)
     count1 = 0
 
     #declaring a while loop to run until the user is not done
@@ -838,7 +821,7 @@ def play():
                 ab = ball.x+150
                 
                 #calling def plot() to plot all the required objects
-                plot(ball, screen2,hole, Strokes, lineplot = False, h = ab, k = ball.y,colour = "W")
+                plot(screen2, Strokes, lineplot = False, h = ab, k = ball.y,colour = "W")
 
                 #raising the count1 to 1 if the mouse is clicked
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -849,11 +832,11 @@ def play():
                 #if the count3 is zero that means that the cycle is just starting, therefore we plot the line and start the game
                 if(count3 == 0):
                     ab = ball.x+150
-                    plot(ball,screen2,hole, Strokes, lineplot = True,h =ab , k = ball.y, colour = "W")
+                    plot(screen2, Strokes, lineplot = True,h =ab , k = ball.y, colour = "W")
                     count3 += 1
 
                     #calling the function def game() to start the game
-                    game(ball,screen2,balls,event,hole)
+                    game(screen2,balls,event)
 
                     #checking if the ball has fallen into the hole and calling def transition() by closing the game screen
                     if(balls == []):
@@ -872,7 +855,7 @@ def play():
 
         #checking if the mouse is hovered over the "X" button on top and changing the colour of the button to red
         if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
-            plot(ball,screen2,hole,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+            plot(screen2,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
 
         #updating the display after each iteration
         pygame.display.flip()
