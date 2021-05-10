@@ -3,6 +3,11 @@ from setup import Ball
 import math
 import time
 
+pygame.mixer.init()
+
+BALL_HIT_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_HIT_SOUNDS.mp3')
+BALL_FALL_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_FALL_SOUNDS.mp3')
+
 '''
 For logic Refer - game.py documentation
 '''
