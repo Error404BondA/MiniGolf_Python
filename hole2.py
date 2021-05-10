@@ -3,11 +3,17 @@ from setup import Ball
 from hole3 import hole3
 import math
 import time
+<<<<<<< HEAD
 
 pygame.mixer.init()
 
 BALL_HIT_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_HIT_SOUNDS.mp3')
 BALL_FALL_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_FALL_SOUNDS.mp3')
+=======
+pygame.mixer.init()
+BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
+BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
+>>>>>>> a58eb737b3d83c060a75e2b581d0e5e7b8cc8f4e
 
 '''
 For Logic refer - game.py - documentation
@@ -539,6 +545,11 @@ def hole2():
 
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
+
+                                            j = 0
+                                            while(j<=10**7):
+                                                j += 1
+                                            
                                             balls.clear()
                                             break
 
