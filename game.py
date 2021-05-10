@@ -706,7 +706,7 @@ def game(screen2,balls,event):
                                         j = 0
                                         while(j<=10**7):
                                             j += 1
-
+                                            
                                         balls.clear()
                                         break
 

@@ -327,7 +327,11 @@ def hole3():
                                             j = 0
                                             while(j<=10**7):
                                                 j += 1
+<<<<<<< HEAD
 
+=======
+                                            
+>>>>>>> aea6797c6ec993981925c887b479dec1960bf0f4
                                             balls.clear()
                                             break
                                         ux -= ax
