@@ -5,6 +5,7 @@ import math
 from hole2 import hole2
 from setup import Ball
 import pygame
+pygame.mixer.init()
 
 
 #defining a function for the transition between Map-1 and Map-2
@@ -239,6 +240,7 @@ def game(ball,screen2,balls,event,hole):
                         #initialising an event logger for the second MOUSEBUTTONDOWN event
                         for event1 in pygame.event.get():
                             if event1.type == pygame.MOUSEBUTTONDOWN:
+                                BALL_HIT_SOUND.play()
 
                                 #recording the time when the second click happens
                                 t2 = time.time()
@@ -424,6 +426,8 @@ def game(ball,screen2,balls,event,hole):
 
                                     #checking if the ball has fallen into the hole
                                     if ball.colliderect(hole):
+                                        BALL_FALL_SOUND.play()
+
                                         #clearing the list balls i.e. removing the element ball from the list balls
                                         balls.clear()
                                         break
@@ -533,6 +537,8 @@ def game(ball,screen2,balls,event,hole):
                         for event1 in pygame.event.get():
                             
                             if event1.type == pygame.MOUSEBUTTONDOWN:
+
+                                BALL_HIT_SOUND.play()
                                 t2 = time.time()
                                 T = t2 - t1
                                 
@@ -541,6 +547,7 @@ def game(ball,screen2,balls,event,hole):
 
                                 u, a = Ball.move(T)
 
+                                
                                 sinendtheta = (tanendtheta) / (1+(tanendtheta)**2)**(1/2)
                                 cosendtheta = (1) / (1+(tanendtheta)**2)**(1/2)
                                 ux = u*cosendtheta
@@ -690,10 +697,11 @@ def game(ball,screen2,balls,event,hole):
                                     
 
                                     if ball.colliderect(hole):
+                                        BALL_FALL_SOUND.play()
                                         balls.clear()
                                         break
 
-                                
+                                    
                                     ux -= ax
                                     uy -= ay
                                     u -= a
@@ -893,6 +901,9 @@ if(__name__ == "__main__"):
 
     #creating the text for the number of strokes
     Strokes_font = pygame.font.SysFont("Corbel",40)
+
+    BALL_HIT_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_HIT_SOUNDS.mp3')
+    BALL_FALL_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_FALL_SOUNDS.mp3')
 
     #OPENING SCREEN
     done = False

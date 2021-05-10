@@ -148,7 +148,7 @@ def hole3():
                             flag = 0
                             for event1 in pygame.event.get():
                                 if event1.type == pygame.MOUSEBUTTONDOWN:
-                            
+                                    BALL_HIT_SOUND.play()
                         
                                     t2 = time.time()
                             
@@ -419,6 +419,8 @@ def hole3():
                             flag = 0
                             for event1 in pygame.event.get():
                                 if event1.type==pygame.MOUSEBUTTONDOWN:
+
+                                    BALL_HIT_SOUND.play()
 
                          
 
