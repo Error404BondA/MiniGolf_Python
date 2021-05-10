@@ -6,10 +6,7 @@ pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
-pygame.mixer.init()
 
-BALL_HIT_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_HIT_SOUNDS.mp3')
-BALL_FALL_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_FALL_SOUNDS.mp3')
 
 '''
 For logic Refer - game.py documentation
@@ -326,6 +323,11 @@ def hole3():
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
+
+                                            j = 0
+                                            while(j<=10**7):
+                                                j += 1
+
                                             balls.clear()
                                             break
                                         ux -= ax
