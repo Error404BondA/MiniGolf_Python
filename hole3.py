@@ -2,6 +2,9 @@ import pygame
 from setup import Ball
 import math
 import time
+pygame.mixer.init()
+BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
+BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
 '''
 For logic Refer - game.py documentation
@@ -587,6 +590,10 @@ def hole3():
 
                                             BALL_FALL_SOUND.play()
 
+                                            j = 0
+                                            while(j<=10**7):
+                                                j += 1
+
                                             balls.clear()
                                             break
 
@@ -686,10 +693,6 @@ def hole3():
         global ball
         ball = pygame.draw.circle(screen3,Ball.colour(),(150,540),Ball.radius())
         balls.append(ball)
-
-
-        hole=pygame.Rect(1770-(6/math.sqrt(2)),540-(6/math.sqrt(2)),6,6)
-
         
         count1 = 0
     
