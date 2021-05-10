@@ -448,7 +448,7 @@ def hole2():
                                                 uy += ay
                                                 ux -= ax
 
-                                        elif(ball.colliderect(Ob2)):
+                                        if(ball.colliderect(Ob2)):
                                             if(ball.x - math.fabs(ux) <= 900):
                                                 ux = -ux
                                                 ax = -ax
@@ -474,7 +474,7 @@ def hole2():
                                                 uy += ay
                                                 ux -= ax
 
-                                        elif(ball.colliderect(Ob3)):
+                                        if(ball.colliderect(Ob3)):
                                             if(ball.x - math.fabs(ux) <= 900):
                                                 ux = -ux
                                                 ax = -ax
@@ -500,28 +500,28 @@ def hole2():
                                                 uy += ay
                                                 ux -= ax
 
-                                        elif(ball.colliderect(lower)):
+                                        if(ball.colliderect(lower)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                             uy += ay
                                             ux -= ax
 
-                                        elif(ball.colliderect(upper)):
+                                        if(ball.colliderect(upper)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                             uy += ay
                                             ux -= ax
 
-                                        elif(ball.colliderect(right)):
+                                        if(ball.colliderect(right)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ax = A(ux, uy, ax, ay, case)
                                             ux += ax
                                             uy -= ay
 
-                                        elif(ball.colliderect(left)):
+                                        if(ball.colliderect(left)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
