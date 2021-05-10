@@ -428,6 +428,10 @@ def game(screen2,balls,event):
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
 
+                                        j = 0
+                                        while(j<=10**7):
+                                            j += 1
+
                                         #clearing the list balls i.e. removing the element ball from the list balls
                                         balls.clear()
                                         break
@@ -885,8 +889,8 @@ if(__name__ == "__main__"):
     #creating the text for the number of strokes
     Strokes_font = pygame.font.SysFont("Corbel",40)
 
-    BALL_HIT_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_HIT_SOUNDS.mp3')
-    BALL_FALL_SOUND=pygame.mixer.Sound('Desktop/COMP/BALL_FALL_SOUNDS.mp3')
+    BALL_HIT_SOUND=pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
+    BALL_FALL_SOUND=pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
     #OPENING SCREEN
     done = False
