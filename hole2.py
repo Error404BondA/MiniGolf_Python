@@ -620,7 +620,8 @@ def hole2():
         done = False
 
         global ball
-        ball = pygame.draw.circle(screen3,Ball.colour(),(150, 540),Ball.radius())
+        t = (150,540)
+        ball = Ball.plot(screen3,t)
         balls.append(ball)
 
         count1 = 0
