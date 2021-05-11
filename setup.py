@@ -1,5 +1,6 @@
 #imports
 import math
+import pygame
 
 #declaring a Ball object with required properties
 class Ball:
@@ -17,7 +18,7 @@ class Ball:
         L4 = []
         L5 = []
         L6 = []
-        for i in range(0,10**2):
+        for i in range(0,10**4):
             k1 = 2 + (i-1)*6
             L1.append(k1)
             k2 = 1 + (i-1)*6
@@ -73,6 +74,8 @@ class Ball:
         r = 10
         return r
 
-
+    def plot(screen,t):
+        ball = pygame.draw.circle(screen,Ball.colour(),t,Ball.radius())
+        return ball
 
 

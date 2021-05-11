@@ -2,6 +2,7 @@ import pygame
 from setup import Ball
 import math
 import time
+from hole4_1 import hole4_1
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
@@ -27,6 +28,28 @@ def hole3():
     Strokes=0
 
     Strokes_font=pygame.font.SysFont("Corbel",40)
+    def transition():
+        screen4 = pygame.display.set_mode()
+        pygame.display.toggle_fullscreen()
+        capt = pygame.display.set_caption("MiniGolf!")
+        smallfont2 = pygame.font.SysFont("Corbel", 70)
+        text31 = smallfont2.render("Level 3 Complete!", True, (255, 255, 255))
+        text32 = smallfont2.render("Strokes = "+str(Strokes),True,(255,255,255))
+        text33 = smallfont2.render("Click anywhere to Continue!",True,(255,255,255))
+
+        done = False
+        while not done:
+            for event in pygame.event.get():
+                screen4.fill((0,175,0))
+                screen4.blit(text31, (710, 270))
+                screen4.blit(text32, (800, 450))
+                screen4.blit(text33, (630, 600))
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    done = True
+                    hole4_1()
+                if event.type == pygame.QUIT:
+                    done = True
+            pygame.display.flip()
 
     def A(ux,uy,ax,ay,case):
         if(case == 1):
@@ -698,7 +721,8 @@ def hole3():
         done = False
 
         global ball
-        ball = pygame.draw.circle(screen3,Ball.colour(),(150,540),Ball.radius())
+        t = (150,540)
+        ball = Ball.plot(screen3,t)
         balls.append(ball)
         
         count1 = 0
@@ -726,6 +750,10 @@ def hole3():
                     
                         game(screen3,balls,event)
                         
+                        if(balls == []):
+                            done = True
+                            transition()
+                            break
                 
                 if(event.type == pygame.MOUSEBUTTONDOWN):
                     if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
