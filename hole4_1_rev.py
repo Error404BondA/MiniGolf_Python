@@ -2,7 +2,6 @@ import pygame
 from setup import Ball
 import math
 import time
-from hole4_2 import hole4_2
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
