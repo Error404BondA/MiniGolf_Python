@@ -8,7 +8,7 @@ BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
 '''
-For logic Refer - game.py documentation
+For logic Refer - game.py documentation   
 '''
 
 def hole4_1():
@@ -301,6 +301,7 @@ def hole4_1():
                                             
 
                                         if(ball.colliderect(right)):
+                                            pygame.quit()
                                             hole4_2()
                                             flag = 1
                                             break
@@ -561,6 +562,7 @@ def hole4_1():
                                             ux -= ax
 
                                         if(ball.colliderect(right)):
+                                            pygame.quit()
                                             hole4_2()
                                             flag = 1
                                             break
