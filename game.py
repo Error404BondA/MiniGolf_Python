@@ -428,10 +428,6 @@ def game(screen2,balls,event):
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
 
-                                        j = 0
-                                        while(j<=10**7):
-                                            j += 1
-
                                         #clearing the list balls i.e. removing the element ball from the list balls
                                         balls.clear()
                                         break
@@ -702,11 +698,7 @@ def game(screen2,balls,event):
 
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-
-                                        j = 0
-                                        while(j<=10**7):
-                                            j += 1
-                                            
+    
                                         balls.clear()
                                         break
 
