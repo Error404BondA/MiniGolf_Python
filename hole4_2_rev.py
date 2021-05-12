@@ -302,7 +302,7 @@ def hole4_2_rev():
 
                                         if(ball.colliderect(right)):
                                             pygame.quit()
-                                            hole4_3()
+                                            hole4_3.hole4_3()
                                             flag = 1
                                             break
                                             
@@ -562,7 +562,7 @@ def hole4_2_rev():
 
                                         if(ball.colliderect(right)):
                                             pygame.quit()
-                                            hole4_3()
+                                            hole4_3.hole4_3()
                                             flag = 1
                                             break
 
