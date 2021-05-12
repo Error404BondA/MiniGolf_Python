@@ -343,10 +343,6 @@ def hole4_3():
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-
-                                            j = 0
-                                            while(j<=10**7):
-                                                j += 1
                                             
                                             balls.clear()
                                             break
@@ -615,10 +611,6 @@ def hole4_3():
                                         if ball.colliderect(hole):
 
                                             BALL_FALL_SOUND.play()
-
-                                            j = 0
-                                            while(j<=10**7):
-                                                j += 1
 
                                             balls.clear()
                                             break
