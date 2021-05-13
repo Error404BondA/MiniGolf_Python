@@ -3,6 +3,7 @@ from setup import Ball
 import math
 import time
 import hole4_1_rev
+import hole4_3
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
@@ -302,7 +303,7 @@ def hole4_2():
 
                                         if(ball.colliderect(right)):
                                             pygame.quit()
-                                            hole4_3()
+                                            hole4_3.hole4_3()
                                             flag = 1
                                             break
                                             

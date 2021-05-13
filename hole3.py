@@ -2,7 +2,7 @@ import pygame
 from setup import Ball
 import math
 import time
-#from hole4_1 import hole4_1
+from hole4_1 import hole4_1
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
@@ -671,13 +671,15 @@ def hole3():
         
         #obstacles for hole 3
         global Ob1,Ob2,Ob3,Ob4
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(400,40,50,950))          #big rectangle
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(240,140,1440,800))          #big rectangle
         
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(700,100,50,950))            #2nd from left
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(115,515,50,50))           #left ob
         
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1000,40,50,950))            #2nd from right
+        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1755,515,50,50))         #right ob
 
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(1300,100,50,950))           #Rightmost
+        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5,300,15))          #top
+
+        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5,300,15)) 
 
 
 
@@ -686,7 +688,7 @@ def hole3():
         #screen2.blit(flag,(1740,570))
 
         global hole
-        hole = pygame.draw.circle(screen3,(0,0,0),(1770,540),20)
+        hole = pygame.draw.circle(screen3,(0,0,0),(1780,990),20)
 
 
         
@@ -713,7 +715,7 @@ def hole3():
         done = False
 
         global ball
-        t = (150,150)
+        t = (140,90)
         ball = Ball.plot(screen3,t)
         balls.append(ball)
         
