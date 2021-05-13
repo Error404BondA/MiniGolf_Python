@@ -423,7 +423,7 @@ def hole3():
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-                                            
+    
                                             balls.clear()
                                             break
                                         ux -= ax
@@ -773,7 +773,6 @@ def hole3():
                                         if ball.colliderect(hole):
 
                                             BALL_FALL_SOUND.play()
-
 
                                             balls.clear()
                                             break
