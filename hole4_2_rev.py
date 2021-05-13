@@ -592,7 +592,7 @@ def hole4_2_rev():
                                                 ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                                 if(case == 1):
                                                     case = 4
-                                                if(case = 2):
+                                                if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
