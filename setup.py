@@ -33,11 +33,11 @@ class Ball:
             L6.append(k6)
 
         if(T1 in L1 or T1 in L4):
-            u,a = 11,0.1
+            u,a = 15,0.2
         if(T1 in L2 or T1 in L5):
-            u,a = 8,0.1
+            u,a = 11,0.1
         if(T1 in L3 or T1 in L6):
-            u,a = 5,0.1
+            u,a = 8,0.1
 
         return u,a
 
