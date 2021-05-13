@@ -198,6 +198,10 @@ def hole2():
                                                 ax = -ax
 
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 2
+                                                if(case == 4):
+                                                    case = 3
 
                                                 ux += ax
                                                 uy -= ay
@@ -206,18 +210,30 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 2):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 4
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.y - math.fabs(uy) <= 400):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
                                             if(ball.y + math.fabs(uy) >= 650):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
 
@@ -226,24 +242,40 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 2
+                                                if(case == 4):
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.x + math.fabs(ux) >= 1600):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 2):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 4
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.y - math.fabs(uy) <= 40):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 490):
+                                            if(ball.y + math.fabs(uy) >= 470):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
 
@@ -252,24 +284,40 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 2
+                                                if(case == 4):
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.x + math.fabs(ux) >= 1600):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 2):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 560):
+                                            if(ball.y - math.fabs(uy) <= 580):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
                                             if(ball.y + math.fabs(uy) >= 1050):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
 
@@ -277,6 +325,10 @@ def hole2():
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            if(case == 1):
+                                                case = 4
+                                            if(case == 2):
+                                                case = 3
 
                                             ux -= ax
                                             uy += ay
@@ -284,6 +336,10 @@ def hole2():
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            if(case == 4):
+                                                case = 1
+                                            if(case == 3):
+                                                case = 2
                                             uy += ay
                                             ux -= ax
 
@@ -291,6 +347,10 @@ def hole2():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            if(case == 1):
+                                                case = 2
+                                            if(case == 4):
+                                                case = 3
                                             ux += ax
                                             uy -= ay
 
@@ -298,6 +358,10 @@ def hole2():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            if(case == 2):
+                                                case = 1
+                                            if(case == 3):
+                                                case = 4
                                             ux += ax
                                             uy -= ay
 
@@ -308,10 +372,6 @@ def hole2():
 
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-
-                                            j = 0
-                                            while(j<=10**7):
-                                                j += 1
                                             
                                             balls.clear()
                                             break
@@ -435,24 +495,40 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 3
+                                                if(case == 1):
+                                                    case = 2
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.x + math.fabs(ux) >= 650):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 3):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 1
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.y - math.fabs(uy) <= 400):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
                                             if(ball.y + math.fabs(uy) >= 650):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
 
@@ -461,24 +537,40 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 2
+                                                if(case == 4):
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.x + math.fabs(ux) >= 1600):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 2):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 4
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.y - math.fabs(uy) <= 40):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 490):
+                                            if(ball.y + math.fabs(uy) >= 470):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
 
@@ -487,24 +579,40 @@ def hole2():
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 2
+                                                if(case == 4):
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
                                             if(ball.x + math.fabs(ux) >= 1600):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 2):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 560):
+                                            if(ball.y - math.fabs(uy) <= 580):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 4):
+                                                    case = 1
+                                                if(case == 3):
+                                                    case = 2
                                                 uy += ay
                                                 ux -= ax
                                             if(ball.y + math.fabs(uy) >= 1050):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                                if(case == 1):
+                                                    case = 4
+                                                if(case == 2):
+                                                    case = 3
                                                 uy += ay
                                                 ux -= ax
 
@@ -512,6 +620,10 @@ def hole2():
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                            if(case == 3):
+                                                case = 2
+                                            if(case == 4):
+                                                case = 1
                                             uy += ay
                                             ux -= ax
 
@@ -519,6 +631,10 @@ def hole2():
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                            if(case == 1):
+                                                case = 4
+                                            if(case == 2):
+                                                case = 3
                                             uy += ay
                                             ux -= ax
 
@@ -526,6 +642,10 @@ def hole2():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ax = A(ux, uy, ax, ay, case)
+                                            if(case == 4):
+                                                case = 3
+                                            if(case == 1):
+                                                case = 2
                                             ux += ax
                                             uy -= ay
 
@@ -533,6 +653,10 @@ def hole2():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                            if(case == 3):
+                                                case = 4
+                                            if(case == 2):
+                                                case = 1
                                             ux += ax
                                             uy -= ay
                                         else:
@@ -542,10 +666,6 @@ def hole2():
 
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-
-                                            j = 0
-                                            while(j<=10**7):
-                                                j += 1
                                             
                                             balls.clear()
                                             break
@@ -594,9 +714,9 @@ def hole2():
         global Ob1,Ob2,Ob3
         Ob1 = pygame.draw.rect(screen3, (0, 0, 0), (400, 400, 250, 250))  # leftmost
 
-        Ob2 = pygame.draw.rect(screen3, (0, 0, 0), (900, 40, 700, 450))  # upper
+        Ob2 = pygame.draw.rect(screen3, (0, 0, 0), (900, 40, 700, 430))  # upper
 
-        Ob3 = pygame.draw.rect(screen3, (0, 0, 0), (900, 560, 700, 490))  # lower
+        Ob3 = pygame.draw.rect(screen3, (0, 0, 0), (900, 580, 700, 490))  # lower
 
         global hole
         #screen2.blit(flag,(1740,570))
