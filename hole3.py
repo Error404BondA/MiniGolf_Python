@@ -833,13 +833,13 @@ def hole3():
         global Ob1,Ob2,Ob3,Ob4
         Ob1 = pygame.draw.rect(screen3,(0,0,0),(240,140,1440,800))          #big rectangle
         
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(115,515,50,50))           #left ob
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(115,515,50,50))             #left ob
         
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1755,515,50,50))         #right ob
+        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1755,515,50,50))            #right ob
 
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5,300,15))          #top
+        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5,300,15))           #top
 
-        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5,300,15)) 
+        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5,300,15))          #bottom
 
 
 
