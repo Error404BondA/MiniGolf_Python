@@ -281,40 +281,24 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 3
-                                            if(case == 1):
-                                                case = 2
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob1R)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 3):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 1
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob1U)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
                                         if(ball.colliderect(Ob1D)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 3
                                             uy += ay
                                             ux -= ax
                                         if((ball.colliderect(Ob1U) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1U) and ball.colliderect(Ob1R)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1R))):
@@ -325,40 +309,24 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
-                                            if(case == 4):
-                                                case = 3
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob2R)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 2):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 4
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob2U)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
                                         if(ball.colliderect(Ob2D)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 3
                                             uy += ay
                                             ux -= ax
                                         if((ball.colliderect(Ob2U) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2U) and ball.colliderect(Ob2R)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2R))):
@@ -369,40 +337,24 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
-                                            if(case == 4):
-                                                case = 3
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob3R)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 2):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 4
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob3U)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
                                         if(ball.colliderect(Ob3D)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 3
                                             uy += ay
                                             ux -= ax
                                         if((ball.colliderect(Ob3U) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3U) and ball.colliderect(Ob3R)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3R))):
@@ -413,40 +365,24 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
-                                            if(case == 4):
-                                                case = 3
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob4R)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 2):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 4
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob4U)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
                                         if(ball.colliderect(Ob4D)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 3
                                             uy += ay
                                             ux -= ax
                                         if((ball.colliderect(Ob4U) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4U) and ball.colliderect(Ob4R)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4R))):
@@ -456,10 +392,6 @@ def game(screen2,balls,event):
                                         uy = -uy
                                         ay = -ay
                                         ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                        if(case == 3):
-                                            case = 2
-                                        if(case == 4):
-                                            case = 1
                                         uy += ay
                                         ux -= ax
 
@@ -467,10 +399,6 @@ def game(screen2,balls,event):
                                         uy = -uy
                                         ay = -ay
                                         ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                        if(case == 1):
-                                            case = 4
-                                        if(case == 2):
-                                            case = 3
                                         uy += ay
                                         ux -= ax
 
@@ -478,10 +406,6 @@ def game(screen2,balls,event):
                                         ux = -ux
                                         ax = -ax
                                         ball, ux, uy, ax, ax = D(ux, uy, ax, ay, case)
-                                        if(case == 4):
-                                            case = 3
-                                        if(case == 1):
-                                            case = 2
                                         ux += ax
                                         uy -= ay
 
@@ -489,10 +413,6 @@ def game(screen2,balls,event):
                                         ux = -ux
                                         ax = -ax
                                         ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                        if(case == 3):
-                                            case = 4
-                                        if(case == 2):
-                                            case = 1
                                         ux += ax
                                         uy -= ay
                                     else:
@@ -642,40 +562,24 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 3
-                                            if(case == 1):
-                                                case = 2
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob1R)):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 3):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 1
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob1U)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
                                         if(ball.colliderect(Ob1D)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 4
-                                            if(case == 2):
-                                                case = 3
                                             uy += ay
                                             ux -= ax
                                         if((ball.colliderect(Ob1U) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1U) and ball.colliderect(Ob1R)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1R))):
@@ -686,10 +590,6 @@ def game(screen2,balls,event):
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
-                                            if(case == 4):
-                                                case = 3
                                             ux += ax
                                             uy -= ay
                                         if(ball.colliderect(Ob2R)):
