@@ -199,138 +199,139 @@ def hole3():
 
                                     while(u>0):
                                         if(ball.colliderect(Ob1)):
-                                            if(ball.x - math.fabs(ux) <= 400):
+                                            if(ball.colliderect(Ob1L)):
                                                 ux = -ux
                                                 ax = -ax
-
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
-                                                if(case == 1):
-                                                    case = 2
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 3
-
+                                                if(case == 1):
+                                                    case = 2
                                                 ux += ax
                                                 uy -= ay
-                                                
-                                            if(ball.x + math.fabs(ux) >= 450):
+                                            if(ball.colliderect(Ob1R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
-                                                if(case == 2):
-                                                    case = 1
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 3):
                                                     case = 4
+                                                if(case == 2):
+                                                    case = 1
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 40):
+                                            if(ball.colliderect(Ob1U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 990):
+                                            if(ball.colliderect(Ob1D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
-
+                                            if((ball.colliderect(Ob1U) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1U) and ball.colliderect(Ob1R)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1R))):
+                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
                                         if(ball.colliderect(Ob2)):
-                                            if(ball.x - math.fabs(ux) <= 700):
+                                            if(ball.colliderect(Ob2L)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 2
                                                 if(case == 4):
-                                                    case = 3      
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 750):
+                                            if(ball.colliderect(Ob2R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 2):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 100):
+                                            if(ball.colliderect(Ob2U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 1050):
+                                            if(ball.colliderect(Ob2D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
+                                            if((ball.colliderect(Ob2U) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2U) and ball.colliderect(Ob2R)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2R))):
+                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
-                                
                                         if(ball.colliderect(Ob3)):
-                                            if(ball.x - math.fabs(ux) <= 1000):
+                                            if(ball.colliderect(Ob3L)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 2
                                                 if(case == 4):
                                                     case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 1050):
+                                            if(ball.colliderect(Ob3R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 2):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 40):
+                                            if(ball.colliderect(Ob3U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 990):
+                                            if(ball.colliderect(Ob3D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
+                                            if((ball.colliderect(Ob3U) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3U) and ball.colliderect(Ob3R)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3R))):
+                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
                                         if(ball.colliderect(Ob4)):
-                                            if(ball.x - math.fabs(ux) <= 1300):
+                                            if(ball.colliderect(Ob4L)):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
@@ -340,7 +341,7 @@ def hole3():
                                                     case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 1350):
+                                            if(ball.colliderect(Ob4R)):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
@@ -350,7 +351,7 @@ def hole3():
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 100):
+                                            if(ball.colliderect(Ob4U)):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
@@ -360,7 +361,7 @@ def hole3():
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 1050):
+                                            if(ball.colliderect(Ob4D)):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
@@ -370,9 +371,21 @@ def hole3():
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
-                                
-                                        
+                                            if((ball.colliderect(Ob4U) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4U) and ball.colliderect(Ob4R)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4R))):
+                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+
                                         if(ball.colliderect(lower)):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            if(case == 3):
+                                                case = 2
+                                            if(case == 4):
+                                                case = 1
+                                            uy += ay
+                                            ux -= ax
+
+                                        if(ball.colliderect(upper)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
@@ -380,28 +393,17 @@ def hole3():
                                                 case = 4
                                             if(case == 2):
                                                 case = 3
-
-                                            ux -= ax
-                                            uy += ay
-                                        if(ball.colliderect(upper)):
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
 
                                         if(ball.colliderect(right)):
                                             ux = -ux
                                             ax = -ax
-                                            ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
+                                            ball, ux, uy, ax, ax = D(ux, uy, ax, ay, case)
                                             if(case == 4):
                                                 case = 3
+                                            if(case == 1):
+                                                case = 2
                                             ux += ax
                                             uy -= ay
 
@@ -409,14 +411,13 @@ def hole3():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                            if(case == 2):
-                                                case = 1
                                             if(case == 3):
                                                 case = 4
+                                            if(case == 2):
+                                                case = 1
                                             ux += ax
                                             uy -= ay
-
-                                        if(not ball.colliderect(left)):
+                                        else:
                                             ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
                                     
 
@@ -551,143 +552,149 @@ def hole3():
                                     while(u > 0):
 
                                         if(ball.colliderect(Ob1)):
-                                            if(ball.x - math.fabs(ux) <= 400):
+                                            if(ball.colliderect(Ob1L)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
-                                                if(case == 1):
-                                                    case = 2
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 3
+                                                if(case == 1):
+                                                    case = 2
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 450):
+                                            if(ball.colliderect(Ob1R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
-                                                if(case == 2):
-                                                    case = 1
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 3):
                                                     case = 4
+                                                if(case == 2):
+                                                    case = 1
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 40):
+                                            if(ball.colliderect(Ob1U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 990):
+                                            if(ball.colliderect(Ob1D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
-                                        
+                                            if((ball.colliderect(Ob1U) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1U) and ball.colliderect(Ob1R)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1L)) or (ball.colliderect(Ob1D) and ball.colliderect(Ob1R))):
+                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+
                                         if(ball.colliderect(Ob2)):
-                                            if(ball.x - math.fabs(ux) <= 700):
+                                            if(ball.colliderect(Ob2L)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 2
                                                 if(case == 4):
                                                     case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 750):
+                                            if(ball.colliderect(Ob2R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 2):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 100):
+                                            if(ball.colliderect(Ob2U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 1050):
+                                            if(ball.colliderect(Ob2D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
+                                            if((ball.colliderect(Ob2U) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2U) and ball.colliderect(Ob2R)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2R))):
+                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
 
                                         if(ball.colliderect(Ob3)):
-                                            if(ball.x - math.fabs(ux) <= 1000):
+                                            if(ball.colliderect(Ob3L)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 2
                                                 if(case == 4):
                                                     case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 1050):
+                                            if(ball.colliderect(Ob3R)):
                                                 ux = -ux
                                                 ax = -ax
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 2):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 40):
+                                            if(ball.colliderect(Ob3U)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 4):
                                                     case = 1
                                                 if(case == 3):
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 990):
+                                            if(ball.colliderect(Ob3D)):
                                                 uy = -uy
                                                 ay = -ay
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 4
                                                 if(case == 2):
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
-                                        
+                                            if((ball.colliderect(Ob3U) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3U) and ball.colliderect(Ob3R)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3R))):
+                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
+
                                         if(ball.colliderect(Ob4)):
-                                            if(ball.x - math.fabs(ux) <= 1300):
+                                            if(ball.colliderect(Ob4L)):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                                 if(case == 1):
                                                     case = 2
                                                 if(case == 4):
-                                                    case = 3      
+                                                    case = 3
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.x + math.fabs(ux) >= 1350):
+                                            if(ball.colliderect(Ob4R)):
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
@@ -697,7 +704,7 @@ def hole3():
                                                     case = 4
                                                 ux += ax
                                                 uy -= ay
-                                            if(ball.y - math.fabs(uy) <= 100):
+                                            if(ball.colliderect(Ob4U)):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
@@ -707,7 +714,7 @@ def hole3():
                                                     case = 2
                                                 uy += ay
                                                 ux -= ax
-                                            if(ball.y + math.fabs(uy) >= 1050):
+                                            if(ball.colliderect(Ob4D)):
                                                 uy = -uy
                                                 ay = -ay
                                                 ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
@@ -717,9 +724,21 @@ def hole3():
                                                     case = 3
                                                 uy += ay
                                                 ux -= ax
-                                
+                                            if((ball.colliderect(Ob4U) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4U) and ball.colliderect(Ob4R)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4R))):
+                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
 
                                         if(ball.colliderect(lower)):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                            if(case == 3):
+                                                case = 2
+                                            if(case == 4):
+                                                case = 1
+                                            uy += ay
+                                            ux -= ax
+
+                                        if(ball.colliderect(upper)):
                                             uy = -uy
                                             ay = -ay
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
@@ -727,28 +746,17 @@ def hole3():
                                                 case = 4
                                             if(case == 2):
                                                 case = 3
-
-                                            ux -= ax
-                                            uy += ay
-                                        if(ball.colliderect(upper)):
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 4):
-                                                case = 1
-                                            if(case == 3):
-                                                case = 2
                                             uy += ay
                                             ux -= ax
 
                                         if(ball.colliderect(right)):
                                             ux = -ux
                                             ax = -ax
-                                            ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 1):
-                                                case = 2
+                                            ball, ux, uy, ax, ax = A(ux, uy, ax, ay, case)
                                             if(case == 4):
                                                 case = 3
+                                            if(case == 1):
+                                                case = 2
                                             ux += ax
                                             uy -= ay
 
@@ -756,14 +764,13 @@ def hole3():
                                             ux = -ux
                                             ax = -ax
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                            if(case == 2):
-                                                case = 1
                                             if(case == 3):
                                                 case = 4
+                                            if(case == 2):
+                                                case = 1
                                             ux += ax
                                             uy -= ay
-
-                                        if(not ball.colliderect(left)):
+                                        else:
                                             ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
                                 
                                 
@@ -830,16 +837,30 @@ def hole3():
             screen3.blit(text3,(1880,0))
         
         #obstacles for hole 3
-        global Ob1,Ob2,Ob3,Ob4
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(240,140,1440,800))          #big rectangle
-        
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(115,515,50,50))             #left ob
-        
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1755,515,50,50))            #right ob
+        global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(400,40,50,950))             #leftmost
+        Ob1U = pygame.Rect(400,40,50,20)
+        Ob1D = pygame.Rect(400,990,50,20)
+        Ob1L = pygame.Rect(400,40,20,950)
+        Ob1R = pygame.Rect(450,40,20,950)
 
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5,300,15))           #top
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(700,100,50,950))            #2nd from left
+        Ob2U = pygame.Rect(700,100,50,20)
+        Ob2D = pygame.Rect(700,1050,50,20)
+        Ob2L = pygame.Rect(700,100,20,950)
+        Ob2R = pygame.Rect(750,100,20,950)
+        
+        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1000,40,50,950))            #2nd from right
+        Ob3U = pygame.Rect(1000,40,50,20)
+        Ob3D = pygame.Rect(1000,990,50,20)
+        Ob3L = pygame.Rect(1000,40,20,950)
+        Ob3R = pygame.Rect(1050,40,20,950)
 
-        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5,300,15))          #bottom
+        Ob4 = pygame.draw.rect(screen3,(0,0,0),(1300,100,50,950))           #Rightmost
+        Ob4U = pygame.Rect(1300,100,50,20)
+        Ob4D = pygame.Rect(1300,150,50,20)
+        Ob4L = pygame.Rect(1300,100,20,950)
+        Ob4R = pygame.Rect(1350,100,20,950)
 
 
 
