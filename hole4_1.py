@@ -455,9 +455,6 @@ def hole4_1():
                                         for ia in L_H:
                                             if ball.colliderect(ia):
                                                 BALL_FALL_SOUND.play()
-                                                ib=1
-                                                while ib<=10**4:
-                                                    ib+=1
                                                 j=random.choice(L_S)
                                                 if j=='hole4_2':
                                                     
@@ -872,9 +869,6 @@ def hole4_1():
                                         for ia in L_H:
                                             if ball.colliderect(ia):
                                                 BALL_FALL_SOUND.play()
-                                                ib=0
-                                                while ib<=10**4:
-                                                    ib+=1
                                                 j=random.choice(L_S)
                                                 if j=='hole4_2':
                                                     
