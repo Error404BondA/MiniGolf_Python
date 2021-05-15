@@ -2,7 +2,7 @@ import pygame
 from setup import Ball
 import math
 import time
-import hole4_2_rev
+#from hole4_4 import hole4_4
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
@@ -329,10 +329,12 @@ def hole4_3(Strokes):
                                             uy -= ay
                                             
                                         if(ball.colliderect(left)):
-                                            pygame.quit()
-                                            hole4_2_rev.hole4_2_rev(Strokes)
-                                            flag = 1
-                                            break
+                                            ux = -ux
+                                            ax = -ax
+                                            ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
+                                            
+                                            ux += ax
+                                            uy -= ay
                                 
                                         if(not ball.colliderect(left)):
                                             ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
@@ -603,10 +605,14 @@ def hole4_3(Strokes):
                                             uy -= ay
 
                                         if(ball.colliderect(left)):
-                                            pygame.quit()
-                                            hole4_2_rev.hole4_2_rev(Strokes)
-                                            flag = 1
-                                            break
+                                            ux = -ux
+                                            ax = -ax
+                                            ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
+                                            
+                                            ux += ax
+                                            uy -= ay
+
+                                            
                                         else:
                                             ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
                                 
