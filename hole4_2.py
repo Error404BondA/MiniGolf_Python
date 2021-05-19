@@ -8,9 +8,65 @@ pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
+Ob_VEL=10
+
+b=[]
+for y in range(100):
+    b.append(y)
+
+
+
+
+
 '''
 For logic Refer - game.py documentation
 '''
+
+
+def Ob1_move(Ob1,upper,lower,balls):
+
+    c_count=1
+    for ball in balls:
+        if c_count%2!=0:
+            Ob1.y-=Ob_VEL
+        if c_count%2==0:
+            Ob1.y+=Ob_VEL
+        if Ob1.colliderect(upper):
+            c_count+=1
+        if Ob1.colliderect(lower):
+            c_count+=1
+    
+            pygame.display.update()
+
+'''
+    x=1040
+    while(True):
+        if(x == 1040):
+            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
+            pygame.display.update()
+            t = -0.25
+
+            k = 1
+        if(x == 840):
+
+            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
+            pygame.display.update()
+            t = 0.25
+
+            k = 2
+
+        if(k == 1):
+            pygame.draw.rect(screen3, (255, 0, 0), [1800, x, 20, 1040-x])
+            pygame.display.update()
+        if(k == 2):
+            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
+            pygame.draw.rect(screen3, (255, 0, 0), [1800, x, 20, 200-(x-840)])
+            pygame.display.update()
+        '''
+
+
+
+
 
 def hole4_2(Strokes):
 
@@ -22,7 +78,6 @@ def hole4_2(Strokes):
     capt = pygame.display.set_caption("MiniGolf!")
     smallfont = pygame.font.SysFont("Corbel",45)
     
-
     Strokes_font=pygame.font.SysFont("Corbel",40)
     
 
@@ -63,6 +118,8 @@ def hole4_2(Strokes):
 
         global ball
         nonlocal Strokes
+        
+        
         
         v = 1
         theta = v/150
@@ -230,61 +287,7 @@ def hole4_2(Strokes):
                                             if((ball.colliderect(Ob2U) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2U) and ball.colliderect(Ob2R)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2R))):
                                                 ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
-                                        if(ball.colliderect(Ob3)):
-                                            if(ball.colliderect(Ob3L)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob3R)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob3U)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if(ball.colliderect(Ob3D)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if((ball.colliderect(Ob3U) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3U) and ball.colliderect(Ob3R)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3R))):
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
-
-                                        if(ball.colliderect(Ob4)):
-                                            if(ball.colliderect(Ob4L)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob4R)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob4U)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if(ball.colliderect(Ob4D)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if((ball.colliderect(Ob4U) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4U) and ball.colliderect(Ob4R)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4R))):
-                                                ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
+                                        
                                 
                                         
                                         if(ball.colliderect(lower)):
@@ -325,7 +328,10 @@ def hole4_2(Strokes):
 
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
-        
+                                        if ball.colliderect(hole):
+                                            HOLE=1
+
+                                            
                                         ux -= ax
                                         uy -= ay
                                         u -= a
@@ -504,62 +510,7 @@ def hole4_2(Strokes):
                                             if((ball.colliderect(Ob2U) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2U) and ball.colliderect(Ob2R)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2L)) or (ball.colliderect(Ob2D) and ball.colliderect(Ob2R))):
                                                 ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
 
-                                        if(ball.colliderect(Ob3)):
-                                            if(ball.colliderect(Ob3L)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob3R)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob3U)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if(ball.colliderect(Ob3D)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if((ball.colliderect(Ob3U) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3U) and ball.colliderect(Ob3R)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3L)) or (ball.colliderect(Ob3D) and ball.colliderect(Ob3R))):
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
-
-                                        if(ball.colliderect(Ob4)):
-                                            if(ball.colliderect(Ob4L)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob4R)):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                ux += ax
-                                                uy -= ay
-                                            if(ball.colliderect(Ob4U)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if(ball.colliderect(Ob4D)):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-                                                uy += ay
-                                                ux -= ax
-                                            if((ball.colliderect(Ob4U) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4U) and ball.colliderect(Ob4R)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4L)) or (ball.colliderect(Ob4D) and ball.colliderect(Ob4R))):
-                                                ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
-                                
+                                        
 
                                         if(ball.colliderect(lower)):
                                             uy = -uy
@@ -597,6 +548,11 @@ def hole4_2(Strokes):
                                                             
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
 
+                                        if ball.colliderect(hole):
+                                            balls.clear()
+                                            
+                                            HOLE=1
+                                            #hole4_3()
 
 
                                         ux -= ax
@@ -624,8 +580,8 @@ def hole4_2(Strokes):
     def plot(screen3, Strokes, lineplot, h , k, colour):
 
         pygame.draw.rect(screen3, (0, 175, 0), [0, 0, 1920, 1080])
-
-        global left,lower,upper,right
+        
+        global left,right
         left = pygame.draw.rect(screen3, (0, 0, 0), [30, 30, 10, 1030])  # Left
         
         lower = pygame.draw.rect(screen3, (0, 0, 0), [30, 1050, 1870, 10])  # lower
@@ -633,13 +589,15 @@ def hole4_2(Strokes):
         upper = pygame.draw.rect(screen3, (0, 0, 0), [30, 30, 1860, 10])  # Upper
         
         right = pygame.draw.rect(screen3, (0, 0, 0), [1890, 30, 10, 1020])  # Right
-
+        
         
 
         stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
         screen3.blit(stroke_text,(880,0))
 
-        
+
+        global hole
+        hole=pygame.draw.circle(screen3,(0,0,0),(1770,540),20)
 
         if(colour == "R"):
             text3 = smallfont.render("X", True, (255, 0 , 0))
@@ -647,36 +605,52 @@ def hole4_2(Strokes):
         if(colour == "W"):
             text3 = smallfont.render("X", True, (255,255,255))
             screen3.blit(text3,(1880,0))
+            
         
         #obstacles for hole 3
-        global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(400,40,50,950))             #leftmost
+        global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(700,540,60,300))        #leftmost\
+
+        '''
         Ob1U = pygame.Rect(400,40,50,20)
         Ob1D = pygame.Rect(400,990,50,20)
         Ob1L = pygame.Rect(400,40,20,950)
         Ob1R = pygame.Rect(450,40,20,950)
-
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(700,100,50,950))            #2nd from left
+        '''
+        
+        
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(1400,540,60,60))            #2nd from left
         Ob2U = pygame.Rect(700,100,50,20)
         Ob2D = pygame.Rect(700,1050,50,20)
         Ob2L = pygame.Rect(700,100,20,950)
         Ob2R = pygame.Rect(750,100,20,950)
         
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1000,40,50,950))            #2nd from right
-        Ob3U = pygame.Rect(1000,40,50,20)
-        Ob3D = pygame.Rect(1000,990,50,20)
-        Ob3L = pygame.Rect(1000,40,20,950)
-        Ob3R = pygame.Rect(1050,40,20,950)
-
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(1300,100,50,950))           #Rightmost
-        Ob4U = pygame.Rect(1300,100,50,20)
-        Ob4D = pygame.Rect(1300,150,50,20)
-        Ob4L = pygame.Rect(1300,100,20,950)
-        Ob4R = pygame.Rect(1350,100,20,950)
-
-
-
         
+        #c_count=1
+        '''
+            if c_count%2!=0:
+                Ob1.y-=Ob_VEL
+            if c_count%2==0:
+                Ob1.y+=Ob_VEL
+            if Ob1.y==40:
+                c_count+=1
+            if 
+         '''   
+
+        '''
+        c_count=1
+        while c_count:
+            if ball.colliderect(upper):
+                c_count+=1
+            if ball.colliderect(lower):
+                c_count+=1
+            if c_count%2==1:
+                Ob1.y-=Ob_VEL
+            if c_count%2==0:
+                Ob1.Y+=Ob1_VEL
+        '''    
+
+       
 
         #screen2.blit(flag,(1740,570))
 
@@ -685,10 +659,12 @@ def hole4_2(Strokes):
         
         pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
 
+        
 
         if(lineplot == True) and len(balls)==1:
             line =  pygame.draw.line(screen3, (255, 255, 255),(ball.x, ball.y), (h,k))
 
+        #Ob1_move(Ob1,upper,lower,balls) 
         
         pygame.display.update()
 
@@ -697,24 +673,43 @@ def hole4_2(Strokes):
 
 
     def play():
+        
         screen3 = pygame.display.set_mode()
 
         pygame.display.toggle_fullscreen()
 
         pygame.display.set_caption("MiniGolf!")
 
-        done = False
+        global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(700,540,60,300))            #leftmost
+        Ob1U = pygame.Rect(400,40,50,20)
+        Ob1D = pygame.Rect(400,990,50,20)
+        Ob1L = pygame.Rect(400,40,20,950)
+        Ob1R = pygame.Rect(450,40,20,950)
 
+        global upper,lower
+        lower = pygame.draw.rect(screen3, (0, 0, 0), [30, 1050, 1870, 10])  # lower
+        
+        upper = pygame.draw.rect(screen3, (0, 0, 0), [30, 30, 1860, 10])  # Upper
+
+       
+        
         global ball
         t = (150,540)
         ball = Ball.plot(screen3,t)
         balls.append(ball)
         
         count1 = 0
-    
+
+        done=False
+        
         while not done:
-            
+                
             mouse = pygame.mouse.get_pos()
+
+            
+            Ob1_move(Ob1,upper,lower,balls)
+            
             for event in pygame.event.get():
 
                 count3 = 0
@@ -742,11 +737,14 @@ def hole4_2(Strokes):
                 
                 if(event.type == pygame.QUIT):
                     done = True
+
+                    
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(screen3,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
 
     play()
 
 if(__name__ == "__main__"):
-    hole4_2()
+    Strokes=0
+    hole4_2(Strokes)
         
