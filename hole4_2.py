@@ -8,65 +8,9 @@ pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
 
-Ob_VEL=10
-
-b=[]
-for y in range(100):
-    b.append(y)
-
-
-
-
-
 '''
 For logic Refer - game.py documentation
 '''
-
-
-def Ob1_move(Ob1,upper,lower,balls):
-
-    c_count=1
-    for ball in balls:
-        if c_count%2!=0:
-            Ob1.y-=Ob_VEL
-        if c_count%2==0:
-            Ob1.y+=Ob_VEL
-        if Ob1.colliderect(upper):
-            c_count+=1
-        if Ob1.colliderect(lower):
-            c_count+=1
-    
-            pygame.display.update()
-
-'''
-    x=1040
-    while(True):
-        if(x == 1040):
-            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
-            pygame.display.update()
-            t = -0.25
-
-            k = 1
-        if(x == 840):
-
-            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
-            pygame.display.update()
-            t = 0.25
-
-            k = 2
-
-        if(k == 1):
-            pygame.draw.rect(screen3, (255, 0, 0), [1800, x, 20, 1040-x])
-            pygame.display.update()
-        if(k == 2):
-            pygame.draw.rect(screen3, (0, 0, 0), [1800, 840, 20, 200])
-            pygame.draw.rect(screen3, (255, 0, 0), [1800, x, 20, 200-(x-840)])
-            pygame.display.update()
-        '''
-
-
-
-
 
 def hole4_2(Strokes):
 
@@ -78,6 +22,7 @@ def hole4_2(Strokes):
     capt = pygame.display.set_caption("MiniGolf!")
     smallfont = pygame.font.SysFont("Corbel",45)
     
+
     Strokes_font=pygame.font.SysFont("Corbel",40)
     
 
@@ -116,10 +61,8 @@ def hole4_2(Strokes):
 
     def game(screen3,balls,event):
 
-        global ball,movr1
+        global ball,movr1,movr2
         nonlocal Strokes
-        
-        
         
         v = 1
         theta = v/150
@@ -133,7 +76,10 @@ def hole4_2(Strokes):
         pygame.display.update()
         while((event.type == pygame.KEYDOWN) and (event.key == pygame.K_d)):
             movr1 += Ob_Vel
+            movr2 += Ob_Vel
+            
             if(count2 == 0):
+                
 
                 ph -= v*sin
                 pk += v*cos
@@ -152,6 +98,8 @@ def hole4_2(Strokes):
                         endpk = pk
 
                         movr1 += Ob_Vel
+                        movr2 += Ob_Vel
+                        
                         plot(screen3,Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
                         
                         if(endph>ball.x and endpk>ball.y):
@@ -195,6 +143,7 @@ def hole4_2(Strokes):
                         i = 1040
                         while(True):
                             movr1 += Ob_Vel
+                            movr2 += Ob_Vel
                             plot(screen3,Strokes,lineplot = True,h = endph, k = endpk, colour = "W")
                             if(i == 1040):
                                 pygame.draw.rect(screen3,(0,0,0),[5,840,20,200])
@@ -340,6 +289,7 @@ def hole4_2(Strokes):
                                             ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
                                         movr1 += Ob_Vel
+                                        movr2 += Ob_Vel
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
                                         if ball.colliderect(hole):
@@ -375,6 +325,7 @@ def hole4_2(Strokes):
                 ph -= v*sin
                 pk -= v*cos
                 movr1 += Ob_Vel
+                movr2 += Ob_Vel
                 plot(screen3,Strokes, lineplot=True, h=ph, k=pk,colour = "W")
                 theta += v/150
                 cos = math.cos(theta)
@@ -388,6 +339,7 @@ def hole4_2(Strokes):
                         endph = ph
                         endpk = pk
                         movr1 += Ob_Vel
+                        movr2 += Ob_Vel
                         plot(screen3, Strokes, lineplot=True,h=endph, k=endpk, colour = "W")
 
                         if(endph > ball.x and endpk < ball.y):
@@ -413,6 +365,7 @@ def hole4_2(Strokes):
 
             elif(count2 == 1):
                 movr1 += Ob_Vel
+                movr2 += Ob_Vel
                 plot(screen3,Strokes, lineplot = True, h = endph, k = endpk,colour = "W")
                 pygame.display.update()
                 for event2 in pygame.event.get():
@@ -428,6 +381,7 @@ def hole4_2(Strokes):
                         i=1040
                         while True:
                             movr1 += Ob_Vel
+                            movr2 += Ob_Vel
                             plot(screen3,Strokes, lineplot = True, h = endph, k = endpk,colour = "W")
                             pygame.display.update()
                             if(i == 1040):
@@ -536,6 +490,7 @@ def hole4_2(Strokes):
                                                 ball,ux,uy,ax,ay = A(ux,uy,ax,ay,case)
 
                                         
+                                
 
                                         if(ball.colliderect(lower)):
                                             uy = -uy
@@ -575,14 +530,10 @@ def hole4_2(Strokes):
                                             pygame.quit()
                                             hole4_3.hole4_3(Strokes)               
                                         
-                                        movr1 += Ob_Vel         
+                                        movr1 += Ob_Vel       
+                                        movr2 += Ob_Vel  
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
 
-                                        if ball.colliderect(hole):
-                                            balls.clear()
-                                            
-                                            HOLE=1
-                                            #hole4_3()
 
 
                                         ux -= ax
@@ -603,6 +554,7 @@ def hole4_2(Strokes):
                         break
             else:
                 movr1 += Ob_Vel
+                movr2 += Ob_Vel
                 break
 
 
@@ -612,8 +564,8 @@ def hole4_2(Strokes):
         global Ob_Vel
 
         pygame.draw.rect(screen3, (0, 175, 0), [0, 0, 1920, 1080])
-        
-        global left,right
+
+        global left,lower,upper,right
         left = pygame.draw.rect(screen3, (0, 0, 0), [30, 30, 10, 1030])  # Left
         
         lower = pygame.draw.rect(screen3, (0, 0, 0), [30, 1050, 1870, 10])  # lower
@@ -621,15 +573,13 @@ def hole4_2(Strokes):
         upper = pygame.draw.rect(screen3, (0, 0, 0), [30, 30, 1860, 10])  # Upper
         
         right = pygame.draw.rect(screen3, (0, 0, 0), [1890, 30, 10, 1020])  # Right
-        
+
         
 
         stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
         screen3.blit(stroke_text,(880,0))
 
-
-        global hole
-        hole=pygame.draw.circle(screen3,(0,0,0),(1770,540),20)
+        
 
         if(colour == "R"):
             text3 = smallfont.render("X", True, (255, 0 , 0))
@@ -637,37 +587,30 @@ def hole4_2(Strokes):
         if(colour == "W"):
             text3 = smallfont.render("X", True, (255,255,255))
             screen3.blit(text3,(1880,0))
-            
         
         #obstacles for hole 3
-        global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R
+        global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R
         if(40 + movr1 == 740):
             Ob_Vel = -Ob_Vel
         if(40 - movr1 == 40):
             Ob_Vel = -Ob_Vel
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(400,40 + movr1,50,300))             #leftmost
-        Ob1U = pygame.Rect(400,40 + movr1,50,20)
-        Ob1D = pygame.Rect(400,990 + movr1,50,20)
-        Ob1L = pygame.Rect(400,40 + movr1,20,950)
-        Ob1R = pygame.Rect(450,40 + movr1,20,950)
+        if(740-movr2 == 40):
+            Ob_Vel = -Ob_Vel
+        if(740-movr2 == 740):
+            Ob_Vel = -Ob_Vel
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(790,40 + movr1,50,300))             #leftmost
+        Ob1U = pygame.Rect(790,40 + movr1,50,20)
+        Ob1D = pygame.Rect(790,340 + movr1,50,20)
+        Ob1L = pygame.Rect(790,40 + movr1,20,300)
+        Ob1R = pygame.Rect(840,40 + movr1,20,300)
 
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(700,100,50,950))            #2nd from left
-        Ob2U = pygame.Rect(700,100,50,20)
-        Ob2D = pygame.Rect(700,1050,50,20)
-        Ob2L = pygame.Rect(700,100,20,950)
-        Ob2R = pygame.Rect(750,100,20,950)
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(1430,740-movr2,50,300))            #2nd from left
+        Ob2U = pygame.Rect(1430,740-movr2,50,20)
+        Ob2D = pygame.Rect(1430,1040-movr2,50,20)
+        Ob2L = pygame.Rect(1430,740-movr2,20,300)
+        Ob2R = pygame.Rect(1480,740-movr2,20,300)
         
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1000,40,50,950))            #2nd from right
-        Ob3U = pygame.Rect(1000,40,50,20)
-        Ob3D = pygame.Rect(1000,990,50,20)
-        Ob3L = pygame.Rect(1000,40,20,950)
-        Ob3R = pygame.Rect(1050,40,20,950)
-
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(1300,100,50,950))           #Rightmost
-        Ob4U = pygame.Rect(1300,100,50,20)
-        Ob4D = pygame.Rect(1300,150,50,20)
-        Ob4L = pygame.Rect(1300,100,20,950)
-        Ob4R = pygame.Rect(1350,100,20,950)
+        
 
 
 
@@ -681,12 +624,10 @@ def hole4_2(Strokes):
         
         pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
 
-        
 
         if(lineplot == True) and len(balls)==1:
             line =  pygame.draw.line(screen3, (255, 255, 255),(ball.x, ball.y), (h,k))
 
-        #Ob1_move(Ob1,upper,lower,balls) 
         
         pygame.display.update()
 
@@ -695,7 +636,6 @@ def hole4_2(Strokes):
 
 
     def play():
-        
         screen3 = pygame.display.set_mode()
 
         pygame.display.toggle_fullscreen()
@@ -703,12 +643,11 @@ def hole4_2(Strokes):
         pygame.display.set_caption("MiniGolf!")
 
         done = False
-        global movr1,Ob_Vel
+        global movr1,movr2,Ob_Vel
         movr1 = 0
+        movr2 = 0 
         Ob_Vel = 2.5
 
-       
-        
         global ball
         t = (150,540)
         ball = Ball.plot(screen3,t)
@@ -719,27 +658,26 @@ def hole4_2(Strokes):
         while not done:
 
             mouse = pygame.mouse.get_pos()
-
-            
-            Ob1_move(Ob1,upper,lower,balls)
-            
             for event in pygame.event.get():
                 count3 = 0
                 if(count1 == 0):
 
                     ab = ball.x+150
                     movr1 += Ob_Vel
+                    movr2 += Ob_Vel
                     cond = False
                     plot(screen3,Strokes, lineplot = cond, h = ab, k = ball.y,colour = "W")
                     pygame.display.update()
 
                     if event.type == pygame.MOUSEBUTTONDOWN:
                         movr1 += Ob_Vel
+                        movr2 += Ob_Vel
                         count1 += 1
                 else:
                     if(count3 == 0):
 
                         movr1 += Ob_Vel
+                        movr2 += Ob_Vel
                         ab = ball.x+150
                         cond = True
                         plot(screen3,Strokes, lineplot = cond,h =ab , k = ball.y, colour = "W")
@@ -757,6 +695,7 @@ def hole4_2(Strokes):
                     done = True
 
             movr1 += Ob_Vel
+            movr2 += Ob_Vel
             plot(screen3,Strokes, lineplot = cond, h = ball.x+150, k = ball.y,colour = "W")
             pygame.display.update()
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
@@ -766,4 +705,3 @@ def hole4_2(Strokes):
 
 if(__name__ == "__main__"):
     hole4_2(Strokes = 0)
-        
