@@ -151,7 +151,7 @@ def hole4_2(Strokes):
                         endph = ph
                         endpk = pk
 
-                        
+                        movr1 += Ob_Vel
                         plot(screen3,Strokes, lineplot=True, h=endph, k=endpk,colour = "W")
                         
                         if(endph>ball.x and endpk>ball.y):
@@ -194,6 +194,7 @@ def hole4_2(Strokes):
 
                         i = 1040
                         while(True):
+                            movr1 += Ob_Vel
                             plot(screen3,Strokes,lineplot = True,h = endph, k = endpk, colour = "W")
                             if(i == 1040):
                                 pygame.draw.rect(screen3,(0,0,0),[5,840,20,200])
@@ -338,6 +339,7 @@ def hole4_2(Strokes):
                                         if(not ball.colliderect(left)):
                                             ball,ux,uy,ax,ay = D(ux,uy,ax,ay,case)
 
+                                        movr1 += Ob_Vel
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
                                         if ball.colliderect(hole):
