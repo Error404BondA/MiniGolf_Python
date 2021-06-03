@@ -628,8 +628,6 @@ def hole4_2(Strokes):
         screen3.blit(stroke_text,(880,0))
 
 
-        global hole
-        hole=pygame.draw.circle(screen3,(0,0,0),(1770,540),20)
 
         if(colour == "R"):
             text3 = smallfont.render("X", True, (255, 0 , 0))
