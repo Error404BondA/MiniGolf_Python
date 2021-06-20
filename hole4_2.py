@@ -592,23 +592,26 @@ def hole4_2(Strokes):
         global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R
         if(40 + movr1 == 740):
             Ob_Vel = -Ob_Vel
-        if(40 - movr1 == 40):
+            
+        elif(40 + movr1 == 40):
             Ob_Vel = -Ob_Vel
-        if(740-movr2 == 40):
+            
+        elif(740-movr2 == 40):
             Ob_Vel = -Ob_Vel
-        if(740-movr2 == 740):
+        elif(740-movr2 == 740):
             Ob_Vel = -Ob_Vel
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(790,40 + movr1,50,300))             #leftmost
-        Ob1U = pygame.Rect(790,40 + movr1,50,20)
-        Ob1D = pygame.Rect(790,340 + movr1,50,20)
-        Ob1L = pygame.Rect(790,40 + movr1,20,300)
-        Ob1R = pygame.Rect(840,40 + movr1,20,300)
+        else:
+            Ob1 = pygame.draw.rect(screen3,(0,0,0),(790,40 + movr1,50,300))             #leftmost
+            Ob1U = pygame.Rect(790,40 + movr1,50,20)
+            Ob1D = pygame.Rect(790,340 + movr1,50,20)
+            Ob1L = pygame.Rect(790,40 + movr1,20,300)
+            Ob1R = pygame.Rect(840,40 + movr1,20,300)
 
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(1430,740-movr2,50,300))            #2nd from left
-        Ob2U = pygame.Rect(1430,740-movr2,50,20)
-        Ob2D = pygame.Rect(1430,1040-movr2,50,20)
-        Ob2L = pygame.Rect(1430,740-movr2,20,300)
-        Ob2R = pygame.Rect(1480,740-movr2,20,300)
+            Ob2 = pygame.draw.rect(screen3,(0,0,0),(1430,740-movr2,50,300))            #2nd from left
+            Ob2U = pygame.Rect(1430,740-movr2,50,20)
+            Ob2D = pygame.Rect(1430,1040-movr2,50,20)
+            Ob2L = pygame.Rect(1430,740-movr2,20,300)
+            Ob2R = pygame.Rect(1480,740-movr2,20,300)
         
         
 
