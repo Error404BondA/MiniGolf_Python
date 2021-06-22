@@ -41,28 +41,6 @@ class Ball:
 
         return u,a
 
-        '''
-        a=int(T//3)
-        for i in range(a+1):
-            if i<=a<i+1:
-                n=i
-        if n%2==0:
-            TIME=abs(T-3*n)
-        elif n%2==1:
-            TIME=abs(T-3*(n+1))
-
-        if TIME>=0 and TIME<1:
-            u,a=5,0.1
-
-        elif TIME>=1 and TIME<2:
-            u,a=8,0.1
-        
-        elif TIME>=2 and TIME<3:
-            u,a=11,0.1
-
-        return u,a
-        '''
-
     
     #declaring a function "colour" to return a tuple of the RGB values of the colour required
     def colour():
