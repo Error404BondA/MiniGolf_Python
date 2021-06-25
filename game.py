@@ -7,6 +7,37 @@ from setup import Ball
 import pygame
 pygame.mixer.init()
 
+def login():
+    screen_login = pygame.display.set_mode()
+    pygame.display.toggle_fullscreen()
+    screen_login.fill((0,175,0))
+    capt = pygame.display.set_caption("MiniGolf")
+    done = False
+    smallfont2 = pygame.font.SysFont("Corbel", 55)
+    user_text = ""
+    while not done:
+        surface = smallfont2.render(user_text,True,(255,255,255))
+        init_display = smallfont2.render("Please Enter your Name :-", True, (255,255,255))
+        screen_login.blit(init_display,(1920//2 - 230, 1080//2 - 90))
+        screen_login.blit(surface,(1920//2 - 100,1080//2 - 30))
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                done = True
+            if event.type == pygame.KEYDOWN:
+                user_text += event.unicode
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:
+                user_text2 = ""
+                for i in range(len(user_text) - 2):
+                    user_text2 += user_text[i]
+                user_text = user_text.replace(user_text,user_text2)
+                screen_login.fill((0,175,0))
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                done = True
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
+                done = True
+
+        pygame.display.update()
 
 #defining a function for the transition between Map-1 and Map-2
 def transition():
@@ -976,7 +1007,8 @@ if(__name__ == "__main__"):
 
                     #closing the OPENING SCREEN and calling def play()
                     done = True
-                    play()
+                    screen.fill((0,175,0))
+                    login()
                     break
 
             #checking if the user has clicked on the button <Close>
