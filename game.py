@@ -5,9 +5,14 @@ import math
 from hole2 import hole2
 from setup import Ball
 import pygame
+import csv
 pygame.mixer.init()
 
+def leaderboard():
+    pass
+
 def login():
+    file = open("Data.csv","a+")
     screen_login = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
     screen_login.fill((0,175,0))
@@ -16,12 +21,19 @@ def login():
     smallfont2 = pygame.font.SysFont("Corbel", 55)
     user_text = ""
     while not done:
+        mouse = pygame.mouse.get_pos()
+        if 1880<=mouse[0]<=1920 and 0<=mouse[1]<=40:
+            cross = smallfont2.render("X",True,(255,0,0))
+        else:
+            cross = smallfont2.render("X",True,(255,255,255))
         surface = smallfont2.render(user_text,True,(255,255,255))
         init_display = smallfont2.render("Please Enter your Name :-", True, (255,255,255))
         screen_login.blit(init_display,(1920//2 - 230, 1080//2 - 90))
         screen_login.blit(surface,(1920//2 - 100,1080//2 - 30))
+        screen_login.blit(cross,(1880,0))
 
         for event in pygame.event.get():
+            mouse = pygame.mouse.get_pos()
             if event.type == pygame.QUIT:
                 done = True
             if event.type == pygame.KEYDOWN:
@@ -35,9 +47,60 @@ def login():
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 done = True
             if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-                done = True
+                file.seek(0)
+                reader = csv.reader(file)
+                flag = 0
+                for line in reader:
+                    if not line:
+                        break
+                    if line[0].strip().upper() == user_text.strip().upper():
+                        flag = 1
+                        break
+                if flag == 0:
+                    file.seek(0)
+                    writer = csv.writer(file)
+                    message = smallfont2.render("Welcome "+user_text+"!",True,(255,255,255))
+                    screen_login.fill((0,175,0))
+                    screen_login.blit(message,(1920//2 - 200,40))
+                    writer.writerow([user_text,"0"])
+                    done1 = False
+
+                    while not done1:
+                        screen_login.blit(message,(1920//2 - 200,40))
+                        for event2 in pygame.event.get():
+                            if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
+                                done = True
+                                done1 = True
+                                play()
+                        pygame.display.update()
+                            
+
+                else:
+                    file.seek(0)
+                    message = smallfont2.render("Welcome Back "+user_text+"!",True,(255,255,255))
+                    message1 = smallfont2.render("Current Leaderboard :-",True,(255,255,255))
+                    screen_login.fill((0,175,0))
+                    screen_login.blit(message,(1920//2 - 300,40))
+                    done1 = False
+                    while not done1:
+                        screen_login.blit(message,(1920//2 - 300,40))
+                        screen_login.blit(message1,(1920//2 - 300,100))
+                        leaderboard()
+                        for event2 in pygame.event.get():
+                            if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
+                                done = True
+                                done1 = True
+                                play()
+                        pygame.display.update()
+
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if 1880<=mouse[0]<=1920 and 0<=mouse[1]<=40:
+                    done = True
+
 
         pygame.display.update()
+    file.close()
 
 #defining a function for the transition between Map-1 and Map-2
 def transition():
