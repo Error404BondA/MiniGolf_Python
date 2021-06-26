@@ -974,7 +974,10 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 def play():
     global condition
     condition=True
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6e253896d1733001cc85160ad85d09282a15a3d8
 
     #declaring and setting all the required properties of the game screen
     screen2 = pygame.display.set_mode()
@@ -1054,6 +1057,10 @@ def play():
 
 if(__name__ == "__main__"):
     
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6e253896d1733001cc85160ad85d09282a15a3d8
     #declaring a list called balls to check if the ball has fallen into the hole or not
     balls = []
 
