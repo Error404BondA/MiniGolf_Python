@@ -6,6 +6,7 @@ from hole2 import hole2
 from setup import Ball
 import pygame
 import csv
+import random
 pygame.mixer.init()
 
 def leaderboard():
@@ -545,6 +546,18 @@ def game(screen2,balls,event):
                                         balls.clear()
                                         break
 
+                                    if condition==True:
+                                        if ball.colliderect(mybox):
+                                            
+                                            condition=False
+                                            u,a=Ball.move(T,u=u,box=True)
+                                            ux = u*cosendtheta
+                                            uy = u*sinendtheta
+                                            ax = a*cosendtheta
+                                            ay = a*sinendtheta
+                                            plot(screen2,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+
+                                        
                                     #changing the components of velocity for the normal case
                                     ux -= ax
                                     uy -= ay
@@ -842,7 +855,19 @@ def game(screen2,balls,event):
                                         
                                         balls.clear()
                                         break
+                                    
 
+                                    if condition==True:
+                                        if ball.colliderect(mybox):
+                                        
+                                            condition=False
+                                            u,a=Ball.move(T,u=u,box=True)
+                                            ux = u*cosendtheta
+                                            uy = u*sinendtheta
+                                            ax = a*cosendtheta
+                                            ay = a*sinendtheta
+                                            plot(screen2,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+                                        
                                     
                                     ux -= ax
                                     uy -= ay
@@ -895,7 +920,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
     
 
     #drawing the obstacles for hole 1
-    global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R
+    global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,condition,mybox
     Ob1 = pygame.draw.rect(screen2,(0,0,0),(500,390,80,300))
     Ob1U = pygame.Rect(500,390,80,20)
     Ob1D = pygame.Rect(500,690,80,20)
@@ -919,6 +944,10 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
     Ob4D = pygame.Rect(1200,750,300,20)
     Ob4L = pygame.Rect(1200,450,20,300)
     Ob4R = pygame.Rect(1500,450,20,300)
+
+   
+    if condition==True:
+        mybox=pygame.draw.rect(screen2,(150,0,150),(900,500,150,150))
 
 
 
@@ -1021,8 +1050,8 @@ def play():
 
 
 if(__name__ == "__main__"):
-    global conditon
-    condition = True
+    global condition
+    condition=True
 
     #declaring a list called balls to check if the ball has fallen into the hole or not
     balls = []
