@@ -61,7 +61,7 @@ def hole4_2(Strokes):
 
     def game(screen3,balls,event):
 
-        global ball,movr1,movr2
+        global ball,movr1,movr2,condition
         nonlocal Strokes
         
         v = 1
@@ -297,7 +297,16 @@ def hole4_2(Strokes):
                                             hole4_3.hole4_3(Strokes)
 
 
-
+                                        if condition==True:
+                                            if ball.colliderect(mybox):
+                                        
+                                                condition=False
+                                                u,a=Ball.move(T,u=u,box=True)
+                                                ux = u*cosendtheta
+                                                uy = u*sinendtheta
+                                                ax = a*cosendtheta
+                                                ay = a*sinendtheta
+                                                plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
         
                                         ux -= ax
                                         uy -= ay
@@ -536,6 +545,17 @@ def hole4_2(Strokes):
 
 
 
+                                        if condition==True:
+                                            if ball.colliderect(mybox):
+                                        
+                                                condition=False
+                                                u,a=Ball.move(T,u=u,box=True)
+                                                ux = u*cosendtheta
+                                                uy = u*sinendtheta
+                                                ax = a*cosendtheta
+                                                ay = a*sinendtheta
+                                                plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+
                                         ux -= ax
                                         uy -= ay
                                         u -= a
@@ -589,7 +609,7 @@ def hole4_2(Strokes):
             screen3.blit(text3,(1880,0))
         
         #obstacles for hole 3
-        global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R
+        global Ob1,Ob2,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,mybox
         if(40 + movr1 == 740):
             Ob_Vel = -Ob_Vel
             
@@ -601,13 +621,13 @@ def hole4_2(Strokes):
         elif(740-movr2 == 740):
             Ob_Vel = -Ob_Vel
         else:
-            Ob1 = pygame.draw.rect(screen3,(0,0,0),(790,40 + movr1,50,300))             #leftmost
+            Ob1 = pygame.draw.rect(screen3,(0,0,0),(790,40 + movr1,50,300))             #left
             Ob1U = pygame.Rect(790,40 + movr1,50,20)
             Ob1D = pygame.Rect(790,340 + movr1,50,20)
             Ob1L = pygame.Rect(790,40 + movr1,20,300)
             Ob1R = pygame.Rect(840,40 + movr1,20,300)
 
-            Ob2 = pygame.draw.rect(screen3,(0,0,0),(1430,740-movr2,50,300))            #2nd from left
+            Ob2 = pygame.draw.rect(screen3,(0,0,0),(1430,740-movr2,50,300))            #right
             Ob2U = pygame.Rect(1430,740-movr2,50,20)
             Ob2D = pygame.Rect(1430,1040-movr2,50,20)
             Ob2L = pygame.Rect(1430,740-movr2,20,300)
@@ -622,7 +642,9 @@ def hole4_2(Strokes):
 
         #screen2.blit(flag,(1740,570))
 
+        if condition==True:
 
+            mybox=pygame.draw.rect(screen3,(200,200,0),(1060,465,150,150))
 
         
         pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
@@ -639,6 +661,10 @@ def hole4_2(Strokes):
 
 
     def play():
+        global condition
+        condition=True
+
+        
         screen3 = pygame.display.set_mode()
 
         pygame.display.toggle_fullscreen()
