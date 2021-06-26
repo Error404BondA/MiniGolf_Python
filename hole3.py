@@ -86,7 +86,7 @@ def hole3():
 
     def game(screen3,balls,event):
 
-        global Strokes,ball
+        global Strokes,ball,condition
         
         v = 1
         theta = v/150
@@ -401,6 +401,20 @@ def hole3():
     
                                             balls.clear()
                                             break
+
+
+
+                                        if condition==True:
+                                            if ball.colliderect(mybox):
+                                        
+                                                condition=False
+                                                u,a=Ball.move(T,u=u,box=True)
+                                                ux = u*cosendtheta
+                                                uy = u*sinendtheta
+                                                ax = a*cosendtheta
+                                                ay = a*sinendtheta
+                                                plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+                                    
                                         ux -= ax
                                         uy -= ay
                                         u -= a
@@ -730,6 +744,17 @@ def hole3():
                                             balls.clear()
                                             break
 
+                                        if condition==True:
+                                            if ball.colliderect(mybox):
+                                        
+                                                condition=False
+                                                u,a=Ball.move(T,u=u,box=True)
+                                                ux = u*cosendtheta
+                                                uy = u*sinendtheta
+                                                ax = a*cosendtheta
+                                                ay = a*sinendtheta
+                                                plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
+
 
                                         ux -= ax
                                         uy -= ay
@@ -781,37 +806,37 @@ def hole3():
             screen3.blit(text3,(1880,0))
         
         #obstacles for hole 3
-        global Ob1,Ob2,Ob3,Ob4,Ob5,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,Ob5U,Ob5D,Ob5L,Ob5R
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(240+15,140+30,1410,740))             #big rectangle
-        Ob1U = pygame.Rect(240,140,1440,20)
-        Ob1D = pygame.Rect(240,940,1440,20)
-        Ob1L = pygame.Rect(240,140,20,800)
-        Ob1R = pygame.Rect(1680,140,20,800)
+        global Ob1,Ob2,Ob3,Ob4,Ob5,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,Ob5U,Ob5D,Ob5L,Ob5R,mybox
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(340,240,1240,600))             #big rectangle
+        Ob1U = pygame.Rect(340,240,1240,20)
+        Ob1D = pygame.Rect(340,840,1240,20)
+        Ob1L = pygame.Rect(340,240,20,600)
+        Ob1R = pygame.Rect(1580,240,20,600)
 
-        Ob2 = pygame.draw.rect(screen3,(0,0,0),(115,515,50,50))            #left small
-        Ob2U = pygame.Rect(115,515,50,20)
-        Ob2D = pygame.Rect(115,565,50,20)
-        Ob2L = pygame.Rect(115,515,20,50)
-        Ob2R = pygame.Rect(165,515,20,50)
+        Ob2 = pygame.draw.rect(screen3,(0,0,0),(160,510,60,60))            #left small
+        Ob2U = pygame.Rect(160,510,60,20)
+        Ob2D = pygame.Rect(160,570,60,20)
+        Ob2L = pygame.Rect(160,510,20,60)
+        Ob2R = pygame.Rect(220-20,510,20,60)
         
-        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1755,515,50,50))            #right small
-        Ob3U = pygame.Rect(1755,515,50,20)
-        Ob3D = pygame.Rect(1755,565,50,20)
-        Ob3L = pygame.Rect(175,515,20,50)
-        Ob3R = pygame.Rect(1805,515,20,50)
+        Ob3 = pygame.draw.rect(screen3,(0,0,0),(1700,510,60,60))            #right small
+        Ob3U = pygame.Rect(1700,510,50,20)
+        Ob3D = pygame.Rect(1700,575,50,20)
+        Ob3L = pygame.Rect(1700,510,20,50)
+        Ob3R = pygame.Rect(1760-20,510,20,50)
 
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5+15,300,15))           #upper big
-        Ob4U = pygame.Rect(810,82.5,300,5)
-        Ob4D = pygame.Rect(810,97.5,300,5)
-        Ob4L = pygame.Rect(810,82.5,20,15)
-        Ob4R = pygame.Rect(1110,82.5,20,15)
+        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,132.5,300,15))           #upper big
+        Ob4U = pygame.Rect(810,132.5,300,5)
+        Ob4D = pygame.Rect(810,147.5,300,5)
+        Ob4L = pygame.Rect(810,132.5,20,15)
+        Ob4R = pygame.Rect(1110,132.5,20,15)
 
 
-        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5-15,300,15))           #lower big
-        Ob5U = pygame.Rect(810,982.5,300,5)
-        Ob5D = pygame.Rect(810,997.5,300,5)
-        Ob5L = pygame.Rect(810,982.5,20,15)
-        Ob5R = pygame.Rect(1110,982.5,20,15)
+        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,932.5,300,15))           #lower big
+        Ob5U = pygame.Rect(810,932.5,300,5)
+        Ob5D = pygame.Rect(810,947.5,300,5)
+        Ob5L = pygame.Rect(810,932.5,20,15)
+        Ob5R = pygame.Rect(1110,932.5,20,15)
 
 
 
@@ -830,6 +855,9 @@ def hole3():
         if(lineplot == True) and len(balls)==1:
             line =  pygame.draw.line(screen3, (255, 255, 255),(ball.x, ball.y), (h,k))
 
+        if condition==True:
+            mybox=pygame.draw.rect(screen3,(0,200,200),(680,950,90,90))
+
         
         pygame.display.update()
 
@@ -838,6 +866,9 @@ def hole3():
 
 
     def play():
+        global condition
+        condition=True
+        
         screen3 = pygame.display.set_mode()
 
         pygame.display.toggle_fullscreen()
