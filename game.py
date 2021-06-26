@@ -203,7 +203,7 @@ def D(ux,uy,ax,ay,case):
 def game(screen2,balls,event):
 
     #making the variable Strokes global
-    global Strokes,ball
+    global Strokes,ball,condition
     
     #declaring a variable v to set the speed of the line around the centre of the ball
     v = 1
@@ -972,6 +972,8 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 
 #declaring a function play to initialise the game screen
 def play():
+    global condition
+    condition=True
 
     #declaring and setting all the required properties of the game screen
     screen2 = pygame.display.set_mode()
@@ -1050,8 +1052,7 @@ def play():
 
 
 if(__name__ == "__main__"):
-    global condition
-    condition=True
+    
 
     #declaring a list called balls to check if the ball has fallen into the hole or not
     balls = []
