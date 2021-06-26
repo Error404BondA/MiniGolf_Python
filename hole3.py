@@ -782,7 +782,7 @@ def hole3():
         
         #obstacles for hole 3
         global Ob1,Ob2,Ob3,Ob4,Ob5,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,Ob5U,Ob5D,Ob5L,Ob5R
-        Ob1 = pygame.draw.rect(screen3,(0,0,0),(240,140,1440,800))             #big rectangle
+        Ob1 = pygame.draw.rect(screen3,(0,0,0),(240+15,140+30,1410,740))             #big rectangle
         Ob1U = pygame.Rect(240,140,1440,20)
         Ob1D = pygame.Rect(240,940,1440,20)
         Ob1L = pygame.Rect(240,140,20,800)
@@ -800,14 +800,14 @@ def hole3():
         Ob3L = pygame.Rect(175,515,20,50)
         Ob3R = pygame.Rect(1805,515,20,50)
 
-        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5,300,15))           #upper big
+        Ob4 = pygame.draw.rect(screen3,(0,0,0),(810,82.5+15,300,15))           #upper big
         Ob4U = pygame.Rect(810,82.5,300,5)
         Ob4D = pygame.Rect(810,97.5,300,5)
         Ob4L = pygame.Rect(810,82.5,20,15)
         Ob4R = pygame.Rect(1110,82.5,20,15)
 
 
-        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5,300,15))           #lower big
+        Ob5 = pygame.draw.rect(screen3,(0,0,0),(810,982.5-15,300,15))           #lower big
         Ob5U = pygame.Rect(810,982.5,300,5)
         Ob5D = pygame.Rect(810,997.5,300,5)
         Ob5L = pygame.Rect(810,982.5,20,15)
