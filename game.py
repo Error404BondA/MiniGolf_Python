@@ -920,7 +920,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
     
 
     #drawing the obstacles for hole 1
-    global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,condition,mybox
+    global Ob1,Ob2,Ob3,Ob4,Ob1U,Ob1D,Ob1L,Ob1R,Ob2U,Ob2D,Ob2L,Ob2R,Ob3U,Ob3D,Ob3L,Ob3R,Ob4U,Ob4D,Ob4L,Ob4R,mybox
     Ob1 = pygame.draw.rect(screen2,(0,0,0),(500,390,80,300))
     Ob1U = pygame.Rect(500,390,80,20)
     Ob1D = pygame.Rect(500,690,80,20)
@@ -947,7 +947,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 
    
     if condition==True:
-        mybox=pygame.draw.rect(screen2,(150,0,150),(900,500,150,150))
+        mybox=pygame.draw.rect(screen2,(150,0,150),(1050,250,150,150))
 
 
 
@@ -974,6 +974,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 def play():
     global condition
     condition=True
+
 
     #declaring and setting all the required properties of the game screen
     screen2 = pygame.display.set_mode()

@@ -70,7 +70,7 @@ def hole4_1():
         global Strokes,ball,hole1,hole2,hole3
 
         L_H=[hole1,hole2,hole3]
-        L_S=['hole4_2','hole4_3','hole4_4']
+        L_S=['hole4_2','hole4_2','hole4_2','hole4_3','hole4_3','hole4_3','hole4_4','hole4_4']
         
         
         
