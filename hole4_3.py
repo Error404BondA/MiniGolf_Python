@@ -2,7 +2,7 @@ import pygame
 from setup import Ball
 import math
 import time
-#from hole4_4 import hole4_4
+from hole4_4 import hole4_4
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("BALL_FALL_SOUNDS.mp3")
@@ -42,6 +42,7 @@ def hole4_3(Strokes):
                 screen4.blit(text33, (630, 600))
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     done = True
+                    hole4_4()
                 if event.type == pygame.QUIT:
                     done = True
             pygame.display.flip()
