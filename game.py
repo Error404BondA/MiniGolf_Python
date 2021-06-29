@@ -7,25 +7,28 @@ from setup import Ball
 import pygame
 import csv
 import random
+import os
 pygame.mixer.init()
 
 def leaderboard():
-    file.seek(0)
+    file = open("Data.csv","r")
     reader = csv.reader(file)
-    k = 120
+    k = 160
     for row in reader:
         l = 0
-        if not row:
+        try:
+            for i in row:
+                msg = smallfont2.render(i.strip(),True,(255,255,255))
+                screen_login.blit(msg,(l,k))
+                pygame.display.update()
+                l += 850
+            k += 50
+        except:
             break
-        for i in row:
-            msg = smallfont2.render(i.strip(),True,(255,255,255))
-            screen_login.blit(msg,(l,k))
-            pygame.display.update()
-            l += 850
-        k += 50
+    file.close()
 
 def login():
-    global file,screen_login,smallfont2
+    global screen_login,smallfont2,user_text
     file = open("Data.csv","a+")
     screen_login = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -66,10 +69,13 @@ def login():
                     reader = csv.reader(file)
                     flag = 0
                     for line in reader:
-                        if not line:
-                            break
-                        if line[0].strip().upper() == user_text.strip().upper():
-                            flag = 1
+                        try:
+                            if line[0].upper() == user_text.strip().upper():
+                                flag = 1
+                                break
+                        except IndexError:
+                            continue
+                        except:
                             break
                     if flag == 0:
                         file.seek(0)
@@ -77,7 +83,7 @@ def login():
                         message = smallfont2.render("Welcome "+user_text+"!",True,(255,255,255))
                         screen_login.fill((0,175,0))
                         screen_login.blit(message,(1920//2 - 200,40))
-                        writer.writerow([user_text,"0","game.py"])
+                        writer.writerow([user_text.strip(),"0","game.py"])
                         done1 = False
                         while not done1:
                             screen_login.blit(message,(1920//2 - 200,40))
@@ -85,12 +91,13 @@ def login():
                                 if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
                                     done = True
                                     done1 = True
+                                    file.close()
                                     play()
                                 if event2.type == pygame.QUIT:
                                     done = True
                                     done1 = True
                             pygame.display.update()
-                                
+                        file.close()
 
                     else:
                         file.seek(0)
@@ -107,11 +114,13 @@ def login():
                                 if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
                                     done = True
                                     done1 = True
+                                    file.close()
                                     play()
                                 if event2.type == pygame.QUIT:
                                     done = True
                                     done1 = True
                             pygame.display.update()
+                        file.close()
                 else:
                     continue
 
@@ -150,9 +159,27 @@ def transition():
             screen4.blit(text31, (710, 270))
             screen4.blit(text32, (800, 450))
             screen4.blit(text33, (630, 600))
-
+           
             #checking for a MOUSEBUTTONDOWN event so that the transition can be made to the next screen
             if event2.type == pygame.MOUSEBUTTONDOWN:
+                file = open("Data.csv","r+")
+                temp = open("Temp.csv","w")
+                reader = csv.reader(file)
+                writer = csv.writer(temp)
+                for row in reader:
+                    try:
+                        if row[0].strip().upper() == user_text.strip().upper():
+                            row = row[0:2:] + ["hole2.py"]
+                        writer.writerow(row)
+                    except IndexError:
+                        continue
+                    except:
+                        break
+                file.close()
+                temp.close()
+                os.remove("Data.csv")
+                os.rename("Temp.csv","Data.csv")
+
                 hole2()
                 done = True
             
