@@ -6,7 +6,6 @@ from hole2 import hole2
 from setup import Ball
 import pygame
 import csv
-import random
 import os
 pygame.mixer.init()
 
@@ -995,7 +994,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 
    
     if condition==True:
-        mybox=pygame.draw.rect(screen2,(150,0,150),(1050,250,150,150))
+        mybox=pygame.draw.rect(screen2,(150,0,150),(1050,250,150,150))          
 
 
 
