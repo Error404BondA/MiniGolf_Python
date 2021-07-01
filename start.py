@@ -1,4 +1,10 @@
 #imports
+from __levels__.hole4_4 import hole4_4
+from __levels__.hole4_3 import hole4_3
+from __levels__.hole4_2 import hole4_2
+from __levels__.hole4_1 import hole4_1
+from __levels__.hole3 import hole3
+from __levels__.hole2 import hole2
 from __levels__.game import play
 import pygame
 import csv
@@ -297,7 +303,7 @@ def login():
                         message = smallfont2.render("Welcome "+user_text+"!",True,(255,255,255))
                         screen_login.fill((0,175,0))
                         screen_login.blit(message,(1920//2 - 200,40))
-                        writer.writerow([user_text.strip(),"0","game.py"])
+                        writer.writerow([user_text.strip(),"0","game"])
                         done1 = False
                         while not done1:
                             screen_login.blit(message,(1920//2 - 200,40))
@@ -306,7 +312,7 @@ def login():
                                     done = True
                                     done1 = True
                                     file.close()
-                                    play()
+                                    play(user_text)
                                 if event2.type == pygame.QUIT:
                                     done = True
                                     done1 = True
@@ -328,8 +334,49 @@ def login():
                                 if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
                                     done = True
                                     done1 = True
+                                    file.seek(0)
+                                    reader = csv.reader(file)
+                                    for row in reader:
+                                        det = ""
+                                        try:
+                                            if row[0].upper() == user_text.strip().upper():
+                                                if row[2] == "game":
+                                                    det = "game"
+                                                if row[2] == "hole2":
+                                                    det = "hole2"
+                                                if row[2] == "hole3":
+                                                    det = "hole3"
+                                                if row[2] == "hole4_1":
+                                                    det = "hole4_1"
+                                                if row[2] == "hole4_2":
+                                                    det = "hole4_2"
+                                                if row[2] == "hole4_3":
+                                                    det = "hole4_3"
+                                                if row[2] == "hole4_4":
+                                                    det = "hole4_4"
+                                                if row[2] == "DONE":
+                                                    det = "game"
+                                                break
+                                        except IndexError:
+                                            continue
+                                        except:
+                                            break
                                     file.close()
-                                    play()
+                                    if det == "game":
+                                        play(user_text)
+                                    if det == "hole2":
+                                        hole2(user_text)
+                                    if det == "hole3":
+                                        hole3(user_text)
+                                    if det == "hole4_1":
+                                        hole4_1(user_text)
+                                    if det == "hole4_2":
+                                        hole4_2(user_text,int(row[1]))
+                                    if det == "hole4_3":
+                                        hole4_3(user_text,int(row[1]))
+                                    if det == "hole4_4":
+                                        hole4_4(user_text,int(row[1]))
+                                    
                                 if event2.type == pygame.QUIT:
                                     done = True
                                     done1 = True
