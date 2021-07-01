@@ -51,7 +51,7 @@ def transition():
                 for row in reader:
                     try:
                         if row[0].strip().upper() == user_text.strip().upper():
-                            row = row[0:2:] + ["hole2.py"]
+                            row = row[0:2:] + ["hole2"]
                         writer.writerow(row)
                     except IndexError:
                         continue
@@ -60,9 +60,8 @@ def transition():
                 file.close()
                 temp.close()
                 os.remove("Database\\Data.csv")
-                os.rename("Database\\Temp.csv","Data.csv")
-
-                hole2()
+                os.rename("Database\\Temp.csv","Database\\Data.csv")
+                hole2(user_text)
                 done = True
             
             #checking for a QUIT event in case the user clicks on the "X" button from the taskbar
@@ -471,7 +470,6 @@ def game(screen2,balls,event):
                                     #checking if the ball has fallen into the hole
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-
                                         #clearing the list balls i.e. removing the element ball from the list balls
                                         balls.clear()
                                         break
@@ -901,8 +899,9 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 
 
 #declaring a function play to initialise the game screen
-def play():
-
+def play(user_text1):
+    global user_text
+    user_text = user_text1
     #declaring a variable to store the number of strokes
     global Strokes
     Strokes = 0

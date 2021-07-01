@@ -3,6 +3,8 @@ from __levels__.setup import Ball
 import math
 import time
 import __levels__.hole4_3
+import os
+import csv
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
@@ -11,7 +13,9 @@ BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
 For logic Refer - game.py documentation
 '''
 
-def hole4_2(Strokes):
+def hole4_2(user_text1,Strokes):
+    global user_text
+    user_text = user_text1
 
     balls=[]
 
@@ -293,7 +297,25 @@ def hole4_2(Strokes):
 
                                         if ball.colliderect(hole):
                                             pygame.quit()
-                                            hole4_3.hole4_3(Strokes)
+                                            file = open("Database\\Data.csv","r+")
+                                            temp = open("Database\\Temp.csv","w")
+                                            reader = csv.reader(file)
+                                            writer = csv.writer(temp)
+                                            for row in reader:
+                                                try:
+                                                    if row[0].strip().upper() == user_text.strip().upper():
+                                                        row = row[0:2:] + ["hole4_3"]
+                                                    writer.writerow(row)
+                                                except IndexError:
+                                                    continue
+                                                except:
+                                                    break
+                                            file.close()
+                                            temp.close()
+                                            os.remove("Database\\Data.csv")
+                                            os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                            hole4_3.hole4_3(user_text,Strokes)
 
 
                                         if condition==True:
@@ -536,7 +558,25 @@ def hole4_2(Strokes):
                                 
                                         if ball.colliderect(hole):
                                             pygame.quit()
-                                            hole4_3.hole4_3(Strokes)               
+                                            file = open("Database\\Data.csv","r+")
+                                            temp = open("Database\\Temp.csv","w")
+                                            reader = csv.reader(file)
+                                            writer = csv.writer(temp)
+                                            for row in reader:
+                                                try:
+                                                    if row[0].strip().upper() == user_text.strip().upper():
+                                                        row = row[0:2:] + ["hole4_3"]
+                                                    writer.writerow(row)
+                                                except IndexError:
+                                                    continue
+                                                except:
+                                                    break
+                                            file.close()
+                                            temp.close()
+                                            os.remove("Database\\Data.csv")
+                                            os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                            hole4_3.hole4_3(user_text,Strokes)             
                                         
                                         movr1 += Ob_Vel       
                                         movr2 += Ob_Vel  
