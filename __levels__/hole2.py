@@ -3,6 +3,8 @@ from __levels__.setup import Ball
 from __levels__.hole3 import hole3
 import math
 import time
+import os
+import csv
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
@@ -12,7 +14,9 @@ For Logic refer - game.py - documentation
 '''
 
 
-def hole2():
+def hole2(user_text1):
+    global user_text
+    user_text = user_text1
 
     balls = []
 
@@ -47,7 +51,25 @@ def hole2():
                 screen5.blit(text33, (630, 600))
 
                 if event2.type == pygame.MOUSEBUTTONDOWN:
-                    hole3()
+                    file = open("Database\\Data.csv","r+")
+                    temp = open("Database\\Temp.csv","w")
+                    reader = csv.reader(file)
+                    writer = csv.writer(temp)
+                    for row in reader:
+                        try:
+                            if row[0].strip().upper() == user_text.strip().upper():
+                                row = row[0:2:] + ["hole3"]
+                            writer.writerow(row)
+                        except IndexError:
+                            continue
+                        except:
+                            break
+                    file.close()
+                    temp.close()
+                    os.remove("Database\\Data.csv")
+                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                    hole3(user_text)
                     done = True
 
                 if event2.type == pygame.QUIT:

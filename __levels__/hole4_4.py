@@ -2,6 +2,8 @@ import pygame
 from __levels__.setup import Ball
 import math
 import time
+import os
+import csv
 
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
@@ -13,43 +15,22 @@ BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
 For logic Refer - game.py documentation
 '''
 
-def hole4_4():
+def hole4_4(user_text1,Strokes1):
+    global user_text
+    user_text = user_text1
 
     balls=[]
+    global Strokes
+    Strokes = Strokes1
+
 
     pygame.init()
     screen3 = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
     capt = pygame.display.set_caption("MiniGolf!")
     smallfont = pygame.font.SysFont("Corbel",45)
-    
-
-    global Strokes
-    Strokes=0
 
     Strokes_font=pygame.font.SysFont("Corbel",40)
-    def transition():
-        screen4 = pygame.display.set_mode()
-        pygame.display.toggle_fullscreen()
-        capt = pygame.display.set_caption("MiniGolf!")
-        smallfont2 = pygame.font.SysFont("Corbel", 70)
-        text31 = smallfont2.render("Level 3 Complete!", True, (255, 255, 255))
-        text32 = smallfont2.render("Strokes = "+str(Strokes),True,(255,255,255))
-        text33 = smallfont2.render("Click anywhere to Continue!",True,(255,255,255))
-
-        done = False
-        while not done:
-            for event in pygame.event.get():
-                screen4.fill((0,175,0))
-                screen4.blit(text31, (710, 270))
-                screen4.blit(text32, (800, 450))
-                screen4.blit(text33, (630, 600))
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    done = True
-                    hole4_1()
-                if event.type == pygame.QUIT:
-                    done = True
-            pygame.display.flip()
 
     def A(ux,uy,ax,ay,case):
         if(case == 1):
@@ -562,7 +543,24 @@ def hole4_4():
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-    
+                                            file = open("Database\\Data.csv","r+")
+                                            temp = open("Database\\Temp.csv","w")
+                                            reader = csv.reader(file)
+                                            writer = csv.writer(temp)
+                                            for row in reader:
+                                                try:
+                                                    if row[0].strip().upper() == user_text.strip().upper():
+                                                        row = row[0:2:] + ["DONE"]
+                                                    writer.writerow(row)
+                                                except IndexError:
+                                                    continue
+                                                except:
+                                                    break
+                                            file.close()
+                                            temp.close()
+                                            os.remove("Database\\Data.csv")
+                                            os.rename("Database\\Temp.csv","Database\\Data.csv")
+
                                             balls.clear()
                                             break
 
@@ -1056,6 +1054,23 @@ def hole4_4():
                                         if ball.colliderect(hole):
 
                                             BALL_FALL_SOUND.play()
+                                            file = open("Database\\Data.csv","r+")
+                                            temp = open("Database\\Temp.csv","w")
+                                            reader = csv.reader(file)
+                                            writer = csv.writer(temp)
+                                            for row in reader:
+                                                try:
+                                                    if row[0].strip().upper() == user_text.strip().upper():
+                                                        row = row[0:2:] + ["DONE"]
+                                                    writer.writerow(row)
+                                                except IndexError:
+                                                    continue
+                                                except:
+                                                    break
+                                            file.close()
+                                            temp.close()
+                                            os.remove("Database\\Data.csv")
+                                            os.rename("Database\\Temp.csv","Database\\Data.csv")
 
                                             balls.clear()
                                             break

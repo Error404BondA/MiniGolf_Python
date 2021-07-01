@@ -6,6 +6,8 @@ from __levels__.hole4_2 import hole4_2
 from __levels__.hole4_3 import hole4_3
 from __levels__.hole4_4 import hole4_4
 import random
+import os
+import csv
 
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
@@ -15,7 +17,9 @@ BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
 For logic Refer - game.py documentation   
 '''
 
-def hole4_1():
+def hole4_1(user_text1):
+    global user_text
+    user_text = user_text1
 
     balls=[]
 
@@ -460,21 +464,77 @@ def hole4_1():
                                                 if j=='hole4_2':
                                                     
                                                     pygame.quit()
-                                                    hole4_2(Strokes)
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_2"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_2(user_text,Strokes)
+                                                    done = True
                                                     flag=1
                                                     break
                                                 
                                                 elif j=='hole4_3':
                                                     
                                                     pygame.quit()
-                                                    hole4_3(Strokes)
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_3"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_3(user_text,Strokes)
+                                                    done = True
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_4':
                                                     
                                                     pygame.quit()
-                                                    hole4_4()
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_4"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_4(user_text,Strokes)
                                                     flag=1
                                                     break
         
@@ -876,21 +936,75 @@ def hole4_1():
                                                 if j=='hole4_2':
                                                     
                                                     pygame.quit()
-                                                    hole4_2(Strokes)
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_2"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_2(user_text,Strokes)
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_3':
                                                     
                                                     pygame.quit()
-                                                    hole4_3(Strokes)
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_3"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_3(user_text,Strokes)
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_4':
                                                     
                                                     pygame.quit()
-                                                    hole4_4()
+                                                    file = open("Database\\Data.csv","r+")
+                                                    temp = open("Database\\Temp.csv","w")
+                                                    reader = csv.reader(file)
+                                                    writer = csv.writer(temp)
+                                                    for row in reader:
+                                                        try:
+                                                            if row[0].strip().upper() == user_text.strip().upper():
+                                                                row = row[0:2:] + ["hole4_4"]
+                                                            writer.writerow(row)
+                                                        except IndexError:
+                                                            continue
+                                                        except:
+                                                            break
+                                                    file.close()
+                                                    temp.close()
+                                                    os.remove("Database\\Data.csv")
+                                                    os.rename("Database\\Temp.csv","Database\\Data.csv")
+
+                                                    hole4_4(user_text,Strokes)
                                                     flag=1
                                                     break
                                                         
