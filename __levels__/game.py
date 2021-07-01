@@ -6,11 +6,8 @@ from __levels__.hole2 import hole2
 from __levels__.setup import Ball
 import pygame
 import csv
-<<<<<<< HEAD:game.py
-import os
-=======
-import random
->>>>>>> 194a73659058941e9c36c829c7650347ef94d74c:__levels__/game.py
+
+
 pygame.mixer.init()
 
 global BALL_HIT_SOUND,BALL_FALL_SOUND

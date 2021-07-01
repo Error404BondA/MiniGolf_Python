@@ -15,6 +15,215 @@ smallfont = pygame.font.SysFont("Corbel", 45)
 text1 = smallfont.render("< Play >", True, (255, 255, 255))
 text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
+def COLOUR_SELECT():
+    
+    WIDTH,HEIGHT=(1920,1080)
+
+    screen_colour=pygame.display.set_mode((WIDTH,HEIGHT))
+    screen_colour.fill((0,175,0))
+    BLACK=(0,0,0)
+    GREY=(128,128,128)
+
+    WHITE=(255,255,255)
+    RED=(255,0,0)
+    BLUE_DARK=(0,0,255)
+    BLUE_LIGHT=(0,125,255)
+    PURPLE=(200,0,255)
+    PINK=(255,70,150)
+    CYAN=(0,230,230)
+
+    global FONT
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    L=[WHITE,GREY,CYAN,PINK,PURPLE,RED,BLUE_DARK,BLUE_LIGHT]
+
+    R=['WHITE','GREY','CYAN','PINK','PURPLE','RED','BLUE_DARK','BLUE_LIGHT']
+
+    for i in range(len(L)):
+        
+        x=640
+        Y=[175,300,415,520,645,770,895,1020]
+
+    
+        if i==1:
+            
+            FONT=pygame.font.SysFont("Corbel",55)
+            FONT1=FONT.render((R[i]),True,(0,0,1))
+            screen.blit(FONT1,(x,Y[i]))
+
+        if i==len(L)-1:
+            FONT=pygame.font.SysFont("Corbel",55)
+            FONT1=FONT.render((R[i]),True,(0,125,150))
+            screen.blit(FONT1,(x,Y[i]))
+            
+
+        else:
+            FONT=pygame.font.SysFont("Corbel",55)
+            FONT1=FONT.render((R[i]),True,(L[i]))
+            screen.blit(FONT1,(x,Y[i]))
+
+
+    
+    '''
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    FONT=pygame.font.SysFont("Corbel",55)
+    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    screen.blit(FONT1,(800,40))
+
+    '''
+    
+
+    
+
+    pygame.display.update()
+
+
+    def COLOUR():
+        
+        x=1280
+        pygame.draw.circle(screen_colour,(WHITE),(x,175),20)                    
+
+        pygame.draw.circle(screen_colour,(GREY),(x,300),20)                     
+        
+        pygame.draw.circle(screen_colour,(CYAN),(x,415),20)                   
+
+        pygame.draw.circle(screen_colour,(PINK),(x,520),20)                  
+
+        pygame.draw.circle(screen_colour,(PURPLE),(x,645),20)                
+
+        pygame.draw.circle(screen_colour,(RED),(x,770),20)                   
+
+        pygame.draw.circle(screen_colour,(BLUE_DARK),(x,895),20)             
+
+        pygame.draw.circle(screen_colour,(BLUE_LIGHT),(x,1020),20)
+
+
+        pygame.display.update()
+
+    
+
+        
+        
+
+    
+
+        done=False
+        while not done:
+            global FONT
+            FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+            screen.blit(FONT1,(800,40))
+            for event in pygame.event.get():
+                if event.type==pygame.QUIT:
+                    done=True
+            pygame.display.update()
+
+            for i in range(len(L)):
+        
+                x=640
+                Y=[175,300,415,520,645,770,895,1020]
+
+            
+                if i==1:
+                    
+                    FONT=pygame.font.SysFont("Corbel",55)
+                    FONT1=FONT.render((R[i]),True,(0,0,1))
+                    screen.blit(FONT1,(x,Y[i]))
+
+                if i==len(L)-1:
+                    FONT=pygame.font.SysFont("Corbel",55)
+                    FONT1=FONT.render((R[i]),True,(0,125,150))
+                    screen.blit(FONT1,(x,Y[i]))
+                    
+
+                else:
+                    FONT=pygame.font.SysFont("Corbel",55)
+                    FONT1=FONT.render((R[i]),True,(L[i]))
+                    screen.blit(FONT1,(x,Y[i]))
+
+        
+        
+            mouse=pygame.mouse.get_pos()
+            if mouse[0]>621 and mouse[0]<812:
+                if mouse[1]>169 and mouse[1]<237:
+                    FONT1=FONT.render("WHITE",True,BLACK)
+                    screen.blit(FONT1,(640,175))
+
+            
+
+            if mouse[0]>624 and mouse[0]<782:
+                if mouse[1]>293 and mouse[1]<348:
+                    FONT1=FONT.render("GREY",True,BLACK)
+                    screen.blit(FONT1,(640,300))
+
+            if mouse[0]>622 and mouse[0]<783:
+                if mouse[1]>407 and mouse[1]<470:
+                    FONT1=FONT.render("CYAN",True,BLACK)
+                    screen.blit(FONT1,(640,415))
+
+            if mouse[0]>626 and mouse[0]<761:
+                if mouse[1]>512 and mouse[1]<573:
+                    FONT1=FONT.render("PINK",True,BLACK)
+                    screen.blit(FONT1,(640,520))
+
+            if mouse[0]>626 and mouse[0]<833:
+                if mouse[1]>635 and mouse[1]<695:
+                    FONT1=FONT.render("PURPLE",True,BLACK)
+                    screen.blit(FONT1,(640,645))
+
+            if mouse[0]>627 and mouse[0]<747:
+                if mouse[1]>764 and mouse[1]<818:
+                    FONT1=FONT.render("RED",True,BLACK)
+                    screen.blit(FONT1,(640,770))
+
+            if mouse[0]>630 and mouse[0]<935:
+                if mouse[1]>889 and mouse[1]<957:
+                    FONT1=FONT.render("BLUE_DARK",True,BLACK)
+                    screen.blit(FONT1,(640,895))
+
+            if mouse[0]>628 and mouse[0]<942:
+                if mouse[1]>1008 and mouse[1]<1073:
+                    FONT1=FONT.render("BLUE_LIGHT",True,BLACK)
+                    screen.blit(FONT1,(640,1020))
+
+            pygame.display.update()
+
+    COLOUR()
+                        
+
+                        
+
+
+    
+
+    
+        
+
+
 def leaderboard():
     file = open("Database\\Data.csv","r")
     reader = csv.reader(file)
@@ -162,7 +371,7 @@ while not done:
                 #closing the OPENING SCREEN and calling def play()
                 done = True
                 screen.fill((0,175,0))
-                login()
+                COLOUR_SELECT()
                 break
 
         #checking if the user has clicked on the button <Close>
@@ -190,3 +399,4 @@ while not done:
     
     #updating the display after each iteration
     pygame.display.flip()
+
