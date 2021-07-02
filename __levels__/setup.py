@@ -2,10 +2,12 @@
 import math
 import pygame
 import random
+import csv
+
 
 #declaring a Ball object with required properties
 class Ball:
-    global L1,L2,L3,L4,L5,L6
+    global L1,L2,L3,L4,L5,L6,user_text
     L1 = []
     L2 = []
     L3 = []
@@ -25,6 +27,10 @@ class Ball:
         L5.append(k5)
         k6 = 5 + (i-1)*6
         L6.append(k6)
+
+
+   
+
 
     #declaring a function "move" to return the velocity and deceleration based on the Time interval (T)
     def move(T,u=0,box=False):
@@ -75,21 +81,35 @@ class Ball:
             
                     
                     
-            
+    
+        
 
     
-    #declaring a function "colour" to return a tuple of the RGB values of the colour required
-    def colour():
-        T = (255,255,255)
-        return T
+    
+        
+                
+        
 
     #declaring a function "radius" to return an integer of the radius of the ball
     def radius():
         r = 10
         return r
 
-    def plot(screen,t):
-        ball = pygame.draw.circle(screen,Ball.colour(),t,Ball.radius())
-        return ball
+    def plot(screen,t,user_text):
+        file=open("Database\\Data.csv","r")
+        reader=csv.reader(file)
+        for row in reader:
+            try:
+                if row[0].upper()==user_text.strip().upper():
+                    
+                    T=eval(row[3])
+                    
+                    
+            except IndexError:
+                continue
+            except:
+                break
+        ball = pygame.draw.circle(screen,T,t,Ball.radius())
+        return ball,T
 
 
