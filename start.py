@@ -42,7 +42,7 @@ def COLOUR_SELECT():
 
     global FONT
     FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+    FONT1=FONT.render("PICK YOUR COLOUR PLEASE",True,(255,255,255))
     screen.blit(FONT1,(800,40))
 
     L=[WHITE,GREY,CYAN,PINK,PURPLE,RED,BLUE_DARK,BLUE_LIGHT]
@@ -71,44 +71,6 @@ def COLOUR_SELECT():
             FONT=pygame.font.SysFont("Corbel",55)
             FONT1=FONT.render((R[i]),True,(L[i]))
             screen.blit(FONT1,(x,Y[i]))
-
-    
-
-
-    
-    '''
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    FONT=pygame.font.SysFont("Corbel",55)
-    FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
-    screen.blit(FONT1,(800,40))
-
-    '''
-    
-
-    
 
     pygame.display.update()
 
@@ -147,7 +109,7 @@ def COLOUR_SELECT():
         done=False
         while not done:
             global FONT
-            FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
+            FONT1=FONT.render("PICK YOUR COLOUR PLEASE",True,(255,255,255))
             screen.blit(FONT1,(800,40))
             for event in pygame.event.get():
                 mouse1=pygame.mouse.get_pos()
@@ -282,15 +244,7 @@ def COLOUR_SELECT():
 
     COLOUR()
 
-    return color        
-
-                        
-
-
-    
-
-    
-        
+    return color          
 
 
 def leaderboard():
