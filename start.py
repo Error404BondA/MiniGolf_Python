@@ -8,6 +8,7 @@ from __levels__.hole2 import hole2
 from __levels__.game import play
 import pygame
 import csv
+from __levels__.setup import Ball
 #initiating pygame and setting all the required variables to their defaults
 pygame.init()
 screen = pygame.display.set_mode()  # the opening screen
@@ -22,6 +23,7 @@ text1 = smallfont.render("< Play >", True, (255, 255, 255))
 text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
 def COLOUR_SELECT():
+    color=()
     
     WIDTH,HEIGHT=(1920,1080)
 
@@ -70,6 +72,8 @@ def COLOUR_SELECT():
             FONT1=FONT.render((R[i]),True,(L[i]))
             screen.blit(FONT1,(x,Y[i]))
 
+    
+
 
     
     '''
@@ -110,6 +114,8 @@ def COLOUR_SELECT():
 
 
     def COLOUR():
+        nonlocal color
+        
         
         x=1280
         pygame.draw.circle(screen_colour,(WHITE),(x,175),20)                    
@@ -144,6 +150,62 @@ def COLOUR_SELECT():
             FONT1=FONT.render("PICK YOUR COLOUR PLIS",True,(255,255,255))
             screen.blit(FONT1,(800,40))
             for event in pygame.event.get():
+                mouse1=pygame.mouse.get_pos()
+                if mouse1[0]>621 and mouse1[0]<812:
+                    if mouse1[1]>169 and mouse1[1]<237:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=WHITE
+                            done=True
+
+                if mouse1[0]>624 and mouse1[0]<782:
+                    if mouse1[1]>293 and mouse1[1]<348:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=GREY
+                            done=True
+
+                if mouse1[0]>622 and mouse1[0]<783:
+                    if mouse1[1]>407 and mouse1[1]<470:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=CYAN
+                            done=True
+
+                if mouse1[0]>626 and mouse1[0]<761:
+                    if mouse1[1]>512 and mouse1[1]<573:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=PINK
+                            done=True
+
+                if mouse1[0]>626 and mouse1[0]<833:
+                    if mouse1[1]>635 and mouse1[1]<695:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=PURPLE
+                            done=True
+
+                if mouse1[0]>627 and mouse1[0]<747:
+                    if mouse1[1]>764 and mouse1[1]<818:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=RED
+                            done=True
+
+                if mouse1[0]>630 and mouse1[0]<935:
+                    if mouse1[1]>889 and mouse1[1]<957:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=BLUE_DARK
+                            done=True
+
+                if mouse1[0]>628 and mouse1[0]<942:
+                    if mouse1[1]>1008 and mouse1[1]<1073:
+                        if event.type==pygame.MOUSEBUTTONDOWN:
+                            color=BLUE_LIGHT
+                            done=True
+
+
+                
+                            
+                            
+                            
+                
+                
                 if event.type==pygame.QUIT:
                     done=True
             pygame.display.update()
@@ -219,7 +281,8 @@ def COLOUR_SELECT():
             pygame.display.update()
 
     COLOUR()
-                        
+
+    return color        
 
                         
 
@@ -303,7 +366,7 @@ def login():
                         message = smallfont2.render("Welcome "+user_text+"!",True,(255,255,255))
                         screen_login.fill((0,175,0))
                         screen_login.blit(message,(1920//2 - 200,40))
-                        writer.writerow([user_text.strip(),"0","game"])
+                        
                         done1 = False
                         while not done1:
                             screen_login.blit(message,(1920//2 - 200,40))
@@ -311,6 +374,10 @@ def login():
                                 if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
                                     done = True
                                     done1 = True
+                                    color=COLOUR_SELECT()
+                                    
+                                    writer.writerow([user_text.strip(),"0","game",color])
+                                    
                                     file.close()
                                     play(user_text)
                                 if event2.type == pygame.QUIT:
@@ -418,7 +485,7 @@ while not done:
                 #closing the OPENING SCREEN and calling def play()
                 done = True
                 screen.fill((0,175,0))
-                COLOUR_SELECT()
+                login()
                 break
 
         #checking if the user has clicked on the button <Close>

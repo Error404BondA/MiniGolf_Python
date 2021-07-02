@@ -2,7 +2,7 @@ import pygame
 from __levels__.setup import Ball
 import math
 import time
-import __levels__.hole4_3
+from __levels__.hole4_3 import hole4_3
 import os
 import csv
 pygame.mixer.init()
@@ -304,7 +304,7 @@ def hole4_2(user_text1,Strokes):
                                             for row in reader:
                                                 try:
                                                     if row[0].strip().upper() == user_text.strip().upper():
-                                                        row = row[0:2:] + ["hole4_3"]
+                                                        row = row[0:2:] + ["hole4_3"]+[tup]
                                                     writer.writerow(row)
                                                 except IndexError:
                                                     continue
@@ -315,7 +315,7 @@ def hole4_2(user_text1,Strokes):
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
 
-                                            hole4_3.hole4_3(user_text,Strokes)
+                                            hole4_3(user_text,Strokes)
 
 
                                         if condition==True:
@@ -327,6 +327,8 @@ def hole4_2(user_text1,Strokes):
                                                 uy = u*sinendtheta
                                                 ax = a*cosendtheta
                                                 ay = a*sinendtheta
+                                                movr1 += Ob_Vel
+                                                movr2 += Ob_Vel
                                                 plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
         
                                         ux -= ax
@@ -565,7 +567,7 @@ def hole4_2(user_text1,Strokes):
                                             for row in reader:
                                                 try:
                                                     if row[0].strip().upper() == user_text.strip().upper():
-                                                        row = row[0:2:] + ["hole4_3"]
+                                                        row = row[0:2:] + ["hole4_3"]+[tup]
                                                     writer.writerow(row)
                                                 except IndexError:
                                                     continue
@@ -576,7 +578,7 @@ def hole4_2(user_text1,Strokes):
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
 
-                                            hole4_3.hole4_3(user_text,Strokes)             
+                                            hole4_3(user_text,Strokes)             
                                         
                                         movr1 += Ob_Vel       
                                         movr2 += Ob_Vel  
@@ -593,6 +595,8 @@ def hole4_2(user_text1,Strokes):
                                                 uy = u*sinendtheta
                                                 ax = a*cosendtheta
                                                 ay = a*sinendtheta
+                                                movr1 += Ob_Vel
+                                                movr2 += Ob_Vel
                                                 plot(screen3,Strokes, lineplot=False,h=endph, k=endpk,colour = "W")
 
                                         ux -= ax
@@ -686,7 +690,7 @@ def hole4_2(user_text1,Strokes):
             mybox=pygame.draw.rect(screen3,(200,200,0),(1060,465,150,150))
 
         
-        pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
+        pygame.draw.circle(screen3,tup,(ball.x,ball.y),Ball.radius())
 
 
         if(lineplot == True) and len(balls)==1:
@@ -716,9 +720,9 @@ def hole4_2(user_text1,Strokes):
         movr2 = 0 
         Ob_Vel = 2.5
 
-        global ball
+        global ball,tup
         t = (150,540)
-        ball = Ball.plot(screen3,t)
+        ball,tup = Ball.plot(screen3,t,user_text)
         balls.append(ball)
         
         count1 = 0

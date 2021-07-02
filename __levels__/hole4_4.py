@@ -4,10 +4,13 @@ import math
 import time
 import os
 import csv
+import random
 
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
 BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
+
+P=[(150,540),(1770,540)]
 
 
 
@@ -550,7 +553,7 @@ def hole4_4(user_text1,Strokes1):
                                             for row in reader:
                                                 try:
                                                     if row[0].strip().upper() == user_text.strip().upper():
-                                                        row = row[0:2:] + ["DONE"]
+                                                        row = row[0:2:] + ["DONE"]+[tup]
                                                     writer.writerow(row)
                                                 except IndexError:
                                                     continue
@@ -1061,7 +1064,7 @@ def hole4_4(user_text1,Strokes1):
                                             for row in reader:
                                                 try:
                                                     if row[0].strip().upper() == user_text.strip().upper():
-                                                        row = row[0:2:] + ["DONE"]
+                                                        row = row[0:2:] + ["DONE"]+[tup]
                                                     writer.writerow(row)
                                                 except IndexError:
                                                     continue
@@ -1206,7 +1209,7 @@ def hole4_4(user_text1,Strokes1):
 
 
         
-        pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
+        pygame.draw.circle(screen3,tup,(ball.x,ball.y),Ball.radius())
 
 
         if(lineplot == True) and len(balls)==1:
@@ -1232,9 +1235,10 @@ def hole4_4(user_text1,Strokes1):
 
         done = False
 
-        global ball
-        t = (140,90)
-        ball = Ball.plot(screen3,t)
+        global ball,tup
+        t=random.choice(P)
+        
+        ball,tup = Ball.plot(screen3,t,user_text)
         balls.append(ball)
         
         count1 = 0
@@ -1264,7 +1268,7 @@ def hole4_4(user_text1,Strokes1):
                         
                         if(balls == []):
                             done = True
-                            transition()
+                            pygame.quit()
                             break
                 
                 if(event.type == pygame.MOUSEBUTTONDOWN):

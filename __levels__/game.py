@@ -52,7 +52,7 @@ def transition():
                 for row in reader:
                     try:
                         if row[0].strip().upper() == user_text.strip().upper():
-                            row = row[0:2:] + ["hole2"]
+                            row = row[0:2:] + ["hole2"]+[tup]
                         writer.writerow(row)
                     except IndexError:
                         continue
@@ -882,7 +882,7 @@ def plot(screen2,Strokes, lineplot, h , k, colour):
 
     #screen2.blit(flag,(1740,570))
 
-    pygame.draw.circle(screen2,(255,255,255),(ball.x,ball.y),10)
+    pygame.draw.circle(screen2,tup,(ball.x,ball.y),10)
 
     #drawing the hole at the right of the screen
     global hole
@@ -928,9 +928,10 @@ def play(user_text1):
     #a variable done to check if the user has QUIT the program
     done = False
 
-    global ball
+    global ball,tup
     t = (150,540)
-    ball = Ball.plot(screen2,t)
+    ball,tup = Ball.plot(screen2,t,user_text)
+    
     balls.append(ball)
 
 

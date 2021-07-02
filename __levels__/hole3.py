@@ -56,7 +56,7 @@ def hole3(user_text1):
                     for row in reader:
                         try:
                             if row[0].strip().upper() == user_text.strip().upper():
-                                row = row[0:2:] + ["hole4_1"]
+                                row = row[0:2:] + ["hole4_1"]+[tup]
                             writer.writerow(row)
                         except IndexError:
                             continue
@@ -871,7 +871,7 @@ def hole3(user_text1):
 
 
         
-        pygame.draw.circle(screen3,Ball.colour(),(ball.x,ball.y),Ball.radius())
+        pygame.draw.circle(screen3,tup,(ball.x,ball.y),Ball.radius())
 
 
         if(lineplot == True) and len(balls)==1:
@@ -899,9 +899,9 @@ def hole3(user_text1):
 
         done = False
 
-        global ball
+        global ball,tup
         t = (140,90)
-        ball = Ball.plot(screen3,t)
+        ball,tup = Ball.plot(screen3,t,user_text)
         balls.append(ball)
         
         count1 = 0
