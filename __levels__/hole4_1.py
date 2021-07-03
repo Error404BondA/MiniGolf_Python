@@ -17,8 +17,9 @@ BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
 For logic Refer - game.py documentation   
 '''
 
-def hole4_1(user_text1):
-    global user_text
+def hole4_1(user_text1,Strokes1):
+    global user_text,Strokes
+    Strokes = Strokes1
     user_text = user_text1
 
     balls=[]
@@ -29,9 +30,6 @@ def hole4_1(user_text1):
     capt = pygame.display.set_caption("MiniGolf!")
     smallfont = pygame.font.SysFont("Corbel",45)
     
-
-    global Strokes
-    Strokes=0
 
     Strokes_font=pygame.font.SysFont("Corbel",40)
     
@@ -471,7 +469,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_2"]+[tup]
+                                                                row = row[0:2:] + ["hole4_2"]+[tup]+[Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
@@ -497,7 +495,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_3"]+[tup]
+                                                                row = row[0:2:] + ["hole4_3"]+[tup]+[Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
@@ -523,7 +521,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_4"]+[tup]
+                                                                row = row[0:2:] + ["hole4_4"]+[tup] + [Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
@@ -943,7 +941,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_2"]+[tup]
+                                                                row = row[0:2:] + ["hole4_2"]+[tup]+[Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
@@ -968,7 +966,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_3"]+[tup]
+                                                                row = row[0:2:] + ["hole4_3"]+[tup]+[Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
@@ -993,7 +991,7 @@ def hole4_1(user_text1):
                                                     for row in reader:
                                                         try:
                                                             if row[0].strip().upper() == user_text.strip().upper():
-                                                                row = row[0:2:] + ["hole4_4"]+[tup]
+                                                                row = row[0:2:] + ["hole4_4"]+[tup]+[Strokes]
                                                             writer.writerow(row)
                                                         except IndexError:
                                                             continue
