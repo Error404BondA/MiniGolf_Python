@@ -14,8 +14,9 @@ For Logic refer - game.py - documentation
 '''
 
 
-def hole2(user_text1):
-    global user_text
+def hole2(user_text1,Strokes1):
+    global user_text,Strokes
+    Strokes = Strokes1
     user_text = user_text1
 
     balls = []
@@ -26,8 +27,6 @@ def hole2(user_text1):
     capt = pygame.display.set_caption("MiniGolf!")
     smallfont = pygame.font.SysFont("Corbel", 45)
 
-    global Strokes
-    Strokes = 0
 
     Strokes_font = pygame.font.SysFont("Corbel", 40)
 
@@ -58,7 +57,7 @@ def hole2(user_text1):
                     for row in reader:
                         try:
                             if row[0].strip().upper() == user_text.strip().upper():
-                                row = row[0:2:] + ["hole3"]+[tup]
+                                row = row[0:2:] + ["hole3"]+[tup]+[Strokes]
                             writer.writerow(row)
                         except IndexError:
                             continue
@@ -69,7 +68,7 @@ def hole2(user_text1):
                     os.remove("Database\\Data.csv")
                     os.rename("Database\\Temp.csv","Database\\Data.csv")
 
-                    hole3(user_text)
+                    hole3(user_text,Strokes)
                     done = True
 
                 if event2.type == pygame.QUIT:

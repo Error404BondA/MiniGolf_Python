@@ -386,17 +386,17 @@ def login():
                                     if det == "game":
                                         play(user_text)
                                     if det == "hole2":
-                                        hole2(user_text)
+                                        hole2(user_text,int(row[4]))
                                     if det == "hole3":
-                                        hole3(user_text)
+                                        hole3(user_text,int(row[4]))
                                     if det == "hole4_1":
-                                        hole4_1(user_text)
+                                        hole4_1(user_text,int(row[4]))
                                     if det == "hole4_2":
-                                        hole4_2(user_text,int(row[1]))
+                                        hole4_2(user_text,int(row[4]))
                                     if det == "hole4_3":
-                                        hole4_3(user_text,int(row[1]))
+                                        hole4_3(user_text,int(row[4]))
                                     if det == "hole4_4":
-                                        hole4_4(user_text,int(row[1]))
+                                        hole4_4(user_text,int(row[4]))
                                     
                                 if event2.type == pygame.QUIT:
                                     done = True
