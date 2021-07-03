@@ -149,14 +149,12 @@ def hole4_2(user_text1,Strokes):
                             movr2 += Ob_Vel
                             plot(screen3,Strokes,lineplot = True,h = endph, k = endpk, colour = "W")
                             if(i == 1040):
-                                pygame.draw.rect(screen3,(0,0,0),[5,840,20,200])
-                                pygame.display.update()
+                                
                                 t = -0.25
 
                                 k = 1
                             if(i == 840):
-                                pygame.draw.rect(screen3, (0, 0, 0), [5, 840, 20, 200])
-                                pygame.display.update()
+                                
                                 t = 0.25
 
                                 k = 2
@@ -414,30 +412,31 @@ def hole4_2(user_text1,Strokes):
                         while True:
                             movr1 += Ob_Vel
                             movr2 += Ob_Vel
+                            pygame.draw.rect(screen3, (0, 0, 0), [5, 840, 20, 200])
+                            pygame.display.update()
                             plot(screen3,Strokes, lineplot = True, h = endph, k = endpk,colour = "W")
                             pygame.display.update()
                             if(i == 1040):
-                                pygame.draw.rect(screen3, (0, 0, 0), [5, 840, 20, 200])
-                                pygame.display.update()
+                                
                                 t = -0.25
 
                                 k = 1
                             if(i == 840):
-
-                                pygame.draw.rect(screen3, (0, 0, 0), [5, 840, 20, 200])
-                                pygame.display.update()
+                                
+                                
                                 t = 0.25
 
                                 k = 2
 
                             if(k == 1):
-                                pygame.draw.rect(screen3,(0,0,0),[5,840,20,200])
+                                
                                 pygame.draw.rect(screen3, (255, 0, 0), [5, i, 20, 1040-i])
                                 pygame.display.update()
                             if(k == 2):
-                                pygame.draw.rect(screen3, (0, 0, 0), [5, 840, 20, 200])
+                                
                                 pygame.draw.rect(screen3, (255, 0, 0), [5, i, 20, 200-(i-840)])
                                 pygame.display.update()
+                            pygame.display.update()
 
                             flag = 0
                             for event1 in pygame.event.get():
