@@ -250,18 +250,40 @@ def COLOUR_SELECT():
 def leaderboard():
     file = open("Database\\Data.csv","r")
     reader = csv.reader(file)
+    user_scores = {}
     k = 160
     for row in reader:
-        l = 0
         try:
-            for i in row:
-                msg = smallfont2.render(i.strip(),True,(255,255,255))
-                screen_login.blit(msg,(l,k))
-                pygame.display.update()
-                l += 850
-            k += 50
+            user_scores[row[0]] = row[1::]
+        except IndexError:
+            continue
         except:
             break
+
+    temp_list = list(user_scores.values())
+    scores_sortable = []
+    for i in temp_list:
+        scores_sortable.append(int(i[0]))
+    scores_sortable.sort()
+
+    user_scores_sorted = {}
+    for i in scores_sortable:
+        for j in user_scores.keys():
+            if int(user_scores[j][0]) == i:
+                 user_scores_sorted[j] = user_scores[j]
+
+    for i in user_scores_sorted.keys():
+        l = 0
+        msg1 = smallfont2.render(i.strip(),True,(255,255,255))
+        screen_login.blit(msg1,(l,k))
+        pygame.display.update()
+        l += 850
+        for j in user_scores_sorted[i]:
+            msg = smallfont2.render(j,True,(255,255,255))
+            screen_login.blit(msg,(l,k))
+            pygame.display.update()
+            l += 850
+        k += 50
     file.close()
 
 def login():
