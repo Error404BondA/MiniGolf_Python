@@ -263,6 +263,7 @@ def leaderboard():
     temp_list = list(user_scores.values())
     scores_sortable = []
     for i in temp_list:
+        
         scores_sortable.append(int(i[0]))
     scores_sortable.sort()
 
