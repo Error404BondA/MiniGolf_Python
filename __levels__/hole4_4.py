@@ -555,10 +555,10 @@ def hole4_4(user_text1,Strokes1):
                                                     if row[0].strip().upper() == user_text.strip().upper():
                                                         prev_score = row[1]
                                                         if int(prev_score) >= int(Strokes):
-                                                            row = row[0:1] + [int(Strokes)] + ["DONE"] + [tup] + [int(Strokes)]
+                                                            row = row[0:2:] + ["DONE"] + [tup] + [int(Strokes)]
                                                             
                                                         else:
-                                                            row = row[0:2:] + ["DONE"]+[tup]+[int(Strokes)]
+                                                            row = row[0:1:] + [int(Strokes)] + ["DONE"]+[tup]+[int(Strokes)]
                                                             
                                                     writer.writerow(row)
                                                 except IndexError:
@@ -1072,9 +1072,9 @@ def hole4_4(user_text1,Strokes1):
                                                     if row[0].strip().upper() == user_text.strip().upper():
                                                         prev_score = row[1]
                                                         if int(prev_score) >= int(Strokes):
-                                                            row = row[0:1:] + [int(Strokes)] + ["DONE"] + [tup] + [int(Strokes)]
+                                                            row = row[0:2:] + ["DONE"] + [tup] + [int(Strokes)]
                                                         else:
-                                                            row = row[0:2:] + ["DONE"]+[tup] + [int(Strokes)]
+                                                            row = row[0:1:] + [int(Strokes)] + ["DONE"] + [tup] + [int(Strokes)]
                                                             
                                                     writer.writerow(row)
                                                 except IndexError:
