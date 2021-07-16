@@ -31,7 +31,7 @@ def hole2(user_text1,Strokes1):
     Strokes_font = pygame.font.SysFont("Corbel", 40)
 
     def transition():
-
+        pygame.init()
         screen5 = pygame.display.set_mode()
         pygame.display.toggle_fullscreen()
         capt = pygame.display.set_caption("MiniGolf!")
@@ -67,7 +67,7 @@ def hole2(user_text1,Strokes1):
                     temp.close()
                     os.remove("Database\\Data.csv")
                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                    pygame.quit()
                     hole3(user_text,Strokes)
                     done = True
 
@@ -731,6 +731,8 @@ def hole2(user_text1,Strokes1):
             if(1880 <= mouse[0] <= 1920 and 0 <= mouse[1] <= 40):
                 plot(screen3,Strokes,lineplot=False, h=0, k=0, colour="R")
             pygame.display.flip()
+
+        pygame.quit()
 
     play()
 

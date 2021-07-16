@@ -7,7 +7,6 @@ from __levels__.setup import Ball
 import pygame
 import csv
 
-
 pygame.mixer.init()
 
 global BALL_HIT_SOUND,BALL_FALL_SOUND
@@ -18,7 +17,7 @@ BALL_FALL_SOUND=pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
 
 #defining a function for the transition between Map-1 and Map-2
 def transition():
-
+    pygame.init()
     #initialising the required variables to their defaults
     screen4 = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -62,6 +61,7 @@ def transition():
                 temp.close()
                 os.remove("Database\\Data.csv")
                 os.rename("Database\\Temp.csv","Database\\Data.csv")
+                pygame.quit()
                 hole2(user_text,Strokes)
                 done = True
             
@@ -977,6 +977,7 @@ def play(user_text1):
                     #checking if the ball has fallen into the hole and calling def transition() by closing the game screen
                     if(balls == []):
                         done = True
+                        pygame.quit()
                         transition()
                         break
                     
@@ -995,3 +996,5 @@ def play(user_text1):
 
         #updating the display after each iteration
         pygame.display.flip()
+
+    pygame.quit()

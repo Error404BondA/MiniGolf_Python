@@ -460,8 +460,6 @@ def hole4_1(user_text1,Strokes1):
                                                 
                                                 j=random.choice(L_S)
                                                 if j=='hole4_2':
-                                                    
-                                                    pygame.quit()
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -479,15 +477,13 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_2(user_text,Strokes)
                                                     done = True
                                                     flag=1
                                                     break
                                                 
                                                 elif j=='hole4_3':
-                                                    
-                                                    pygame.quit()
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -505,15 +501,13 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_3(user_text,Strokes)
                                                     done = True
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_4':
-                                                    
-                                                    pygame.quit()
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -531,7 +525,7 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_4(user_text,Strokes)
                                                     flag=1
                                                     break
@@ -933,7 +927,7 @@ def hole4_1(user_text1,Strokes1):
                                                 j=random.choice(L_S)
                                                 if j=='hole4_2':
                                                     
-                                                    pygame.quit()
+                                                    
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -951,14 +945,12 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_2(user_text,Strokes)
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_3':
-                                                    
-                                                    pygame.quit()
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -976,14 +968,12 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_3(user_text,Strokes)
                                                     flag=1
                                                     break
 
                                                 elif j=='hole4_4':
-                                                    
-                                                    pygame.quit()
                                                     file = open("Database\\Data.csv","r+")
                                                     temp = open("Database\\Temp.csv","w")
                                                     reader = csv.reader(file)
@@ -1001,7 +991,7 @@ def hole4_1(user_text1,Strokes1):
                                                     temp.close()
                                                     os.remove("Database\\Data.csv")
                                                     os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                                    pygame.quit()
                                                     hole4_4(user_text,Strokes)
                                                     flag=1
                                                     break
@@ -1182,6 +1172,7 @@ def hole4_1(user_text1,Strokes1):
                     done = True
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(screen3,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+        pygame.quit()
 
     play()
 
