@@ -294,7 +294,6 @@ def hole4_2(user_text1,Strokes):
                                         plot(screen3,Strokes, lineplot=False,h=endph, k=endpk, colour = "W")
 
                                         if ball.colliderect(hole):
-                                            pygame.quit()
                                             file = open("Database\\Data.csv","r+")
                                             temp = open("Database\\Temp.csv","w")
                                             reader = csv.reader(file)
@@ -312,7 +311,7 @@ def hole4_2(user_text1,Strokes):
                                             temp.close()
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                            pygame.quit()
                                             hole4_3(user_text,Strokes)
 
 
@@ -558,7 +557,6 @@ def hole4_2(user_text1,Strokes):
                                 
                                 
                                         if ball.colliderect(hole):
-                                            pygame.quit()
                                             file = open("Database\\Data.csv","r+")
                                             temp = open("Database\\Temp.csv","w")
                                             reader = csv.reader(file)
@@ -576,7 +574,7 @@ def hole4_2(user_text1,Strokes):
                                             temp.close()
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                            pygame.quit()
                                             hole4_3(user_text,Strokes)             
                                         
                                         movr1 += Ob_Vel       
@@ -765,12 +763,14 @@ def hole4_2(user_text1,Strokes):
                 if(event.type == pygame.QUIT):
                     done = True
 
+
             movr1 += Ob_Vel
             movr2 += Ob_Vel
             plot(screen3,Strokes, lineplot = cond, h = ball.x+150, k = ball.y,colour = "W")
             pygame.display.update()
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(screen3,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+        pygame.quit()
 
     play()
 

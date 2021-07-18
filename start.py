@@ -190,11 +190,13 @@ def COLOUR_SELECT():
                     screen.blit(FONT1,(x,Y[i]))
                     
 
+                    FONT=pygame.font.SysFont("Corbel",55)
+                    FONT1=FONT.render((R[i]),True,(L[i]))
+                    screen.blit(FONT1,(x,Y[i]))
                 else:
                     FONT=pygame.font.SysFont("Corbel",55)
                     FONT1=FONT.render((R[i]),True,(L[i]))
                     screen.blit(FONT1,(x,Y[i]))
-
         
         
             mouse=pygame.mouse.get_pos()
@@ -490,4 +492,6 @@ while not done:
     
     #updating the display after each iteration
     pygame.display.flip()
+
+pygame.quit()
 

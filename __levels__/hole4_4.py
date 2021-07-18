@@ -569,7 +569,6 @@ def hole4_4(user_text1,Strokes1):
                                             temp.close()
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
-
                                             balls.clear()
                                             break
 
@@ -1290,6 +1289,7 @@ def hole4_4(user_text1,Strokes1):
                     done = True
             if(1880<=mouse[0]<=1920 and 0<=mouse[1]<=40):
                 plot(screen3,Strokes,lineplot = False, h = 0, k = 0, colour = "R")
+        pygame.quit()
 
     play()
 
