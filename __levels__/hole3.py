@@ -817,6 +817,9 @@ def hole3(user_text1,Strokes1):
         stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
         screen3.blit(stroke_text,(880,0))
 
+        level_displayer = Strokes_font.render("Level :- Level 3",True,(255,255,255))
+        screen3.blit(level_displayer,(30,0))
+
         
 
         if(colour == "R"):
