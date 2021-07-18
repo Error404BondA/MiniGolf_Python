@@ -821,9 +821,12 @@ def game(screen2,balls,event):
 #declaring a function plot which plots the required obstacles, ball, etc. on screen2
 def plot(screen2,Strokes, lineplot, h , k, colour):
 
-    
+
     #filling the screen with the required GREEN colour
     screen2.fill((0,175,0))
+
+    level_displayer = Strokes_font.render("Level :- Level 1",True,(255,255,255))
+    screen2.blit(level_displayer,(30,0))
 
     #plotting the boundaries for the Map
     global left,lower,upper,right
