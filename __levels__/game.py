@@ -10,8 +10,8 @@ import csv
 pygame.mixer.init()
 
 global BALL_HIT_SOUND,BALL_FALL_SOUND
-BALL_HIT_SOUND=pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
-BALL_FALL_SOUND=pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
+BALL_HIT_SOUND=pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND=pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
 
 
 
