@@ -6,8 +6,8 @@ from __levels__.hole4_4 import hole4_4
 import os
 import csv
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
+BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
 
 '''
 For logic Refer - game.py documentation
@@ -663,6 +663,9 @@ def hole4_3(user_text1,Strokes):
 
         stroke_text=Strokes_font.render("Strokes : "+str(Strokes),True,(255,255,255))            #NUMBER OF STROKES
         screen3.blit(stroke_text,(880,0))
+
+        level_displayer = Strokes_font.render("Level :- Level 4.3",True,(255,255,255))
+        screen3.blit(level_displayer,(30,0))
 
         
 

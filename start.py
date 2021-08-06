@@ -23,6 +23,7 @@ text1 = smallfont.render("< Play >", True, (255, 255, 255))
 text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
 def COLOUR_SELECT():
+    #setting a blank tuple for the colour
     color=()
     
     WIDTH,HEIGHT=(1920,1080)

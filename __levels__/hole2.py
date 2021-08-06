@@ -6,8 +6,8 @@ import time
 import os
 import csv
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.mp3")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.mp3")
+BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
 
 '''
 For Logic refer - game.py - documentation
@@ -638,6 +638,9 @@ def hole2(user_text1,Strokes1):
 
         stroke_text = Strokes_font.render("Strokes : "+str(Strokes), True, (255, 255, 255))  # NUMBER OF STROKES
         screen3.blit(stroke_text, (880, 0))
+
+        level_displayer = Strokes_font.render("Level :- Level 2",True,(255,255,255))
+        screen3.blit(level_displayer,(30,0))
 
         if(colour == "R"):
             text3 = smallfont.render("X", True, (255, 0, 0))
