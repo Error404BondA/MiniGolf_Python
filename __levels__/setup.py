@@ -96,19 +96,7 @@ class Ball:
         return r
 
     def plot(screen,t,user_text):
-        file=open("Database\\Data.csv","r")
-        reader=csv.reader(file)
-        for row in reader:
-            try:
-                if row[0].upper()==user_text.strip().upper():
-                    
-                    T=eval(row[3])
-                    
-                    
-            except IndexError:
-                continue
-            except:
-                break
+        #get colour of ball from sqldb
         ball = pygame.draw.circle(screen,T,t,Ball.radius())
         return ball,T
 
