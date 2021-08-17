@@ -7,8 +7,24 @@ from __levels__.hole3 import hole3
 from __levels__.hole2 import hole2
 from __levels__.game import play
 import pygame
-import csv
+import mysql.connector as m
 from __levels__.setup import Ball
+import os
+
+path = str(os.getcwd().encode("UTF-8"))
+path = path[path.find("Users") + 7::]
+path = path[0:path.find("\\"):]
+if path == "sathy":
+    pwd = "Sathyapramodh@1231123"
+elif path == "Akash":
+    pwd = "#1Ndr0med1_"
+
+obj = m.connect(host = "localhost",user = "root",password = pwd,db = "Project")
+cursor = obj.cursor()
+sql1 = "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole varchar(30),Ball_Colour varchar(30))"
+cursor.execute(sql1)
+obj.commit()
+
 #initiating pygame and setting all the required variables to their defaults
 pygame.init()
 screen = pygame.display.set_mode()  # the opening screen
@@ -251,48 +267,10 @@ def COLOUR_SELECT():
 
 
 def leaderboard():
-    file = open("Database\\Data.csv","r")
-    reader = csv.reader(file)
-    user_scores = {}
-    k = 160
-    for row in reader:
-        try:
-            user_scores[row[0]] = row[1::]
-        except IndexError:
-            continue
-        except:
-            break
-
-    temp_list = list(user_scores.values())
-    scores_sortable = []
-    for i in temp_list:
-        
-        scores_sortable.append(int(i[0]))
-    scores_sortable.sort()
-
-    user_scores_sorted = {}
-    for i in scores_sortable:
-        for j in user_scores.keys():
-            if int(user_scores[j][0]) == i:
-                 user_scores_sorted[j] = user_scores[j]
-
-    for i in user_scores_sorted.keys():
-        l = 0
-        msg1 = smallfont2.render(i.strip(),True,(255,255,255))
-        screen_login.blit(msg1,(l,k))
-        pygame.display.update()
-        l += 850
-        for j in user_scores_sorted[i]:
-            msg = smallfont2.render(j,True,(255,255,255))
-            screen_login.blit(msg,(l,k))
-            pygame.display.update()
-            l += 850
-        k += 50
-    file.close()
+    pass
 
 def login():
     global screen_login,smallfont2,user_text
-    file = open("Database\\Data.csv","a+")
     screen_login = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
     screen_login.fill((0,175,0))
@@ -328,8 +306,7 @@ def login():
                 done = True
             if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
                 if user_text:
-                    file.seek(0)
-                    reader = csv.reader(file)
+                    reader = [1,2,3] #to be changed
                     flag = 0
                     for line in reader:
                         try:
@@ -341,8 +318,6 @@ def login():
                         except:
                             break
                     if flag == 0:
-                        file.seek(0)
-                        writer = csv.writer(file)
                         message = smallfont2.render("Welcome "+user_text+"!",True,(255,255,255))
                         screen_login.fill((0,175,0))
                         screen_login.blit(message,(1920//2 - 200,40))
@@ -356,9 +331,8 @@ def login():
                                     done1 = True
                                     color=COLOUR_SELECT()
                                     
-                                    writer.writerow([user_text.strip(),"0","game",color])
+                                    #update into sqldb
                                     
-                                    file.close()
                                     play(user_text)
                                 if event2.type == pygame.QUIT:
                                     done = True
@@ -367,7 +341,6 @@ def login():
                         file.close()
 
                     else:
-                        file.seek(0)
                         message = smallfont2.render("Welcome Back "+user_text+"!",True,(255,255,255))
                         message1 = smallfont2.render("Current Leaderboard :-",True,(255,255,255))
                         screen_login.fill((0,175,0))
@@ -381,8 +354,7 @@ def login():
                                 if event2.type == pygame.KEYDOWN and event2.key == pygame.K_RETURN:
                                     done = True
                                     done1 = True
-                                    file.seek(0)
-                                    reader = csv.reader(file)
+                                    reader = [1,2,3] #to be changed
                                     for row in reader:
                                         det = ""
                                         try:
@@ -408,7 +380,6 @@ def login():
                                             continue
                                         except:
                                             break
-                                    file.close()
                                     if det == "game":
                                         play(user_text)
                                     if det == "hole2":
@@ -439,7 +410,6 @@ def login():
 
 
         pygame.display.update()
-    file.close()
 
 #OPENING SCREEN
 done = False
@@ -495,4 +465,5 @@ while not done:
     pygame.display.flip()
 
 pygame.quit()
+obj.close()
 
