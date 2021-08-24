@@ -554,6 +554,7 @@ def hole4_4(user_text1,Strokes1):
                                                 try:
                                                     if row[0].strip().upper() == user_text.strip().upper():
                                                         prev_score = row[1]
+                                                        print(prev_score)
                                                         if int(prev_score) <= Strokes:
                                                             row = row[0:2:] + ["DONE"] + [tup] + [Strokes]
                                                             
