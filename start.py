@@ -24,7 +24,7 @@ else:
 
 obj = m.connect(host="localhost", user="root", password=pwd, db="Project")
 cursor = obj.cursor()
-sql1 = "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole varchar(30),Ball_Colour varchar(30))"
+sql1 = "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole varchar(30),R integer,G integer,B integer,Current_Strokes integer)"
 cursor.execute(sql1)
 obj.commit()
 
