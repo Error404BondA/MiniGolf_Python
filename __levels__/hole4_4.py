@@ -546,6 +546,7 @@ def hole4_4(user_text1,Strokes1):
         
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
+<<<<<<< HEAD
                                             file = open("Database\\Data.csv","r+")
                                             temp = open("Database\\Temp.csv","w")
                                             reader = csv.reader(file)
@@ -570,6 +571,9 @@ def hole4_4(user_text1,Strokes1):
                                             temp.close()
                                             os.remove("Database\\Data.csv")
                                             os.rename("Database\\Temp.csv","Database\\Data.csv")
+=======
+                                            
+>>>>>>> main
                                             balls.clear()
                                             break
 
@@ -1063,29 +1067,7 @@ def hole4_4(user_text1,Strokes1):
                                         if ball.colliderect(hole):
 
                                             BALL_FALL_SOUND.play()
-                                            file = open("Database\\Data.csv","r+")
-                                            temp = open("Database\\Temp.csv","w")
-                                            reader = csv.reader(file)
-                                            writer = csv.writer(temp)
-                                            for row in reader:
-                                                try:
-                                                    if row[0].strip().upper() == user_text.strip().upper():
-                                                        prev_score = row[1]
-                                                        if int(prev_score) <= Strokes:
-                                                            row = row[0:2:] + ["DONE"] + [tup] + [Strokes]
-                                                        else:
-                                                            row = row[0:1:] + [Strokes] + ["DONE"] + [tup] + [Strokes]
-                                                            
-                                                    writer.writerow(row)
-                                                except IndexError:
-                                                    continue
-                                                except:
-                                                    break
-                                            file.close()
-                                            temp.close()
-                                            os.remove("Database\\Data.csv")
-                                            os.rename("Database\\Temp.csv","Database\\Data.csv")
-
+                                            
                                             balls.clear()
                                             break
 
