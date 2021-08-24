@@ -545,6 +545,7 @@ def hole4_4(user_text1,Strokes1):
 
         
                                         if ball.colliderect(hole):
+                                            print(Strokes)
                                             BALL_FALL_SOUND.play()
                                             
                                             balls.clear()
@@ -1038,6 +1039,7 @@ def hole4_4(user_text1,Strokes1):
 
 
                                         if ball.colliderect(hole):
+                                            print(Strokes)
 
                                             BALL_FALL_SOUND.play()
                                             

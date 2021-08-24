@@ -12,14 +12,20 @@ from __levels__.setup import Ball
 import os
 
 path = str(os.getcwd().encode("UTF-8"))
+print(path)
 path = path[path.find("Users") + 7::]
+print(path)
 path = path[0:path.find("\\"):]
+print(path)
+
 if path == "sathy":
     pwd = "Sathyapramodh@1231123"
 elif path == "Akash":
     pwd = "#1Ndr0med1_"
 
 obj = m.connect(host = "localhost",user = "root",password = pwd,db = "Project")
+if obj.is_connected():
+    print("Connected")
 cursor = obj.cursor()
 sql1 = "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole varchar(30),Ball_Colour varchar(30))"
 cursor.execute(sql1)
@@ -333,7 +339,8 @@ def login():
                                     
                                     #update into sqldb
                                     
-                                    play(user_text)
+                                    #play(user_text)
+                                    play()
                                 if event2.type == pygame.QUIT:
                                     done = True
                                     done1 = True

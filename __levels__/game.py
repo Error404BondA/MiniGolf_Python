@@ -893,7 +893,7 @@ def play():
 
     global ball
     t = (150,540)
-    ball = Ball.plot(screen2,t)
+    ball = Ball.plot(screen2,t,user_text)
     balls.append(ball)
 
 
