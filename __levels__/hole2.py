@@ -978,7 +978,3 @@ def hole2(obj, cursor, Strokes, user_text):
         pygame.quit()
 
     play()
-
-
-if __name__ == "__main__":
-    hole2()
