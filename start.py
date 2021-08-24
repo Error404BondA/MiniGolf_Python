@@ -365,8 +365,8 @@ def login():
                                     levels = cursor.fetchall()
 
                                     for i in levels:
-                                        if i[0] == "game":
-                                            play(obj, cursor, i[1], user_text.strip())
+                                        if i[0] == "game" or i[0] == "DONE":
+                                            play(obj, cursor, 0, user_text.strip())
                                         elif i[0] == "hole2":
                                             hole2(obj, cursor, i[1], user_text.strip())
                                         elif i[0] == "hole3":
@@ -384,7 +384,7 @@ def login():
                                                 obj, cursor, i[1], user_text.strip()
                                             )
 
-                                        else:
+                                        elif i[0] == "hole4_4":
                                             hole4_4(
                                                 obj, cursor, i[1], user_text.strip()
                                             )
