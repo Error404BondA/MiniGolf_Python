@@ -18,7 +18,12 @@ For logic Refer - game.py documentation
 """
 
 
-def hole4_1(obj, cursor, Strokes, user_text):
+def hole4_1(obj1, cursor1, Strokes1, user_text1):
+    global obj, cursor, Strokes, user_text
+    obj = obj1
+    cursor = cursor1
+    Strokes = Strokes1
+    user_text = user_text1
 
     balls = []
 
@@ -673,8 +678,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 if j == "hole4_2":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_2' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_2' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -691,8 +701,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 elif j == "hole4_3":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_3' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_3' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -709,8 +724,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 elif j == "hole4_4":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_4' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_4' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -1326,8 +1346,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 if j == "hole4_2":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_2' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_2' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -1344,8 +1369,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 elif j == "hole4_3":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_3' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_3' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -1362,8 +1392,13 @@ def hole4_1(obj, cursor, Strokes, user_text):
                                                 elif j == "hole4_4":
 
                                                     pygame.quit()
-                                                    sql = "update data set Current_Strokes = {}, Hole = 'hole4_4' where Name = '{}'".format(
-                                                        Strokes, user_text.strip()
+                                                    sql = (
+                                                        "update data set"
+                                                        " Current_Strokes = {}, Hole ="
+                                                        " 'hole4_4' where Name = '{}'"
+                                                        .format(
+                                                            Strokes, user_text.strip()
+                                                        )
                                                     )
                                                     cursor.execute(sql)
                                                     obj.commit()
@@ -1495,9 +1530,9 @@ def hole4_1(obj, cursor, Strokes, user_text):
 
         done = False
 
-        global ball, tup
+        global ball
         t = (150, 540)
-        ball, tup = Ball.plot(screen3, t, user_text, cursor)
+        ball = Ball.plot(screen3, t, user_text, cursor)
         balls.append(ball)
 
         count1 = 0
