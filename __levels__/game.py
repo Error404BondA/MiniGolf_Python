@@ -1131,21 +1131,14 @@ def play(obj, cursor, Strokes, user_text):
     # a variable done to check if the user has QUIT the program
     done = False
 
-<<<<<<< HEAD
-    global ball
 
-    t = (150,540)
-    ball = Ball.plot(screen2,t,user_text)
 
-    t = (150, 540)
-    ball = Ball.plot(screen2, t, user_text, cursor)
 
-=======
-    global ball,balls
+    global balls, ball
     balls = []
     t = (150, 540)
     ball,T = Ball.plot(screen2, t, user_text, cursor)
->>>>>>> 3601b9cfe049b07abccb54ef09baf501b7699ba6
+
     balls.append(ball)
 
     # initialising the counter variables count1 (to check for the initialising click on the screen by the user)

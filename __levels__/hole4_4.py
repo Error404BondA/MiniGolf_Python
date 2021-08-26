@@ -836,7 +836,7 @@ def hole4_4(obj, cursor, Strokes1, user_text1):
                                             sql = "select Strokes from data where Name = '{}'".format(
                                                 user_text.strip()
                                             )
-                                            sql1="update data set Hole=game
+                                            sql1="update data set Hole=game"
                                             cursor.execute(sql)
                                             high_score = cursor.fetchall()
                                             if high_score[0][0] <= Strokes:
