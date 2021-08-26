@@ -1129,13 +1129,13 @@ def play(obj, cursor, Strokes, user_text):
     done = False
 
     global ball
-<<<<<<< HEAD
+
     t = (150,540)
     ball = Ball.plot(screen2,t,user_text)
-=======
+
     t = (150, 540)
     ball = Ball.plot(screen2, t, user_text, cursor)
->>>>>>> 2202fc926ef5000b25b36d79205e02df929e4e9b
+
     balls.append(ball)
 
     # initialising the counter variables count1 (to check for the initialising click on the screen by the user)
@@ -1195,9 +1195,9 @@ def play(obj, cursor, Strokes, user_text):
         if 1880 <= mouse[0] <= 1920 and 0 <= mouse[1] <= 40:
             plot(screen2, Strokes, lineplot=False, h=0, k=0, colour="R")
 
-<<<<<<< HEAD
+
         #updating the display after each iteration
-=======
+
         # updating the display after each iteration
->>>>>>> 2202fc926ef5000b25b36d79205e02df929e4e9b
+
         pygame.display.flip()
