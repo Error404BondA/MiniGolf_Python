@@ -1119,7 +1119,10 @@ def plot(screen2, Strokes, lineplot, h, k, colour):
 def play(obj, cursor, Strokes, user_text):
     global condition
     condition = True
-
+    global Strokes_font
+    Strokes_font = pygame.font.SysFont("Corbel", 40)
+    global smallfont
+    smallfont = pygame.font.SysFont("Corbel", 45)
     # declaring and setting all the required properties of the game screen
     screen2 = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -1128,6 +1131,7 @@ def play(obj, cursor, Strokes, user_text):
     # a variable done to check if the user has QUIT the program
     done = False
 
+<<<<<<< HEAD
     global ball
 
     t = (150,540)
@@ -1136,6 +1140,12 @@ def play(obj, cursor, Strokes, user_text):
     t = (150, 540)
     ball = Ball.plot(screen2, t, user_text, cursor)
 
+=======
+    global ball,balls
+    balls = []
+    t = (150, 540)
+    ball,T = Ball.plot(screen2, t, user_text, cursor)
+>>>>>>> 3601b9cfe049b07abccb54ef09baf501b7699ba6
     balls.append(ball)
 
     # initialising the counter variables count1 (to check for the initialising click on the screen by the user)
