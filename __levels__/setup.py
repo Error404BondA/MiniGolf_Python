@@ -78,7 +78,6 @@ class Ball:
     def plot(screen, t, user_text, cursor):
         sql = "select R,G,B from data where Name = '{}'".format(user_text.strip())
         cursor.execute(sql)
-        ret = cursor.fetchall()
-        T = ret[0]
-        ball = pygame.draw.circle(screen, T, t, Ball.radius())
-        return ball, T
+        ret = cursor.fetchall()[0]
+        ball = pygame.draw.circle(screen, ret, t, Ball.radius())
+        return ball

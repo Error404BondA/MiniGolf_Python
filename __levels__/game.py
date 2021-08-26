@@ -8,7 +8,8 @@ import csv
 import random
 
 pygame.mixer.init()
-
+BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
 
 # defining a function for the transition between Map-1 and Map-2
 def transition():
@@ -113,7 +114,7 @@ def D(ux, uy, ax, ay, case):
 def game(screen2, balls, event):
 
     # making the variable Strokes global
-    global Strokes, ball, condition
+    global Strokes, condition
 
     # declaring a variable v to set the speed of the line around the centre of the ball
     v = 1
@@ -565,8 +566,11 @@ def game(screen2, balls, event):
                                     # checking if the ball has fallen into the hole
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-                                        sql = "update data set Current_Strokes = {}, Hole = 'hole2' where Name = '{}'".format(
-                                            Strokes, user_text.strip()
+                                        sql = (
+                                            "update data set Current_Strokes = {}, Hole"
+                                            " = 'hole2' where Name = '{}'".format(
+                                                Strokes, user_text.strip()
+                                            )
                                         )
                                         cursor.execute(sql)
                                         obj.commit()
@@ -999,8 +1003,11 @@ def game(screen2, balls, event):
 
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-                                        sql = "update data set Current_Strokes = {}, Hole = 'hole2' where Name = '{}'".format(
-                                            Strokes, user_text.strip()
+                                        sql = (
+                                            "update data set Current_Strokes = {}, Hole"
+                                            " = 'hole2' where Name = '{}'".format(
+                                                Strokes, user_text.strip()
+                                            )
                                         )
                                         cursor.execute(sql)
                                         obj.commit()
@@ -1116,7 +1123,12 @@ def plot(screen2, Strokes, lineplot, h, k, colour):
 
 
 # declaring a function play to initialise the game screen
-def play(obj, cursor, Strokes, user_text):
+def play(obj1, cursor1, Strokes1, user_text1):
+    global obj, cursor, Strokes, user_text
+    obj = obj1
+    cursor = cursor1
+    Strokes = Strokes1
+    user_text = user_text1
     global condition
     condition = True
     global Strokes_font
@@ -1131,6 +1143,7 @@ def play(obj, cursor, Strokes, user_text):
     # a variable done to check if the user has QUIT the program
     done = False
 
+<<<<<<< HEAD
 
 
 
@@ -1139,6 +1152,12 @@ def play(obj, cursor, Strokes, user_text):
     t = (150, 540)
     ball,T = Ball.plot(screen2, t, user_text, cursor)
 
+=======
+    global ball, balls
+    balls = []
+    t = (150, 540)
+    ball = Ball.plot(screen2, t, user_text, cursor)
+>>>>>>> 76a00561462f4a92803339e64dc21117ad9847b9
     balls.append(ball)
 
     # initialising the counter variables count1 (to check for the initialising click on the screen by the user)

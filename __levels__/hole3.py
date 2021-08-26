@@ -16,7 +16,12 @@ For logic Refer - game.py documentation
 """
 
 
-def hole3(obj, cursor, Strokes, user_text):
+def hole3(obj1, cursor1, Strokes1, user_text1):
+    global obj, cursor, Strokes, user_text
+    obj = obj1
+    cursor = cursor1
+    Strokes = Strokes1
+    user_text = user_text1
     balls = []
 
     pygame.init()
@@ -576,8 +581,10 @@ def hole3(obj, cursor, Strokes, user_text):
 
                                         if ball.colliderect(hole):
                                             BALL_FALL_SOUND.play()
-                                            sql = "update data set Current_Strokes = {}, Hole = 'hole4_1' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
+                                            sql = (
+                                                "update data set Current_Strokes = {},"
+                                                " Hole = 'hole4_1' where Name = '{}'"
+                                                .format(Strokes, user_text.strip())
                                             )
                                             cursor.execute(sql)
                                             obj.commit()
@@ -1085,8 +1092,10 @@ def hole3(obj, cursor, Strokes, user_text):
                                         if ball.colliderect(hole):
 
                                             BALL_FALL_SOUND.play()
-                                            sql = "update data set Current_Strokes = {}, Hole = 'hole4_1' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
+                                            sql = (
+                                                "update data set Current_Strokes = {},"
+                                                " Hole = 'hole4_1' where Name = '{}'"
+                                                .format(Strokes, user_text.strip())
                                             )
                                             cursor.execute(sql)
                                             obj.commit()
@@ -1219,9 +1228,9 @@ def hole3(obj, cursor, Strokes, user_text):
 
         done = False
 
-        global ball, tup
+        global ball
         t = (140, 90)
-        ball, tup = Ball.plot(screen3, t, user_text, cursor)
+        ball = Ball.plot(screen3, t, user_text, cursor)
         balls.append(ball)
 
         count1 = 0
