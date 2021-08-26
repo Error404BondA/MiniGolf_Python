@@ -4,7 +4,8 @@ import math
 import time
 from __levels__.hole4_3 import hole4_3
 import os
-import csv
+from __levels__.physics import obstacle_create, obstacle_collide
+
 
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
@@ -197,225 +198,69 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
                                     ay = a * sinendtheta
 
                                     while u > 0:
-                                        if ball.colliderect(Ob1):
-                                            if ball.colliderect(Ob1L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob1R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob1U):
+                                        Ob_boolean = obstacle_collide(
+                                            ob=Ob_bounds, ball=ball
+                                        )
+                                        for j in Ob_boolean:
+                                            if j[0] and len(j) > 1:
                                                 uy = -uy
                                                 ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if ball.colliderect(Ob1D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob1U)
-                                                    and ball.colliderect(Ob1L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1U)
-                                                    and ball.colliderect(Ob1R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1D)
-                                                    and ball.colliderect(Ob1L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1D)
-                                                    and ball.colliderect(Ob1R)
-                                                )
-                                            ):
                                                 ball, ux, uy, ax, ay = D(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob2):
-                                            if ball.colliderect(Ob2L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob2R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob2U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
                                                 uy += ay
                                                 ux -= ax
-                                            if ball.colliderect(Ob2D):
+
+                                            if j[1]:
                                                 uy = -uy
                                                 ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob2U)
-                                                    and ball.colliderect(Ob2L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2U)
-                                                    and ball.colliderect(Ob2R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2D)
-                                                    and ball.colliderect(Ob2L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2D)
-                                                    and ball.colliderect(Ob2R)
-                                                )
-                                            ):
                                                 ball, ux, uy, ax, ay = D(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob3):
-                                            if ball.colliderect(Ob3L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob3R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob3U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
                                                 uy += ay
                                                 ux -= ax
-                                            if ball.colliderect(Ob3D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob3U)
-                                                    and ball.colliderect(Ob3L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3U)
-                                                    and ball.colliderect(Ob3R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3D)
-                                                    and ball.colliderect(Ob3L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3D)
-                                                    and ball.colliderect(Ob3R)
-                                                )
-                                            ):
+                                            if j[2]:
+                                                ux = -ux
+                                                ax = -ax
                                                 ball, ux, uy, ax, ay = D(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob4):
-                                            if ball.colliderect(Ob4L):
+                                                ux += ax
+                                                uy -= ay
+                                            if j[3]:
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = D(
                                                     ux, uy, ax, ay, case
                                                 )
+
                                                 ux += ax
                                                 uy -= ay
-                                            if ball.colliderect(Ob4R):
-                                                ux = -ux
-                                                ax = -ax
+                                            else:
                                                 ball, ux, uy, ax, ay = D(
                                                     ux, uy, ax, ay, case
                                                 )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob4U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
+
+                                        if ball.colliderect(hole):
+                                            BALL_FALL_SOUND.play()
+                                            sql = (
+                                                "update data set Current_Strokes ="
+                                                " {}, Hole = 'hole4_3' where Name ="
+                                                " '{}'".format(
+                                                    Strokes, user_text.strip()
                                                 )
-                                                uy += ay
-                                                ux -= ax
-                                            if ball.colliderect(Ob4D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob4U)
-                                                    and ball.colliderect(Ob4L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4U)
-                                                    and ball.colliderect(Ob4R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4D)
-                                                    and ball.colliderect(Ob4L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4D)
-                                                    and ball.colliderect(Ob4R)
-                                                )
-                                            ):
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
+                                            )
+                                            cursor.execute(sql)
+                                            obj.commit()
+                                            hole4_3(
+                                                obj, cursor, Strokes, user_text.strip()
+                                            )
+                                            # clearing the list balls i.e. removing the element ball from the list balls
+                                            balls.clear()
+                                            break
 
                                         if ball.colliderect(lower):
                                             uy = -uy
@@ -456,11 +301,6 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
                                             ux += ax
                                             uy -= ay
 
-                                        if not ball.colliderect(left):
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
-
                                         plot(
                                             screen3,
                                             Strokes,
@@ -469,20 +309,6 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
                                             k=endpk,
                                             colour="W",
                                         )
-
-                                        if ball.colliderect(hole):
-
-                                            sql = (
-                                                "update data set Current_Strokes ="
-                                                " {},Hole = 'hole4_3' where Name = '{}'"
-                                                .format(Strokes, user_text.strip())
-                                            )
-                                            cursor.execute(sql)
-                                            obj.commit()
-                                            pygame.quit()
-                                            hole4_3(
-                                                obj, cursor, Strokes, user_text.strip()
-                                            )
 
                                         ux -= ax
                                         uy -= ay
@@ -622,225 +448,68 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
 
                                     while u > 0:
 
-                                        if ball.colliderect(Ob1):
-                                            if ball.colliderect(Ob1L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob1R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob1U):
+                                        Ob_boolean = obstacle_collide(
+                                            ob=Ob_bounds, ball=ball
+                                        )
+                                        for j in Ob_boolean:
+                                            if j[0] and len(j) > 1:
                                                 uy = -uy
                                                 ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if ball.colliderect(Ob1D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob1U)
-                                                    and ball.colliderect(Ob1L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1U)
-                                                    and ball.colliderect(Ob1R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1D)
-                                                    and ball.colliderect(Ob1L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob1D)
-                                                    and ball.colliderect(Ob1R)
-                                                )
-                                            ):
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob2):
-                                            if ball.colliderect(Ob2L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob2R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob2U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
                                                 uy += ay
                                                 ux -= ax
-                                            if ball.colliderect(Ob2D):
+
+                                            if j[1]:
                                                 uy = -uy
                                                 ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob2U)
-                                                    and ball.colliderect(Ob2L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2U)
-                                                    and ball.colliderect(Ob2R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2D)
-                                                    and ball.colliderect(Ob2L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob2D)
-                                                    and ball.colliderect(Ob2R)
-                                                )
-                                            ):
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob3):
-                                            if ball.colliderect(Ob3L):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob3R):
-                                                ux = -ux
-                                                ax = -ax
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob3U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
                                                 uy += ay
                                                 ux -= ax
-                                            if ball.colliderect(Ob3D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob3U)
-                                                    and ball.colliderect(Ob3L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3U)
-                                                    and ball.colliderect(Ob3R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3D)
-                                                    and ball.colliderect(Ob3L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob3D)
-                                                    and ball.colliderect(Ob3R)
-                                                )
-                                            ):
+                                            if j[2]:
+                                                ux = -ux
+                                                ax = -ax
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
 
-                                        if ball.colliderect(Ob4):
-                                            if ball.colliderect(Ob4L):
+                                                ux += ax
+                                                uy -= ay
+                                            if j[3]:
                                                 ux = -ux
                                                 ax = -ax
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
+
                                                 ux += ax
                                                 uy -= ay
-                                            if ball.colliderect(Ob4R):
-                                                ux = -ux
-                                                ax = -ax
+                                            else:
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
-                                                ux += ax
-                                                uy -= ay
-                                            if ball.colliderect(Ob4U):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
+
+                                        if ball.colliderect(hole):
+                                            BALL_FALL_SOUND.play()
+                                            sql = (
+                                                "update data set Current_Strokes ="
+                                                " {}, Hole = 'hole4_3' where Name ="
+                                                " '{}'".format(
+                                                    Strokes, user_text.strip()
                                                 )
-                                                uy += ay
-                                                ux -= ax
-                                            if ball.colliderect(Ob4D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
-                                                uy += ay
-                                                ux -= ax
-                                            if (
-                                                (
-                                                    ball.colliderect(Ob4U)
-                                                    and ball.colliderect(Ob4L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4U)
-                                                    and ball.colliderect(Ob4R)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4D)
-                                                    and ball.colliderect(Ob4L)
-                                                )
-                                                or (
-                                                    ball.colliderect(Ob4D)
-                                                    and ball.colliderect(Ob4R)
-                                                )
-                                            ):
-                                                ball, ux, uy, ax, ay = A(
-                                                    ux, uy, ax, ay, case
-                                                )
+                                            )
+                                            cursor.execute(sql)
+                                            obj.commit()
+                                            hole4_3(
+                                                obj, cursor, Strokes, user_text.strip()
+                                            )
+                                            balls.clear()
+                                            break
 
                                         if ball.colliderect(lower):
                                             uy = -uy
@@ -879,25 +548,6 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
 
                                             ux += ax
                                             uy -= ay
-
-                                        else:
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-
-                                        if ball.colliderect(hole):
-
-                                            sql = (
-                                                "update data set Current_Strokes ="
-                                                " {},Hole = 'hole4_3' where Name = '{}'"
-                                                .format(Strokes, user_text.strip())
-                                            )
-                                            cursor.execute(sql)
-                                            obj.commit()
-                                            pygame.quit()
-                                            hole4_3(
-                                                obj, cursor, Strokes, user_text.strip()
-                                            )
 
                                         plot(
                                             screen3,
@@ -956,41 +606,24 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
             screen3.blit(text3, (1880, 0))
 
         # obstacles for hole 3
-        global Ob1, Ob2, Ob1U, Ob1D, Ob1L, Ob1R, Ob2U, Ob2D, Ob2L, Ob2R, Ob3, Ob3R, Ob3U, Ob3L, Ob3D, Ob4, Ob4L, Ob4R, Ob4U, Ob4D
+        global Ob1, Ob2, Ob3, Ob4
 
         Ob1 = pygame.draw.rect(screen3, (0, 0, 0), (830, 495, 30, 565))  # left vertical
-
-        Ob1U = pygame.Rect(830, 495, 1240, 20)
-        Ob1D = pygame.Rect(830, 1030, 1240, 20)
-        Ob1L = pygame.Rect(830, 495, 20, 565)
-        Ob1R = pygame.Rect(860, 495, 20, 565)
 
         Ob2 = pygame.draw.rect(
             screen3, (0, 0, 0), (860, 495, 100, 20)
         )  # left horizontal
 
-        Ob2U = pygame.Rect(860, 495, 100, 5)
-        Ob2D = pygame.Rect(860, 515, 100, 5)
-        Ob2L = pygame.Rect(860, 495, 5, 20)
-        Ob2R = pygame.Rect(960, 495, 5, 20)
-
         Ob3 = pygame.draw.rect(
             screen3, (0, 0, 0), (1060, 40, 30, 545)
         )  # right vertical
-
-        Ob3U = pygame.Rect(1060, 40, 30, 5)
-        Ob3D = pygame.Rect(1060, 585, 30, 5)
-        Ob3L = pygame.Rect(1060, 40, 5, 545)
-        Ob3R = pygame.Rect(1360, 40, 5, 545)
 
         Ob4 = pygame.draw.rect(
             screen3, (0, 0, 0), (960, 565, 100, 20)
         )  # right horizontal
 
-        Ob4U = pygame.Rect(960, 565, 100, 5)
-        Ob4D = pygame.Rect(960, 585, 100, 5)
-        Ob4L = pygame.Rect(960, 565, 5, 20)
-        Ob4R = pygame.Rect(1060, 565, 5, 20)
+        global Ob_bounds
+        Ob_bounds = obstacle_create(Ob1, Ob2, Ob3, Ob4)
 
         global hole
         hole = pygame.draw.circle(screen3, (0, 0, 0), (1770, 540), 20)
@@ -1014,9 +647,9 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
 
         done = False
 
-        global ball
+        global ball, tup
         t = (150, 540)
-        ball = Ball.plot(screen3, t, user_text, cursor)
+        ball, tup = Ball.plot(screen3, t, user_text, cursor)
         balls.append(ball)
 
         count1 = 0

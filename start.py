@@ -24,7 +24,10 @@ else:
 
 obj = m.connect(host="localhost", user="root", password=pwd, db="Project")
 cursor = obj.cursor()
-sql1 = "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole varchar(30),R integer,G integer,B integer,Current_Strokes integer)"
+sql1 = (
+    "create table if not exists Data(Name varchar(50) PRIMARY KEY,Strokes integer,Hole"
+    " varchar(30),R integer,G integer,B integer,Current_Strokes integer)"
+)
 cursor.execute(sql1)
 obj.commit()
 
@@ -324,8 +327,11 @@ def login():
                                     done = True
                                     done1 = True
                                     R, G, B = COLOUR_SELECT()
-                                    sql = "insert into data values('{}',0,game,{},{},{},0)".format(
-                                        user_text.strip(), R, G, B
+                                    sql = (
+                                        "insert into data"
+                                        " values('{}',0,game,{},{},{},0)".format(
+                                            user_text.strip(), R, G, B
+                                        )
                                     )
                                     cursor.execute(sql)
                                     obj.commit()
@@ -358,8 +364,9 @@ def login():
                                 ):
                                     done = True
                                     done1 = True
-                                    sql = "select Hole,Current_Strokes from data where Name = '{}'".format(
-                                        user_text.strip()
+                                    sql = (
+                                        "select Hole,Current_Strokes from data where"
+                                        " Name = '{}'".format(user_text.strip())
                                     )
                                     cursor.execute(sql)
                                     levels = cursor.fetchall()
