@@ -24,4 +24,4 @@ def obstacle_collide(ob, ball):
             else:
                 ob_boolean[i].append(False)
 
-        return ob_boolean
+    return ob_boolean
