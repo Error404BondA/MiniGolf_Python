@@ -105,8 +105,7 @@ def game(screen2, balls, event):
     ph = ball.x + 150
     pk = ball.y
 
-    # a counter variable count2 to count the number of times the user presses the button "D" or "A"
-    count2 = 0
+    
 
     # checking for KEYDOWN event and taking the keypressed(K_d)
 
