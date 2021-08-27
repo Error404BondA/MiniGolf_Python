@@ -80,4 +80,4 @@ class Ball:
         cursor.execute(sql)
         ret = cursor.fetchall()[0]
         ball = pygame.draw.circle(screen, ret, t, Ball.radius())
-        return ball
+        return ball, ret
