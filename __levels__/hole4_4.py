@@ -349,18 +349,18 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
                     if event1.type == pygame.KEYDOWN and event1.key == pygame.K_a:
 
-<<<<<<< HEAD
-                                                uy += ay
-                                                ux -= ax
-                                            if ball.colliderect(Ob6D):
-                                                uy = -uy
-                                                ay = -ay
-                                                ball, ux, uy, ax, ay = D(
-                                                    ux, uy, ax, ay, case
-                                                )
 
-                                                uy += ay
-                                                ux -= ax
+                                        uy += ay
+                                        ux -= ax
+                                        if ball.colliderect(Ob6D):
+                                            uy = -uy
+                                            ay = -ay
+                                            ball, ux, uy, ax, ay = D(
+                                                ux, uy, ax, ay, case)
+                                                
+
+                                            uy += ay
+                                            ux -= ax
                                             if (
                                                 (
                                                     ball.colliderect(Ob6U)
@@ -727,8 +727,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
                     if event1.type == pygame.KEYDOWN and event1.key == pygame.K_a:
 
-=======
->>>>>>> f87727027aac690ea9df16cac85e5e7f77a34dd8
+
                         count2 += 1
                         endph = ph
                         endpk = pk
@@ -740,7 +739,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                             k=endpk,
                             colour="W",
                         )
-<<<<<<< HEAD
+
 
                         if endph > ball.x and endpk < ball.y:
                             tanendtheta = (ball.y - endpk) / (endph - ball.x)
@@ -1080,8 +1079,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                                 ball, ux, uy, ax, ay = A(
                                                     ux, uy, ax, ay, case
                                                 )
-=======
->>>>>>> f87727027aac690ea9df16cac85e5e7f77a34dd8
+
 
                         if endph > ball.x and endpk < ball.y:
                             tanendtheta = (ball.y - endpk) / (endph - ball.x)
@@ -1297,7 +1295,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                             colour="W",
                                         )
 
-<<<<<<< HEAD
+
                                         if ball.colliderect(hole):
                                             print(Strokes)
 
@@ -1322,8 +1320,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                             balls.clear()
                                             break
 
-=======
->>>>>>> f87727027aac690ea9df16cac85e5e7f77a34dd8
+                                        
                                         ux -= ax
                                         uy -= ay
                                         u -= a

@@ -51,7 +51,8 @@ def transition():
 
 
 # defining a function to repetitively move the ball according to the case from def game()
-def A(ux, uy, ax, ay, case):
+def hit(ux, uy, ax, ay, case):
+    
 
     """
     When the key A is pressed, moving the ball along the direction set by the User(all angles are taken in the direction of rotation of the line)
@@ -62,6 +63,8 @@ def A(ux, uy, ax, ay, case):
 
     Then we change the x and y coordinates of the ball accordingly
     """
+    if case==0:
+        ball.x += ux - ax / 2
     if case == 1:
         ball.x += ux - ax / 2
         ball.y -= uy - ay / 2
@@ -79,35 +82,6 @@ def A(ux, uy, ax, ay, case):
     return ball, ux, uy, ax, ay
 
 
-def D(ux, uy, ax, ay, case):
-
-    """
-    When the key D is pressed, moving the ball along the direction set by the User(all angles are taken in the direction of rotation of the line)
-    case 1 => when the line makes an angle between 0 to 90 degrees with the horizontal
-    case 2 => when the line makes an angle between 90 and 180 degrees with the horizontal
-    case 3 => when the line makes an angle between 180 and 270 degrees with the horizontal
-    case 4 (else case) = > when the line makes an angle 270 and 360 degrees with the horizontal
-
-    Then we change the x and y coordinates of the ball accordingly
-    """
-    if case == 1:
-        ball.x += ux - ax / 2
-        ball.y += uy - ay / 2
-
-    elif case == 2:
-        ball.x -= ux - ax / 2
-        ball.y += uy - ay / 2
-
-    elif case == 3:
-        ball.x -= ux - ax / 2
-        ball.y -= uy - ay / 2
-
-    else:
-        ball.x += ux - ax / 2
-        ball.y -= uy - ay / 2
-
-    # returning the changed values to def game()
-    return ball, ux, uy, ax, ay
 
 
 def game(screen2, balls, event):
@@ -135,239 +109,236 @@ def game(screen2, balls, event):
     count2 = 0
 
     # checking for KEYDOWN event and taking the keypressed(K_d)
+
     
-    while not ((event.type == pygame.KEYDOWN) and (event.key != pygame.K_SPACE)):
-        
-        
-        if event.type==pygame.KEYDOWN and event.key == pygame.K_d:
+    case=0
+    tanendtheta=0
+    
+    while True:
+        pygame.event.pump()
+        key = pygame.key.get_pressed()
+        if key[pygame.K_d]:
+            v=1
             ph -= v * sin
             pk += v * cos
             plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
-
-            theta += v / 150
-
-                    # readily calulating the new values of cosine and sine of the new angle made by the line with the horizontal
-            cos = math.cos(theta)
-            sin = math.sin(theta)
-
-               
             
 
-        
+            theta += v / 150
 
-        
+            cos = math.cos(theta)
+            sin = math.sin(theta)
 
-        # if the user presses the button once we raise the count by 1 and then this serves as an exit sequence from rotating the line around the centre of the ball
-        # DIRECTION SETTER
-        if count2 == 0:
+        elif not key[pygame.K_d]:
+            endph=ph
+            endpk=pk
 
-            # changing the values of the end points of the line ph and pk and calling the function def plot() to plot the new position of the line
+            
+            plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
+
+                   
+            if endph > ball.x and endpk > ball.y:
+                tanendtheta = (endpk - ball.y) / (endph - ball.x)
+                case = 4
+
+            elif endph < ball.x and endpk > ball.y:
+                tanendtheta = (endpk - ball.y) / (ball.x - endph)
+                case = 3
+
+            elif endph < ball.x and endpk < ball.y:
+                tanendtheta = (ball.y - endpk) / (ball.x - endph)
+                case = 2
+
+            elif endph > ball.x and endpk < ball.y:
+                tanendtheta = (ball.y - endpk) / (endph - ball.x)
+                case = 1
+
+                
+
+        if key[pygame.K_a]:
+            v = (-1)
             ph -= v * sin
             pk += v * cos
             plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
-
-            # changing the value of theta as per the series (1/150),(2/150),(3/150) ....
+             
             theta += v / 150
-
-            # readily calulating the new values of cosine and sine of the new angle made by the line with the horizontal
+            
             cos = math.cos(theta)
             sin = math.sin(theta)
 
-            # initialising another event logger to get the second keypress by the user which indicates that the direction is set and the ball is now ready to move
-            for event1 in pygame.event.get():
+        elif not key[pygame.K_a]:
+            endph=ph
+            endpk=pk
 
-                # checking for the KEYDOWN event and checking the keypressed(K_d)
-                if event1.type == pygame.KEYDOWN and event1.key == pygame.K_d:
-                    
+            
+            plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
 
-                    # raising the count by 1
-                    count2 += 1
+            if endph > ball.x and endpk < ball.y:
+                tanendtheta = (ball.y - endpk) / (endph - ball.x)
+                case = 1
 
-                    # extracting the values of the last endpoint of the line i.e. endph and endpk and plotting the line at that position
-                    endph = ph
-                    endpk = pk
-                    plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
+            elif endph < ball.x and endpk < ball.y:
+                tanendtheta = (ball.y - endpk) / (ball.x - endph)
+                case = 2
 
-                    # setting the cases according to the nature of the endph and endpk with respect to the centre of the ball(all the cases are documented under def A() and def D())
-                    # calculating tan theta which is the slope of the line w.r.t the horizontal and storing it in tanendtheta
-                    if endph > ball.x and endpk > ball.y:
-                        tanendtheta = (endpk - ball.y) / (endph - ball.x)
-                        case = 1
+            elif endph < ball.x and endpk > ball.y:
+                tanendtheta = (endpk - ball.y) / (ball.x - endph)
+                case = 3
 
-                    elif endph < ball.x and endpk > ball.y:
-                        tanendtheta = (endpk - ball.y) / (ball.x - endph)
-                        case = 2
+            elif endph > ball.x and endpk > ball.y:
+                tanendtheta = (endpk - ball.y) / (endph - ball.x)
+                case = 4
 
-                    elif endph < ball.x and endpk < ball.y:
-                        tanendtheta = (ball.y - endpk) / (ball.x - endph)
-                        case = 3
+        if key[pygame.K_SPACE]:
+            t1=time.time()
+            i = 1040
+            flag=0
+            while True:
 
-                    else:
-                        tanendtheta = (ball.y - endpk) / (endph - ball.x)
-                        case = 4
+                if i == 1040:
 
-                    # breaking out of the loop as it has served its function
-                    break
-
-                # closing the game even if the user clicks on the "X" button in between the game
-                if event1.type == pygame.QUIT:
-                    pygame.quit()
-                    break
-
-        # checking if the user has exited out of the DIRECTION SETTER
-        elif count2 == 1:
-            # initialising another event logger to set the power of the shot
-            for event2 in pygame.event.get():
-
-                if event2.type == pygame.KEYDOWN and event2.key==pygame.K_SPACE:
-
-                    # recording the first time interval
-                    t1 = time.time()
-
-                    # plotting the power bar
+                # plotting the power indicator with "t" which is the speed with which it rises up
                     pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
                     pygame.display.update()
+                    t = -0.25
 
-                    # initialisiing the iterator
-                    i = 1040
-                    while True:
+                    # a variable "k" for case detection
+                    k = 1
+                if i == 840:
 
-                        if i == 1040:
+                    # plotting the power indicator with "t" which is the speed with which is falls down
+                    pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
+                    pygame.display.update()
+                    t = 0.25
 
-                            # plotting the power indicator with "t" which is the speed with which it rises up
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.display.update()
-                            t = -0.25
+                                    # a variable "k" for case detection
+                    k = 2
 
-                            # a variable "k" for case detection
-                            k = 1
-                        if i == 840:
+                                # plotting the power indicator
+                if k == 1:
+                    pygame.draw.rect(screen2, (255, 0, 0), [5, i, 20, 1040 - i])
+                    pygame.display.update()
+                if k == 2:
+                    pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
+                    pygame.draw.rect(
+                        screen2, (255, 0, 0), [5, i, 20, 200 - (i - 840)]
+                    )
+                    pygame.display.update()
 
-                            # plotting the power indicator with "t" which is the speed with which is falls down
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.display.update()
-                            t = 0.25
+                for event1 in pygame.event.get():
+                    if event1.type==pygame.MOUSEBUTTONDOWN:
+                        flag=1
+                        t2=time.time()
+                        T=t2-t1
+                        u,a=Ball.move(T)
 
-                            # a variable "k" for case detection
-                            k = 2
+                        # calculating the sine and cosine of the final angle made by the line with the horizontal from tanendtheta
+                        sinendtheta = (tanendtheta) / (
+                            1 + (tanendtheta) ** 2
+                        ) ** (1 / 2)
+                        cosendtheta = (1) / (1 + (tanendtheta) ** 2) ** (1 / 2)
 
-                        # plotting the power indicator
-                        if k == 1:
-                            pygame.draw.rect(screen2, (255, 0, 0), [5, i, 20, 1040 - i])
-                            pygame.display.update()
-                        if k == 2:
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.draw.rect(
-                                screen2, (255, 0, 0), [5, i, 20, 200 - (i - 840)]
-                            )
-                            pygame.display.update()
+                        # initialising the x component and the y components of the velocity and deceleration of the ball
+                        uy = u * (sinendtheta)
+                        ux = u * (cosendtheta)
+                        ax = a * cosendtheta
+                        ay = a * sinendtheta
 
-                        # a flag variable to detect the second mouse click
-                        flag = 0
+                        # running a while loop till the ball comes to rest and moving the ball till it does
+                        while u > 0:
 
-                        # initialising an event logger for the second MOUSEBUTTONDOWN event
-                        for event1 in pygame.event.get():
-                            if event1.type == pygame.MOUSEBUTTONDOWN:
-                                #BALL_HIT_SOUND.play()
+                            # checking if during the motion the ball has collided with any obstacles named as Ob1, Ob2.... Obn (in all the maps)
+                            """
+                                            For this we get the surface with which the ball has collided from the coordinates of the centre of the circle just 1s before the collision
+                                            Changing the values of the components that needs to be changed to reflect the ball from that surface
+                                            Calling the respective functions to handle the case of direction and return it for plotting on the screen
+                                            Same logic holds for each obstacle
+                            """
 
-                                # recording the time when the second click happens
-                                t2 = time.time()
-
-                                # raising the Strokes varible by 1 to display it on the screen
-                                Strokes += 1
-
-                                # taking the time interval between two clicks from t2 and t1
-                                T = t2 - t1
-
-                                # setting the deceleration and the initial velocity of the ball from the different cases under Ball.move() from class Ball
-                                u, a = Ball.move(T)
-
-                                # calculating the sine and cosine of the final angle made by the line with the horizontal from tanendtheta
-                                sinendtheta = (tanendtheta) / (
-                                    1 + (tanendtheta) ** 2
-                                ) ** (1 / 2)
-                                cosendtheta = (1) / (1 + (tanendtheta) ** 2) ** (1 / 2)
-
-                                # initialising the x component and the y components of the velocity and deceleration of the ball
-                                uy = u * (sinendtheta)
-                                ux = u * (cosendtheta)
-                                ax = a * cosendtheta
-                                ay = a * sinendtheta
-
-                                # running a while loop till the ball comes to rest and moving the ball till it does
-                                while u > 0:
-
-                                    # checking if during the motion the ball has collided with any obstacles named as Ob1, Ob2.... Obn (in all the maps)
-                                    """
-                                    For this we get the surface with which the ball has collided from the coordinates of the centre of the circle just 1s before the collision
-                                    Changing the values of the components that needs to be changed to reflect the ball from that surface
-                                    Calling the respective functions to handle the case of direction and return it for plotting on the screen
-                                    Same logic holds for each obstacle
-                                    """
-
-                                    Ob_boolean = obstacle_collide(
-                                        ob=Ob_bounds, ball=ball
+                            Ob_boolean = obstacle_collide(ob=Ob_bounds, ball=ball)
+            
+                            for j in Ob_boolean:
+                                if j[0] and len(j) > 1:
+                                    uy = -uy
+                                    ay = -ay
+                                    ball, ux, uy, ax, ay = hit(
+                                        ux, uy, ax, ay, case
                                     )
-                                    for j in Ob_boolean:
-                                        if j[0] and len(j) > 1:
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
 
-                                            uy += ay
-                                            ux -= ax
+                                    uy += ay
+                                    ux -= ax
 
-                                        if j[1]:
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
+                                if j[1]:
+                                    uy = -uy
+                                    ay = -ay
+                                    ball, ux, uy, ax, ay = hit(
+                                        ux, uy, ax, ay, case
+                                    )
 
-                                            uy += ay
-                                            ux -= ax
-                                        if j[2]:
-                                            ux = -ux
-                                            ax = -ax
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
+                                    uy += ay
+                                    ux -= ax
+                                if j[2]:
+                                    ux = -ux
+                                    ax = -ax
+                                    ball, ux, uy, ax, ay = hit(
+                                        ux, uy, ax, ay, case
+                                    )
 
-                                            ux += ax
-                                            uy -= ay
-                                        if j[3]:
-                                            ux = -ux
-                                            ax = -ax
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
+                                    ux += ax
+                                    uy -= ay
+                                if j[3]:
+                                    ux = -ux
+                                    ax = -ax
+                                    ball, ux, uy, ax, ay = hit(
+                                        ux, uy, ax, ay, case
+                                    )
 
-                                            ux += ax
-                                            uy -= ay
-                                        else:
-                                            ball, ux, uy, ax, ay = D(
-                                                ux, uy, ax, ay, case
-                                            )
-                                    if ball.colliderect(hole):
-                                        BALL_FALL_SOUND.play()
+                                    ux += ax
+                                    uy -= ay
+                                
+                                    
+                            if ball.colliderect(hole):
+                                BALL_FALL_SOUND.play()
 
-                                        sql = (
-                                            "update data set Current_Strokes = {},"
-                                            " Hole = 'hole2' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
-                                            )
+                                sql = (
+                                    "update data set Current_Strokes = {},"
+                                    " Hole = 'hole2' where Name = '{}'".format(
+                                        Strokes, user_text.strip()
+                                    )
 
-                                        )
-                                        cursor.execute(sql)
-                                        obj.commit()
-                                        hole2(obj, cursor, Strokes, user_text.strip())
-                                        # clearing the list balls i.e. removing the element ball from the list balls
-                                        balls.clear()
-                                        break
+                                )
+                                cursor.execute(sql)
+                                obj.commit()
+                                hole2(obj, cursor, Strokes, user_text.strip())
+                                # clearing the list balls i.e. removing the element ball from the list balls
+                                balls.clear()
+                                break
 
-                                    # plotting the new coordinates of the ball from def plot()
+                            else:
+                                ball, ux, uy, ax, ay = hit(
+                                    ux, uy, ax, ay, case
+                                )
+
+                            # plotting the new coordinates of the ball from def plot()
+                            plot(
+                                screen2,
+                                Strokes,
+                                lineplot=False,
+                                h=endph,
+                                k=endpk,
+                                colour="W",
+                            )
+                            
+
+                            if condition == True:
+                                if ball.colliderect(mybox):
+
+                                    condition = False
+                                    u, a = Ball.move(T, u=u, box=True)
+                                    ux = u * cosendtheta
+                                    uy = u * sinendtheta
+                                    ax = a * cosendtheta
+                                    ay = a * sinendtheta
                                     plot(
                                         screen2,
                                         Strokes,
@@ -377,297 +348,22 @@ def game(screen2, balls, event):
                                         colour="W",
                                     )
 
-                                    if condition == True:
-                                        if ball.colliderect(mybox):
+                            # changing the components of velocity for the normal case
+                            ux -= ax
+                            uy -= ay
 
-                                            condition = False
-                                            u, a = Ball.move(T, u=u, box=True)
-                                            ux = u * cosendtheta
-                                            uy = u * sinendtheta
-                                            ax = a * cosendtheta
-                                            ay = a * sinendtheta
-                                            plot(
-                                                screen2,
-                                                Strokes,
-                                                lineplot=False,
-                                                h=endph,
-                                                k=endpk,
-                                                colour="W",
-                                            )
+                            # changing the net velocity
+                            u -= a
+                            
+                        
+                        
 
-                                    # changing the components of velocity for the normal case
-                                    ux -= ax
-                                    uy -= ay
-
-                                    # changing the net velocity
-                                    u -= a
-
-                                # changing the flag to 1 for exitting out of the loop
-                                flag = 1
-
-                                # raising count2 to signify that one cycle of direction setting and shooting is done
-                                count2 += 1
-
-                        # changing the iterator for the next iteration
-                        i = i + t
-
-                        # checking if the second click is done
-                        if flag == 1:
-                            break
-
-                # to check if the user has clicked on the "X" button from the taskbar
-                if event1.type == pygame.QUIT:
-                    pygame.quit()
+                
+                i=i+t
+                if flag==1:
                     break
-
-        # exitting out of the while loop when count2 becomes 3
-        else:
             break
-
-    # same logic as for keypress(K_d)
-    while (event.type == pygame.KEYDOWN) and (event.key == pygame.K_a):
-
-        if count2 == 0:
-
-            ph -= v * sin
-            pk -= v * cos
-            plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
-            theta += v / 150
-            cos = math.cos(theta)
-            sin = math.sin(theta)
-
-            for event1 in pygame.event.get():
-
-                if event1.type == pygame.KEYDOWN and event1.key == pygame.K_a:
-
-                    count2 += 1
-                    endph = ph
-                    endpk = pk
-                    plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
-
-                    if endph > ball.x and endpk < ball.y:
-                        tanendtheta = (ball.y - endpk) / (endph - ball.x)
-                        case = 1
-
-                    elif endph < ball.x and endpk < ball.y:
-                        tanendtheta = (ball.y - endpk) / (ball.x - endph)
-                        case = 2
-
-                    elif endph < ball.x and endpk > ball.y:
-                        tanendtheta = (endpk - ball.y) / (ball.x - endph)
-                        case = 3
-
-                    else:
-                        tanendtheta = (endpk - ball.y) / (endph - ball.x)
-                        case = 4
-                    break
-
-                if event1.type == pygame.QUIT:
-                    pygame.quit()
-                    break
-
-        elif count2 == 1:
-
-            for event2 in pygame.event.get():
-
-                if event2.type == pygame.MOUSEBUTTONDOWN:
-
-                    t1 = time.time()
-                    pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                    pygame.display.update()
-                    i = 1040
-                    while True:
-                        if i == 1040:
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.display.update()
-                            t = -0.25
-                            k = 1
-                        if i == 840:
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.display.update()
-                            t = 0.25
-                            k = 2
-                        if k == 1:
-                            pygame.draw.rect(screen2, (255, 0, 0), [5, i, 20, 1040 - i])
-                            pygame.display.update()
-                        if k == 2:
-                            pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
-                            pygame.draw.rect(
-                                screen2, (255, 0, 0), [5, i, 20, 200 - (i - 840)]
-                            )
-                            pygame.display.update()
-                        flag = 0
-                        for event1 in pygame.event.get():
-
-                            if event1.type == pygame.MOUSEBUTTONDOWN:
-
-                                #BALL_HIT_SOUND.play()
-                                t2 = time.time()
-                                T = t2 - t1
-
-                                Strokes += 1
-
-                                u, a = Ball.move(T)
-
-                                sinendtheta = (tanendtheta) / (
-                                    1 + (tanendtheta) ** 2
-                                ) ** (1 / 2)
-                                cosendtheta = (1) / (1 + (tanendtheta) ** 2) ** (1 / 2)
-                                ux = u * cosendtheta
-                                uy = u * sinendtheta
-                                ax = a * cosendtheta
-                                ay = a * sinendtheta
-
-                                while u > 0:
-
-                                    Ob_boolean = obstacle_collide(
-                                        ob=Ob_bounds, ball=ball
-                                    )
-                                    for j in Ob_boolean:
-                                        if j[0] and len(j) > 1:
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-
-                                            uy += ay
-                                            ux -= ax
-
-                                        if j[1]:
-                                            uy = -uy
-                                            ay = -ay
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-
-                                            uy += ay
-                                            ux -= ax
-                                        if j[2]:
-                                            ux = -ux
-                                            ax = -ax
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-
-                                            ux += ax
-                                            uy -= ay
-                                        if j[3]:
-                                            ux = -ux
-                                            ax = -ax
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-
-                                            ux += ax
-                                            uy -= ay
-                                        else:
-                                            ball, ux, uy, ax, ay = A(
-                                                ux, uy, ax, ay, case
-                                            )
-                                    if ball.colliderect(hole):
-                                        BALL_FALL_SOUND.play()
-                                        sql = (
-                                            "update data set Current_Strokes = {},"
-                                            " Hole = 'hole2' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
-                                            )
-                                        )
-                                        cursor.execute(sql)
-                                        obj.commit()
-                                        hole2(obj, cursor, Strokes, user_text.strip())
-                                        balls.clear()
-                                        break
-
-                                    if ball.colliderect(lower):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-
-                                        uy += ay
-                                        ux -= ax
-
-                                    if ball.colliderect(upper):
-                                        uy = -uy
-                                        ay = -ay
-                                        ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-
-                                        uy += ay
-                                        ux -= ax
-
-                                    if ball.colliderect(right):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball, ux, uy, ax, ax = A(ux, uy, ax, ay, case)
-
-                                        ux += ax
-                                        uy -= ay
-
-                                    if ball.colliderect(left):
-                                        ux = -ux
-                                        ax = -ax
-                                        ball, ux, uy, ax, ay = A(ux, uy, ax, ay, case)
-
-                                        ux += ax
-                                        uy -= ay
-
-                                    plot(
-                                        screen2,
-                                        Strokes,
-                                        lineplot=False,
-                                        h=endph,
-                                        k=endpk,
-                                        colour="W",
-                                    )
-
-
-                                    if ball.colliderect(hole):
-                                        BALL_FALL_SOUND.play()
-                                        sql = "update data set Current_Strokes = {}, Hole = 'hole2' where Name = '{}'".format(
-                                            Strokes, user_text.strip()
-                                        )
-                                        cursor.execute(sql)
-                                        obj.commit()
-                                        hole2(obj, cursor, Strokes, user_text.strip())
-                                        balls.clear()
-                                        break
-
-
-                                    if condition == True:
-                                        if ball.colliderect(mybox):
-
-                                            condition = False
-                                            u, a = Ball.move(T, u=u, box=True)
-                                            ux = u * cosendtheta
-                                            uy = u * sinendtheta
-                                            ax = a * cosendtheta
-                                            ay = a * sinendtheta
-                                            plot(
-                                                screen2,
-                                                Strokes,
-                                                lineplot=False,
-                                                h=endph,
-                                                k=endpk,
-                                                colour="W",
-                                            )
-
-                                    ux -= ax
-                                    uy -= ay
-                                    u -= a
-
-                                count2 += 1
-                                flag = 1
-                        i += t
-                        if flag == 1:
-                            break
-
-                if event1.type == pygame.QUIT:
-                    pygame.quit()
-                    break
-        else:
-            break
-
-
+        
 # declaring a function plot which plots the required obstacles, ball, etc. on screen2
 def plot(screen2, Strokes, lineplot, h, k, colour):
 

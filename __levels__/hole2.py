@@ -1,6 +1,6 @@
 import pygame
 from __levels__.setup import Ball
-from __levels__.hole3 import hole3
+#from __levels__.hole3 import hole3
 import math
 import time
 import os
