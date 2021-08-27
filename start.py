@@ -1,10 +1,10 @@
 # imports
-#from __levels__.hole4_4 import hole4_4
-#from __levels__.hole4_3 import hole4_3
-#from __levels__.hole4_2 import hole4_2
-#from __levels__.hole4_1 import hole4_1
-#from __levels__.hole3 import hole3
-#from __levels__.hole2 import hole2
+from __levels__.hole4_4 import hole4_4
+from __levels__.hole4_3 import hole4_3
+from __levels__.hole4_2 import hole4_2
+from __levels__.hole4_1 import hole4_1
+from __levels__.hole3 import hole3
+from __levels__.hole2 import hole2
 from __levels__.game import play
 import pygame
 import mysql.connector as m
@@ -23,7 +23,7 @@ else:
     pwd = "root"
 
 
-obj = m.connect(host = "localhost",user = "root",password = pwd,db = "Project")
+obj = m.connect(host="localhost", user="root", password=pwd, db="Project")
 if obj.is_connected():
     print("Connected")
 
