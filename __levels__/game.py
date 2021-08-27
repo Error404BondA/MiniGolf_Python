@@ -8,8 +8,7 @@ import csv
 import random
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+
 
 # defining a function for the transition between Map-1 and Map-2
 def transition():
@@ -114,7 +113,7 @@ def D(ux, uy, ax, ay, case):
 def game(screen2, balls, event):
 
     # making the variable Strokes global
-    global Strokes, condition
+    global Strokes, ball, condition
 
     # declaring a variable v to set the speed of the line around the centre of the ball
     v = 1
@@ -134,7 +133,27 @@ def game(screen2, balls, event):
     count2 = 0
 
     # checking for KEYDOWN event and taking the keypressed(K_d)
-    while (event.type == pygame.KEYDOWN) and (event.key == pygame.K_d):
+    
+    while not ((event.type == pygame.KEYDOWN) and (event.key != pygame.K_SPACE)):
+        
+        
+        if event.type==pygame.KEYDOWN and event.key == pygame.K_d:
+            ph -= v * sin
+            pk += v * cos
+            plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
+
+            theta += v / 150
+
+                    # readily calulating the new values of cosine and sine of the new angle made by the line with the horizontal
+            cos = math.cos(theta)
+            sin = math.sin(theta)
+
+               
+            
+
+        
+
+        
 
         # if the user presses the button once we raise the count by 1 and then this serves as an exit sequence from rotating the line around the centre of the ball
         # DIRECTION SETTER
@@ -157,6 +176,7 @@ def game(screen2, balls, event):
 
                 # checking for the KEYDOWN event and checking the keypressed(K_d)
                 if event1.type == pygame.KEYDOWN and event1.key == pygame.K_d:
+                    
 
                     # raising the count by 1
                     count2 += 1
@@ -197,7 +217,7 @@ def game(screen2, balls, event):
             # initialising another event logger to set the power of the shot
             for event2 in pygame.event.get():
 
-                if event2.type == pygame.MOUSEBUTTONDOWN:
+                if event2.type == pygame.KEYDOWN and event2.key==pygame.K_SPACE:
 
                     # recording the first time interval
                     t1 = time.time()
@@ -246,7 +266,7 @@ def game(screen2, balls, event):
                         # initialising an event logger for the second MOUSEBUTTONDOWN event
                         for event1 in pygame.event.get():
                             if event1.type == pygame.MOUSEBUTTONDOWN:
-                                BALL_HIT_SOUND.play()
+                                #BALL_HIT_SOUND.play()
 
                                 # recording the time when the second click happens
                                 t2 = time.time()
@@ -566,11 +586,8 @@ def game(screen2, balls, event):
                                     # checking if the ball has fallen into the hole
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-                                        sql = (
-                                            "update data set Current_Strokes = {}, Hole"
-                                            " = 'hole2' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
-                                            )
+                                        sql = "update data set Current_Strokes = {}, Hole = 'hole2' where Name = '{}'".format(
+                                            Strokes, user_text.strip()
                                         )
                                         cursor.execute(sql)
                                         obj.commit()
@@ -703,7 +720,7 @@ def game(screen2, balls, event):
 
                             if event1.type == pygame.MOUSEBUTTONDOWN:
 
-                                BALL_HIT_SOUND.play()
+                                #BALL_HIT_SOUND.play()
                                 t2 = time.time()
                                 T = t2 - t1
 
@@ -1003,11 +1020,8 @@ def game(screen2, balls, event):
 
                                     if ball.colliderect(hole):
                                         BALL_FALL_SOUND.play()
-                                        sql = (
-                                            "update data set Current_Strokes = {}, Hole"
-                                            " = 'hole2' where Name = '{}'".format(
-                                                Strokes, user_text.strip()
-                                            )
+                                        sql = "update data set Current_Strokes = {}, Hole = 'hole2' where Name = '{}'".format(
+                                            Strokes, user_text.strip()
                                         )
                                         cursor.execute(sql)
                                         obj.commit()
@@ -1124,11 +1138,12 @@ def plot(screen2, Strokes, lineplot, h, k, colour):
 
 # declaring a function play to initialise the game screen
 def play(obj1, cursor1, Strokes1, user_text1):
-    global obj, cursor, Strokes, user_text
-    obj = obj1
-    cursor = cursor1
-    Strokes = Strokes1
-    user_text = user_text1
+    global obj,cursor,Strokes,user_text
+    obj=obj1
+    cursor=cursor1
+    Strokes=Strokes1
+    user_text=user_text1
+    
     global condition
     condition = True
     global Strokes_font
@@ -1143,21 +1158,14 @@ def play(obj1, cursor1, Strokes1, user_text1):
     # a variable done to check if the user has QUIT the program
     done = False
 
-<<<<<<< HEAD
 
 
 
     global balls, ball
     balls = []
     t = (150, 540)
-    ball,T = Ball.plot(screen2, t, user_text, cursor)
-
-=======
-    global ball, balls
-    balls = []
-    t = (150, 540)
     ball = Ball.plot(screen2, t, user_text, cursor)
->>>>>>> 76a00561462f4a92803339e64dc21117ad9847b9
+
     balls.append(ball)
 
     # initialising the counter variables count1 (to check for the initialising click on the screen by the user)

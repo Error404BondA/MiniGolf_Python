@@ -19,11 +19,12 @@ For logic Refer - game.py documentation
 
 
 def hole4_4(obj1, cursor1, Strokes1, user_text1):
-    global obj, cursor, Strokes, user_text
-    obj = obj1
-    cursor = cursor1
+    global Strokes, user_text,obj, cursor
     Strokes = Strokes1
     user_text = user_text1
+    obj=obj1
+    cursor=cursor1
+
     balls = []
 
     pygame.init()
@@ -834,32 +835,21 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                         if ball.colliderect(hole):
                                             print(Strokes)
                                             BALL_FALL_SOUND.play()
-                                            sql = (
-                                                "select Strokes from data where Name ="
-                                                " '{}'".format(user_text.strip())
+                                            sql = "select Strokes from data where Name = '{}'".format(
+                                                user_text.strip()
                                             )
                                             sql1="update data set Hole=game"
                                             cursor.execute(sql)
                                             high_score = cursor.fetchall()
                                             if high_score[0][0] <= Strokes:
-                                                sql = (
-                                                    "update data set Current_Strokes ="
-                                                    " {},Hole = 'DONE' where Name ="
-                                                    " '{}'".format(
-                                                        Strokes, user_text.strip()
-                                                    )
+                                                sql = "update data set Current_Strokes = {},Hole = 'DONE' where Name = '{}'".format(
+                                                    Strokes, user_text.strip()
                                                 )
                                                 cursor.execute(sql)
                                                 obj.commit()
                                             else:
-                                                sql = (
-                                                    "update data set Current_Strokes ="
-                                                    " {},Hole = 'DONE', Strokes = {}"
-                                                    " where Name = '{}'".format(
-                                                        Strokes,
-                                                        Strokes,
-                                                        user_text.strip(),
-                                                    )
+                                                sql = "update data set Current_Strokes = {},Hole = 'DONE', Strokes = {} where Name = '{}'".format(
+                                                    Strokes, Strokes, user_text.strip()
                                                 )
                                                 cursor.execute(sql)
                                                 obj.commit()
@@ -1642,31 +1632,20 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                             print(Strokes)
 
                                             BALL_FALL_SOUND.play()
-                                            sql = (
-                                                "select Strokes from data where Name ="
-                                                " '{}'".format(user_text.strip())
+                                            sql = "select Strokes from data where Name = '{}'".format(
+                                                user_text.strip()
                                             )
                                             cursor.execute(sql)
                                             high_score = cursor.fetchall()
                                             if high_score[0][0] <= Strokes:
-                                                sql = (
-                                                    "update data set Current_Strokes ="
-                                                    " {},Hole = 'DONE' where Name ="
-                                                    " '{}'".format(
-                                                        Strokes, user_text.strip()
-                                                    )
+                                                sql = "update data set Current_Strokes = {},Hole = 'DONE' where Name = '{}'".format(
+                                                    Strokes, user_text.strip()
                                                 )
                                                 cursor.execute(sql)
                                                 obj.commit()
                                             else:
-                                                sql = (
-                                                    "update data set Current_Strokes ="
-                                                    " {},Hole = 'DONE', Strokes = {}"
-                                                    " where Name = '{}'".format(
-                                                        Strokes,
-                                                        Strokes,
-                                                        user_text.strip(),
-                                                    )
+                                                sql = "update data set Current_Strokes = {},Hole = 'DONE', Strokes = {} where Name = '{}'".format(
+                                                    Strokes, Strokes, user_text.strip()
                                                 )
                                                 cursor.execute(sql)
                                                 obj.commit()
@@ -1811,10 +1790,10 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
         done = False
 
-        global ball
+        global ball, tup
         t = random.choice(P)
 
-        ball = Ball.plot(screen3, t, user_text, cursor)
+        ball, tup = Ball.plot(screen3, t, user_text, cursor)
         balls.append(ball)
 
         count1 = 0
