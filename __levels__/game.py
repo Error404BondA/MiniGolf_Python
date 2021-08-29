@@ -90,7 +90,7 @@ def game(screen2, balls, event):
     global Strokes, condition, ball
 
     # declaring a variable v to set the speed of the line around the centre of the ball
-    v = 1
+    v = 2
 
     # declaring a variable theta which is the angle it moves by in 1s
     theta = v / 150
@@ -112,7 +112,7 @@ def game(screen2, balls, event):
         pygame.event.pump()
         key = pygame.key.get_pressed()
         if key[pygame.K_d]:
-            v = 1
+            v = 2
             ph -= v * sin
             pk += v * cos
             plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
@@ -145,7 +145,7 @@ def game(screen2, balls, event):
                 case = 1
 
         if key[pygame.K_a]:
-            v = -1
+            v = -2
             ph -= v * sin
             pk += v * cos
             plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
