@@ -101,7 +101,7 @@ def hole2(obj1, cursor1, Strokes1, user_text1):
 
         global Strokes, ball
 
-        v = 1
+        v = 2
         theta = v / 150
         cos = math.cos(theta)
         sin = math.sin(theta)
@@ -116,7 +116,7 @@ def hole2(obj1, cursor1, Strokes1, user_text1):
             pygame.event.pump()
             key = pygame.key.get_pressed()
             if key[pygame.K_d]:
-                v = 1
+                v = 2
                 ph -= v * sin
                 pk += v * cos
                 plot(screen2, Strokes, lineplot=True, h=ph, k=pk)
@@ -149,7 +149,7 @@ def hole2(obj1, cursor1, Strokes1, user_text1):
                     case = 1
 
             if key[pygame.K_a]:
-                v = -1
+                v = -2
                 ph -= v * sin
                 pk += v * cos
                 plot(screen2, Strokes, lineplot=True, h=ph, k=pk)
