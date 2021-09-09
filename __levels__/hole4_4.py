@@ -1,10 +1,9 @@
-import pygame
-from __levels__.setup import Ball
 import math
 import time
-import os
-from __levels__.physics import obstacle_create, obstacle_collide
 import random
+import pygame
+from __levels__.setup import Ball
+from __levels__.physics import obstacle_create, obstacle_collide
 
 pygame.mixer.init()
 BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
@@ -13,12 +12,11 @@ BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
 P = [(150, 540), (1770, 540)]
 
 
-"""
-For logic Refer - game.py documentation
-"""
-
-
 def hole4_4(obj1, cursor1, Strokes1, user_text1):
+    """
+    This is the function that is called from start.py,
+    to play the level.
+    """
     global Strokes, user_text, obj, cursor
     Strokes = Strokes1
     user_text = user_text1
@@ -28,14 +26,14 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
     balls = []
 
     pygame.init()
-    screen3 = pygame.display.set_mode()
-    pygame.display.toggle_fullscreen()
-    capt = pygame.display.set_caption("MiniGolf!")
-    smallfont = pygame.font.SysFont("Corbel", 45)
 
     Strokes_font = pygame.font.SysFont("Corbel", 40)
 
     def hit(ux, uy, ax, ay, case):
+        """
+        This is a function that handles the cases,
+        According to the direction of the ball set.
+        """
         if case == 0:
             ball.x += ux - ax / 2
         if case == 1:
@@ -52,7 +50,10 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
             ball.y += uy - ay / 2
         return ball, ux, uy, ax, ay
 
-    def game(screen2, balls, event):
+    def game(screen2, balls):
+        """
+        This is a function for the game mechanics.
+        """
 
         global Strokes, ball, condition
 
@@ -148,24 +149,19 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
                     if i == 1040:
 
-                        # plotting the power indicator with "t" which is the speed with which it rises up
                         pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
                         pygame.display.update()
                         t = -0.25
 
-                        # a variable "k" for case detection
                         k = 1
                     if i == 840:
 
-                        # plotting the power indicator with "t" which is the speed with which is falls down
                         pygame.draw.rect(screen2, (0, 0, 0), [5, 840, 20, 200])
                         pygame.display.update()
                         t = 0.25
 
-                        # a variable "k" for case detection
                         k = 2
 
-                        # plotting the power indicator
                     if k == 1:
                         pygame.draw.rect(screen2, (255, 0, 0), [5, i, 20, 1040 - i])
                         pygame.display.update()
@@ -184,28 +180,17 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                             T = t2 - t1
                             u, a = Ball.move(T)
 
-                            # calculating the sine and cosine of the final angle made by the line with the horizontal from tanendtheta
                             sinendtheta = (tanendtheta) / (1 + (tanendtheta) ** 2) ** (
                                 1 / 2
                             )
                             cosendtheta = (1) / (1 + (tanendtheta) ** 2) ** (1 / 2)
 
-                            # initialising the x component and the y components of the velocity and deceleration of the ball
                             uy = u * (sinendtheta)
                             ux = u * (cosendtheta)
                             ax = a * cosendtheta
                             ay = a * sinendtheta
 
-                            # running a while loop till the ball comes to rest and moving the ball till it does
                             while u > 0:
-
-                                # checking if during the motion the ball has collided with any obstacles named as Ob1, Ob2.... Obn (in all the maps)
-                                """
-                                For this we get the surface with which the ball has collided from the coordinates of the centre of the circle just 1s before the collision
-                                Changing the values of the components that needs to be changed to reflect the ball from that surface
-                                Calling the respective functions to handle the case of direction and return it for plotting on the screen
-                                Same logic holds for each obstacle
-                                """
 
                                 Ob_boolean = obstacle_collide(ob=Ob_bounds, ball=ball)
 
@@ -309,15 +294,11 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                     ux += ax
                                     uy -= ay
 
-                                # plotting the new coordinates of the ball from def plot()
-
                                 plot(screen2, Strokes, lineplot=False, h=endph, k=endpk)
 
-                                # changing the components of velocity for the normal case
                                 ux -= ax
                                 uy -= ay
 
-                                # changing the net velocity
                                 u -= a
                         if event1.type == pygame.QUIT:
                             done = True
@@ -327,9 +308,10 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                         break
                 break
 
-        k
-
     def plot(screen3, Strokes, lineplot, h, k, colour):
+        """
+        This is a function that plots the necessary objects.
+        """
 
         pygame.draw.rect(screen3, (0, 175, 0), [0, 0, 1920, 1080])
 
@@ -344,7 +326,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
         stroke_text = Strokes_font.render(
             "Strokes : " + str(Strokes), True, (255, 255, 255)
-        )  # NUMBER OF STROKES
+        )
         screen3.blit(stroke_text, (880, 0))
 
         level_displayer = Strokes_font.render(
@@ -384,7 +366,6 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
 
         global Ob_bounds
         Ob_bounds = obstacle_create(Ob1, Ob2, Ob3, Ob4, Ob5, Ob6, Ob7, Ob8, Ob9, Ob10)
-        # screen2.blit(flag,(1740,570))
 
         global hole
         hole = pygame.draw.circle(screen3, (0, 0, 0), (960, 540), 20)
@@ -392,11 +373,15 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
         pygame.draw.circle(screen3, tup, (ball.x, ball.y), Ball.radius())
 
         if (lineplot == True) and len(balls) == 1:
-            line = pygame.draw.line(screen3, (255, 255, 255), (ball.x, ball.y), (h, k))
+            pygame.draw.line(screen3, (255, 255, 255), (ball.x, ball.y), (h, k))
 
         pygame.display.update()
 
     def play():
+        """
+        This is a function that initialises the screen,
+        to start the game.
+        """
 
         screen3 = pygame.display.set_mode()
 
@@ -435,7 +420,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                         plot(screen3, Strokes, lineplot=True, h=ab, k=ball.y)
                         count3 += 1
 
-                        game(screen3, balls, event)
+                        game(screen3, balls)
 
                         if balls == []:
                             done = True
