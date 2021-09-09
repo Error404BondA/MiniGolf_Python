@@ -32,7 +32,7 @@ class Ball:
         k6 = 5 + (i - 1) * 6
         L6.append(k6)
 
-    def move(self, T, u=0, box=False):
+    def move(T, u=0, box=False):
         """
         This is a function that returns the initial velocity,
         and the deceleration of the ball.
@@ -73,14 +73,14 @@ class Ball:
 
         return u, a
 
-    def radius(self):
+    def radius():
         """
         This is a function that returns the radius property of the ball.
         """
         r = 10
         return r
 
-    def plot(self, screen, t, user_text, cursor):
+    def plot(screen, t, user_text, cursor):
         """
         This is the function that plots the ball and returns the object.
         """
