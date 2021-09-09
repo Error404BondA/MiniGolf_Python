@@ -1,7 +1,14 @@
+"""
+This is the physics module for MiniGolf.
+"""
 import pygame
 
 
 def obstacle_create(*ob):
+    """
+    This is the function that returns the bounds of each obstacle.
+    Returns a 2D List of all the bounds objects.
+    """
     ob_bounds = []
     for i in ob:
         x = i.x
@@ -15,6 +22,13 @@ def obstacle_create(*ob):
 
 
 def obstacle_collide(ob, ball):
+    """
+    This is the function that checks for the collision of the ball,
+    with each obstacle.
+    Returns a boolean 2D List,
+    True => has collided
+    False => has not collided.
+    """
     ob_boolean = []
     for i in range(len(ob)):
         ob_boolean.append([])
