@@ -1,11 +1,16 @@
-# imports
+"""
+This is the setup module for MiniGolf.
+"""
 import math
-import pygame
 import random
+import pygame
 
 
-# declaring a Ball object with required properties
 class Ball:
+    """
+    This is a class that initialises the ball properties.
+    """
+
     global L1, L2, L3, L4, L5, L6, user_text
     L1 = []
     L2 = []
@@ -27,12 +32,12 @@ class Ball:
         k6 = 5 + (i - 1) * 6
         L6.append(k6)
 
-    # declaring a function "move" to return the velocity and deceleration based on the Time interval (T)
-    def move(T, u=0, box=False):
+    def move(self, T, u=0, box=False):
         """
-        Deciding the speed based on whether the speed is set while the power bar is getting filled or getting emptied"""
-
-        if box == False:
+        This is a function that returns the initial velocity,
+        and the deceleration of the ball.
+        """
+        if not box:
             T1 = math.floor(T)
 
             if T1 in L1 or T1 in L4:
@@ -41,8 +46,6 @@ class Ball:
                 u, a = 11, 0.2
             if T1 in L3 or T1 in L6:
                 u, a = 8, 0.2
-
-            return u, a
 
         else:
 
@@ -68,14 +71,19 @@ class Ball:
                 u -= u
                 a = 0.2
 
-            return u, a
+        return u, a
 
-    # declaring a function "radius" to return an integer of the radius of the ball
-    def radius():
+    def radius(self):
+        """
+        This is a function that returns the radius property of the ball.
+        """
         r = 10
         return r
 
-    def plot(screen, t, user_text, cursor):
+    def plot(self, screen, t, user_text, cursor):
+        """
+        This is the function that plots the ball and returns the object.
+        """
         sql = "select R,G,B from data where Name = '{}'".format(user_text.strip())
         cursor.execute(sql)
         ret = cursor.fetchall()[0]
