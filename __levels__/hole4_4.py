@@ -1,3 +1,6 @@
+"""
+This is Level 4.4 of MiniGolf.
+"""
 import math
 import time
 import random
