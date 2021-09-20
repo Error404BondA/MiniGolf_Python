@@ -2,7 +2,7 @@
 This is the starting screen of MiniGolf.
 """
 import os
-import mysql.connector as m
+from mysql import connector as m
 import pygame
 from __levels__.hole4_4 import hole4_4
 from __levels__.hole4_3 import hole4_3
@@ -11,7 +11,6 @@ from __levels__.hole4_1 import hole4_1
 from __levels__.hole3 import hole3
 from __levels__.hole2 import hole2
 from __levels__.game import play
-
 
 path = str(os.getcwd().encode("UTF-8"))
 path = path[path.find("Users") + 7 : :]
@@ -22,11 +21,6 @@ elif path == "Akash":
     PWD = "#1Ndr0med1_"
 else:
     PWD = "root"
-
-
-obj = m.connect(host="localhost", user="root", password=PWD, db="Project")
-if obj.is_connected():
-    print("Connected")
 
 obj = m.connect(host="localhost", user="root", password=PWD, db="Project")
 
@@ -48,6 +42,43 @@ smallfont = pygame.font.SysFont("Corbel", 45)
 text1 = smallfont.render("< Play >", True, (255, 255, 255))
 text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
+def instructions():
+    """
+    This is the function that displays the instructions.
+    """
+    screen = pygame.display.set_mode()
+    pygame.display.toggle_fullscreen()
+
+    screen.fill((0, 170, 0))
+    INSTR_FONT = pygame.font.SysFont("Corbel", 60)
+
+    done = False
+    while not done:
+        TEXT_LINE_1 = INSTR_FONT.render("Instructions : ", True, (255, 255, 255))
+        TEXT_LINE_2 = INSTR_FONT.render("Instructions : ", True, (255, 255, 255))
+        TEXT_LINE_3 = INSTR_FONT.render("Instructions : ", True, (255, 255, 255))
+        TEXT_LINE_4 = INSTR_FONT.render("Instructions : ", True, (255, 255, 255))
+        TEXT_LINE_5 = INSTR_FONT.render("Instructions : ", True, (255, 255, 255))
+
+        screen.blit(TEXT_LINE_1, (20, 20))
+        screen.blit(TEXT_LINE_2, (20, 80))
+        screen.blit(TEXT_LINE_3, (20, 140))
+        screen.blit(TEXT_LINE_4, (20, 200))
+        screen.blit(TEXT_LINE_5, (20, 260))
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                done = True
+                pygame.quit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    done = True
+                    pygame.quit()
+                if event.key == pygame.K_RETURN:
+                    login()
+                    pygame.quit()
+
+        pygame.display.update()
 
 def COLOUR_SELECT():
     """
@@ -439,7 +470,7 @@ def main():
 
                     done = True
                     screen.fill((0, 175, 0))
-                    login()
+                    instructions()
                     break
 
             if 895 <= mouse[0] <= 1000 and 590 <= mouse[1] <= 650:
