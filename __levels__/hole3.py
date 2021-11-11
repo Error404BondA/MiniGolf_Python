@@ -2,7 +2,6 @@
 This is Level 3 of MiniGolf.
 """
 import math
-import os
 import time
 import pygame
 from __levels__.setup import Ball
@@ -10,8 +9,8 @@ from __levels__.hole4_1 import hole4_1
 from __levels__.physics import obstacle_create, obstacle_collide
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound(r"Media/BALL_FALL_SOUNDS.wav")
 
 
 def hole3(obj1, cursor1, Strokes1, user_text1):
@@ -50,30 +49,6 @@ def hole3(obj1, cursor1, Strokes1, user_text1):
                 screen4.blit(text31, (710, 270))
                 screen4.blit(text32, (800, 450))
                 screen4.blit(text33, (630, 600))
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    file = open("Database\\Data.csv", "r+")
-                    temp = open("Database\\Temp.csv", "w")
-                    reader = csv.reader(file)
-                    writer = csv.writer(temp)
-                    for row in reader:
-                        try:
-                            if (
-                                row[0].strip().upper()
-                                == user_text.strip().strip().upper()
-                            ):
-                                row = row[0:2:] + ["hole4_1"] + [tup] + [Strokes]
-                            writer.writerow(row)
-                        except IndexError:
-                            continue
-                        except:
-                            break
-                    file.close()
-                    temp.close()
-                    os.remove("Database\\Data.csv")
-                    os.rename("Database\\Temp.csv", "Database\\Data.csv")
-                    pygame.quit()
-                    hole4_1(user_text.strip(), Strokes)
-                    done = True
                 if event.type == pygame.QUIT:
                     done = True
             pygame.display.flip()
@@ -278,7 +253,7 @@ def hole3(obj1, cursor1, Strokes1, user_text1):
                                     BALL_FALL_SOUND.play()
 
                                     sql = (
-                                        "update data set Current_Strokes = {},"
+                                        "update Data set Current_Strokes = {},"
                                         " Hole = 'hole4_1' where Name = '{}'".format(
                                             Strokes, user_text.strip()
                                         )

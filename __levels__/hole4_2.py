@@ -10,8 +10,8 @@ from __levels__.physics import obstacle_create, obstacle_collide
 
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound(r"Media/BALL_FALL_SOUNDS.wav")
 
 
 def hole4_2(obj1, cursor1, Strokes1, user_text1):
@@ -231,7 +231,7 @@ def hole4_2(obj1, cursor1, Strokes1, user_text1):
                                     BALL_FALL_SOUND.play()
 
                                     sql = (
-                                        "update data set Current_Strokes = {},"
+                                        "update Data set Current_Strokes = {},"
                                         " Hole = 'hole4_3' where Name = '{}'".format(
                                             Strokes, user_text.strip()
                                         )

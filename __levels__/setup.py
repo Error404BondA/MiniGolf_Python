@@ -84,7 +84,7 @@ class Ball:
         """
         This is the function that plots the ball and returns the object.
         """
-        sql = "select R,G,B from data where Name = '{}'".format(user_text.strip())
+        sql = "select R,G,B from Data where Name = '{}'".format(user_text.strip())
         cursor.execute(sql)
         ret = cursor.fetchall()[0]
         ball = pygame.draw.circle(screen, ret, t, Ball.radius())

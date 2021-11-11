@@ -16,13 +16,16 @@ path = str(os.getcwd().encode("UTF-8"))
 path = path[path.find("Users") + 7 : :]
 path = path[0 : path.find("\\") :]
 if path == "sathy":
+    user = "root"
     PWD = "Sathyapramodh@1231123"
 elif path == "Akash":
+    user = "root"
     PWD = "#1Ndr0med1_"
 else:
-    PWD = "root"
+    user = "pramodhsathya"
+    PWD = "Sathyapramodh@1231123"
 
-obj = m.connect(host="localhost", user="root", password=PWD, db="Project")
+obj = m.connect(host="localhost", user=user, password=PWD, db="Project")
 
 cursor = obj.cursor()
 sql1 = (
@@ -290,7 +293,7 @@ def leaderboard():
     This is meant for users who have already played the game.
     """
     global cursor, screen_login, smallfont
-    sql = "select * from data order by Strokes"
+    sql = "select * from Data order by Strokes"
     cursor.execute(sql)
     data = cursor.fetchall()
     k = 160
@@ -346,7 +349,7 @@ def login():
             if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
                 if user_text.strip():
                     flag = 0
-                    sql = "select Name from data"
+                    sql = "select Name from Data"
                     cursor.execute(sql)
                     names = cursor.fetchall()
                     if (user_text.strip(),) in names:
@@ -370,7 +373,7 @@ def login():
                                     done1 = True
                                     R, G, B = COLOUR_SELECT()
                                     sql = (
-                                        "insert into data"
+                                        "insert into Data"
                                         " values('{}',0,game,{},{},{},0)".format(
                                             user_text.strip(), R, G, B
                                         )
@@ -407,7 +410,7 @@ def login():
                                     done = True
                                     done1 = True
                                     sql = (
-                                        "select Hole,Current_Strokes from data where"
+                                        "select Hole,Current_Strokes from Data where"
                                         " Name = '{}'".format(user_text.strip())
                                     )
                                     cursor.execute(sql)

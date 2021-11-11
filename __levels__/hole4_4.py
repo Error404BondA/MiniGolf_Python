@@ -9,8 +9,8 @@ from __levels__.setup import Ball
 from __levels__.physics import obstacle_create, obstacle_collide
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound(r"Media/BALL_FALL_SOUNDS.wav")
 
 P = [(150, 540), (1770, 540)]
 
@@ -231,7 +231,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                 if ball.colliderect(hole):
                                     BALL_FALL_SOUND.play()
                                     sql = (
-                                        "select Strokes from data where"
+                                        "select Strokes from Data where"
                                         " Name = '{}'".format(user_text.strip())
                                     )
                                     cursor.execute(sql)
@@ -241,7 +241,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                         and high_score[0][0] != 0
                                     ):
                                         sql = (
-                                            "update data set"
+                                            "update Data set"
                                             " Current_Strokes = {},Hole ="
                                             " 'DONE' where Name = '{}'".format(
                                                 Strokes, user_text.strip()
@@ -251,7 +251,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                                         obj.commit()
                                     else:
                                         sql = (
-                                            "update data set"
+                                            "update Data set"
                                             " Current_Strokes = {},Hole ="
                                             " 'DONE', Strokes = {} where"
                                             " Name = '{}'".format(
