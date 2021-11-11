@@ -95,7 +95,13 @@ def game(screen2, balls):
             v = 2
             ph -= v * sin
             pk += v * cos
-            plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
+            plot(
+                screen2,
+                Strokes,
+                lineplot=True,
+                h=ph,
+                k=pk,
+            )
 
             theta += v / 150
 
@@ -106,7 +112,13 @@ def game(screen2, balls):
             endph = ph
             endpk = pk
 
-            plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
+            plot(
+                screen2,
+                Strokes,
+                lineplot=True,
+                h=endph,
+                k=endpk,
+            )
 
             if endph > ball.x and endpk > ball.y:
                 tanendtheta = (endpk - ball.y) / (endph - ball.x)
@@ -128,7 +140,13 @@ def game(screen2, balls):
             v = -2
             ph -= v * sin
             pk += v * cos
-            plot(screen2, Strokes, lineplot=True, h=ph, k=pk, colour="W")
+            plot(
+                screen2,
+                Strokes,
+                lineplot=True,
+                h=ph,
+                k=pk,
+            )
 
             theta += v / 150
 
@@ -139,7 +157,13 @@ def game(screen2, balls):
             endph = ph
             endpk = pk
 
-            plot(screen2, Strokes, lineplot=True, h=endph, k=endpk, colour="W")
+            plot(
+                screen2,
+                Strokes,
+                lineplot=True,
+                h=endph,
+                k=endpk,
+            )
 
             if endph > ball.x and endpk < ball.y:
                 tanendtheta = (ball.y - endpk) / (endph - ball.x)
@@ -321,54 +345,49 @@ def game(screen2, balls):
                     break
             break
 
-    def plot(screen2, Strokes, lineplot, h, k):
-        """
-        This is a function that plots objects on the screen.
-        """
-        screen2.fill((0, 175, 0))
 
-        global left, lower, upper, right
-        left = pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left boundary
-        lower = pygame.draw.rect(
-            screen2, (0, 0, 0), [30, 1050, 1870, 10]
-        )  # Lower boundary
-        upper = pygame.draw.rect(
-            screen2, (0, 0, 0), [30, 30, 1860, 10]
-        )  # Upper boundary
-        right = pygame.draw.rect(
-            screen2, (0, 0, 0), [1890, 30, 10, 1020]
-        )  # Right boundary
+def plot(screen2, Strokes, lineplot, h, k):
+    """
+    This is a function that plots objects on the screen.
+    """
+    screen2.fill((0, 175, 0))
 
-        stroke_text = Strokes_font.render(
-            "Strokes : " + str(Strokes), True, (255, 255, 255)
-        )
-        screen2.blit(stroke_text, (880, 0))
+    global left, lower, upper, right
+    left = pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 10, 1030])  # Left boundary
+    lower = pygame.draw.rect(screen2, (0, 0, 0), [30, 1050, 1870, 10])  # Lower boundary
+    upper = pygame.draw.rect(screen2, (0, 0, 0), [30, 30, 1860, 10])  # Upper boundary
+    right = pygame.draw.rect(screen2, (0, 0, 0), [1890, 30, 10, 1020])  # Right boundary
 
-        global Ob1, Ob2, Ob3, Ob4, mybox
-        Ob1 = pygame.draw.rect(screen2, (0, 0, 0), (500, 390, 80, 300))
+    stroke_text = Strokes_font.render(
+        "Strokes : " + str(Strokes), True, (255, 255, 255)
+    )
+    screen2.blit(stroke_text, (880, 0))
 
-        Ob2 = pygame.draw.rect(screen2, (0, 0, 0), (750, 100, 300, 80))
+    global Ob1, Ob2, Ob3, Ob4, mybox
+    Ob1 = pygame.draw.rect(screen2, (0, 0, 0), (500, 390, 80, 300))
 
-        Ob3 = pygame.draw.rect(screen2, (0, 0, 0), (800, 750, 80, 300))
+    Ob2 = pygame.draw.rect(screen2, (0, 0, 0), (750, 100, 300, 80))
 
-        Ob4 = pygame.draw.rect(screen2, (0, 0, 0), (1200, 450, 300, 300))
+    Ob3 = pygame.draw.rect(screen2, (0, 0, 0), (800, 750, 80, 300))
 
-        global Ob_bounds
-        Ob_bounds = obstacle_create(Ob1, Ob2, Ob3, Ob4)
+    Ob4 = pygame.draw.rect(screen2, (0, 0, 0), (1200, 450, 300, 300))
 
-        if condition == True:
-            mybox = pygame.draw.rect(screen2, (150, 0, 150), (1050, 250, 150, 150))
+    global Ob_bounds
+    Ob_bounds = obstacle_create(Ob1, Ob2, Ob3, Ob4)
 
-        pygame.draw.circle(screen2, (255, 255, 255), (ball.x, ball.y), 10)
+    if condition == True:
+        mybox = pygame.draw.rect(screen2, (150, 0, 150), (1050, 250, 150, 150))
 
-        global hole
-        hole = pygame.draw.circle(screen2, (0, 0, 0), (1770, 540), 20)
-        pygame.draw.circle(screen2, tup, (ball.x, ball.y), Ball.radius())
+    pygame.draw.circle(screen2, (255, 255, 255), (ball.x, ball.y), 10)
 
-        if lineplot == True and len(balls) == 1:
-            pygame.draw.line(screen2, (255, 255, 255), (ball.x, ball.y), (h, k))
+    global hole
+    hole = pygame.draw.circle(screen2, (0, 0, 0), (1770, 540), 20)
+    pygame.draw.circle(screen2, tup, (ball.x, ball.y), Ball.radius())
 
-        pygame.display.update()
+    if lineplot == True and len(balls) == 1:
+        pygame.draw.line(screen2, (255, 255, 255), (ball.x, ball.y), (h, k))
+
+    pygame.display.update()
 
 
 def play(obj1, cursor1, Strokes1, user_text1):
@@ -416,7 +435,7 @@ def play(obj1, cursor1, Strokes1, user_text1):
 
                 ab = ball.x + 150
 
-                plot(screen2, Strokes, lineplot=False, h=ab, k=ball.y, colour="W")
+                plot(screen2, Strokes, lineplot=False, h=ab, k=ball.y)
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     count1 += 1
@@ -424,7 +443,7 @@ def play(obj1, cursor1, Strokes1, user_text1):
             else:
                 if count3 == 0:
                     ab = ball.x + 150
-                    plot(screen2, Strokes, lineplot=True, h=ab, k=ball.y, colour="W")
+                    plot(screen2, Strokes, lineplot=True, h=ab, k=ball.y)
                     count3 += 1
 
                     game(screen2, balls)

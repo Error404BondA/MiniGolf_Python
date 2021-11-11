@@ -452,7 +452,7 @@ def hole3(obj1, cursor1, Strokes1, user_text1):
                         plot(screen3, Strokes, lineplot=True, h=ab, k=ball.y)
                         count3 += 1
 
-                        game(screen3, balls, event)
+                        game(screen3, balls)
 
                         if balls == []:
                             done = True
