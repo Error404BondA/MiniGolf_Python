@@ -374,7 +374,7 @@ def login():
                                     R, G, B = COLOUR_SELECT()
                                     sql = (
                                         "insert into Data"
-                                        " values('{}',0,game,{},{},{},0)".format(
+                                        " values('{}',0,'game',{},{},{},0)".format(
                                             user_text.strip(), R, G, B
                                         )
                                     )
