@@ -42,6 +42,7 @@ smallfont = pygame.font.SysFont("Corbel", 45)
 text1 = smallfont.render("< Play >", True, (255, 255, 255))
 text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
+
 def instructions():
     """
     This is the function that displays the instructions.
@@ -79,6 +80,7 @@ def instructions():
                     pygame.quit()
 
         pygame.display.update()
+
 
 def COLOUR_SELECT():
     """

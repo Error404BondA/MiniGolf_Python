@@ -311,7 +311,7 @@ def hole4_4(obj1, cursor1, Strokes1, user_text1):
                         break
                 break
 
-    def plot(screen3, Strokes, lineplot, h, k, colour):
+    def plot(screen3, Strokes, lineplot, h, k):
         """
         This is a function that plots the necessary objects.
         """
