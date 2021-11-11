@@ -3,15 +3,14 @@ This is Level 2 of MiniGolf.
 """
 import math
 import time
-import os
 import pygame
 from __levels__.setup import Ball
 from __levels__.hole3 import hole3
 from __levels__.physics import obstacle_create, obstacle_collide
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound(r"Media/BALL_FALL_SOUNDS.wav")
 
 
 def hole2(obj1, cursor1, Strokes1, user_text1):
@@ -52,31 +51,6 @@ def hole2(obj1, cursor1, Strokes1, user_text1):
                 screen5.blit(text31, (710, 270))
                 screen5.blit(text32, (800, 450))
                 screen5.blit(text33, (630, 600))
-
-                if event2.type == pygame.MOUSEBUTTONDOWN:
-                    file = open("Database\\Data.csv", "r+")
-                    temp = open("Database\\Temp.csv", "w")
-                    reader = csv.reader(file)
-                    writer = csv.writer(temp)
-                    for row in reader:
-                        try:
-                            if (
-                                row[0].strip().upper()
-                                == user_text.strip().strip().upper()
-                            ):
-                                row = row[0:2:] + ["hole3"] + [tup] + [Strokes]
-                            writer.writerow(row)
-                        except IndexError:
-                            continue
-                        except:
-                            break
-                    file.close()
-                    temp.close()
-                    os.remove("Database\\Data.csv")
-                    os.rename("Database\\Temp.csv", "Database\\Data.csv")
-                    pygame.quit()
-                    hole3(user_text.strip(), Strokes)
-                    done = True
 
                 if event2.type == pygame.QUIT:
                     done = True
@@ -281,7 +255,7 @@ def hole2(obj1, cursor1, Strokes1, user_text1):
                                     BALL_FALL_SOUND.play()
 
                                     sql = (
-                                        "update data set Current_Strokes = {},"
+                                        "update Data set Current_Strokes = {},"
                                         " Hole = 'hole3' where Name = '{}'".format(
                                             Strokes, user_text.strip()
                                         )

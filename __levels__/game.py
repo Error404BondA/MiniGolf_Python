@@ -9,8 +9,8 @@ from __levels__.setup import Ball
 from __levels__.physics import obstacle_create, obstacle_collide
 
 pygame.mixer.init()
-BALL_HIT_SOUND = pygame.mixer.Sound("Media\\BALL_HIT_SOUNDS.wav")
-BALL_FALL_SOUND = pygame.mixer.Sound("Media\\BALL_FALL_SOUNDS.wav")
+BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
+BALL_FALL_SOUND = pygame.mixer.Sound(r"Media/BALL_FALL_SOUNDS.wav")
 
 
 def transition():
@@ -271,7 +271,7 @@ def game(screen2, balls):
                                 BALL_FALL_SOUND.play()
 
                                 sql = (
-                                    "update data set Current_Strokes = {},"
+                                    "update Data set Current_Strokes = {},"
                                     " Hole = 'hole2' where Name = '{}'".format(
                                         Strokes, user_text.strip()
                                     )
