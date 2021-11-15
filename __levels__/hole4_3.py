@@ -26,10 +26,6 @@ try:
         balls = []
 
         pygame.init()
-        screen3 = pygame.display.set_mode()
-        pygame.display.toggle_fullscreen()
-        capt = pygame.display.set_caption("MiniGolf!")
-        smallfont = pygame.font.SysFont("Corbel", 45)
 
         Strokes_font = pygame.font.SysFont("Corbel", 40)
 
@@ -67,7 +63,6 @@ try:
             sin = math.sin(theta)
             ph = ball.x + 150
             pk = ball.y
-            count2 = 0
 
             case = 0
             tanendtheta = 0

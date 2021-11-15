@@ -359,14 +359,26 @@ try:
         screen_login.blit(HEADER3, (1670, 160))
         cursor.execute(sql)
         data = cursor.fetchall()
-        k = 210
-        for i in data:
-            l = 70
-            for j in i:
-                elem = smallfont.render(str(j), True, (255, 255, 255))
-                screen_login.blit(elem, (l, k))
-                l += 800
-            k += 50
+        list_of_zeros = []
+        horizontal_count = 210
+        for row in data:
+            vertical_count = 70
+            if row[1] == 0:
+                list_of_zeros.append(row)
+                # vertical_count += 800
+                continue
+            for value in row:
+                elem = smallfont.render(str(value), True, (255, 255, 255))
+                screen_login.blit(elem, (vertical_count, horizontal_count))
+                vertical_count += 800
+            horizontal_count += 50
+        for row in list_of_zeros:
+            vertical_count = 70
+            for value in row:
+                elem = smallfont.render(str(value), True, (255, 255, 255))
+                screen_login.blit(elem, (vertical_count, horizontal_count))
+                vertical_count += 800
+            horizontal_count += 50
 
     def login():
         """

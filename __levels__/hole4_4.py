@@ -8,6 +8,7 @@ try:
     import pygame
     from __levels__.setup import Ball
     from __levels__.physics import obstacle_create, obstacle_collide
+    from __levels__.thank_you import thank_you
 
     pygame.mixer.init()
     BALL_HIT_SOUND = pygame.mixer.Sound(r"Media/BALL_HIT_SOUNDS.wav")
@@ -66,7 +67,6 @@ try:
             sin = math.sin(theta)
             ph = ball.x + 150
             pk = ball.y
-            count2 = 0
 
             case = 0
             tanendtheta = 0
@@ -274,6 +274,7 @@ try:
                                             cursor.execute(sql)
                                             obj.commit()
                                         balls.clear()
+                                        thank_you()
                                         break
 
                                     else:
@@ -323,8 +324,8 @@ try:
 
                                     u -= a
                             if event1.type == pygame.QUIT:
-                                done = True
-
+                                pygame.quit()
+                                break
                         i = i + t
                         if flag == 1:
                             break
@@ -470,6 +471,7 @@ try:
 
                     if event.type == pygame.QUIT:
                         done = True
+                        pygame.quit()
                 if 1880 <= mouse[0] <= 1920 and 0 <= mouse[1] <= 40:
                     plot(screen3, Strokes, lineplot=False, h=0, k=0)
             pygame.quit()

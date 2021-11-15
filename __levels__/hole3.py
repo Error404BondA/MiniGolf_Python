@@ -379,16 +379,10 @@ try:
             screen3.blit(level_displayer, (30, 0))
 
             # obstacles for hole 3
-            global Ob1, Ob2, Ob3, Ob4, Ob5, mybox
+            global Ob1, Ob4, Ob5, mybox
             Ob1 = pygame.draw.rect(
                 screen3, (0, 0, 0), (340, 240, 1240, 600)
             )  # big rectangle
-
-            Ob2 = pygame.draw.rect(screen3, (0, 0, 0), (160, 510, 60, 60))  # left small
-
-            Ob3 = pygame.draw.rect(
-                screen3, (0, 0, 0), (1700, 510, 60, 60)
-            )  # right small
 
             Ob4 = pygame.draw.rect(
                 screen3, (0, 0, 0), (810, 132.5, 300, 15)
@@ -399,7 +393,7 @@ try:
             )  # lower big
 
             global Ob_bounds
-            Ob_bounds = obstacle_create(Ob1, Ob2, Ob3, Ob4, Ob5)
+            Ob_bounds = obstacle_create(Ob1, Ob4, Ob5)
 
             global hole
             hole = pygame.draw.circle(screen3, (0, 0, 0), (1780, 990), 20)
