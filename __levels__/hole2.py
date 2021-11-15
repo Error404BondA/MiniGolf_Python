@@ -367,9 +367,9 @@ try:
             global Ob1, Ob2, Ob3
             Ob1 = pygame.draw.rect(screen3, (0, 0, 0), (400, 400, 250, 250))  # leftmost
 
-            Ob2 = pygame.draw.rect(screen3, (0, 0, 0), (900, 40, 700, 430))  # upper
+            Ob2 = pygame.draw.rect(screen3, (0, 0, 0), (900, 40, 300, 400))  # upper
 
-            Ob3 = pygame.draw.rect(screen3, (0, 0, 0), (900, 580, 700, 490))  # lower
+            Ob3 = pygame.draw.rect(screen3, (0, 0, 0), (1300, 610, 300, 450))  # lower
 
             global Ob_bounds
             Ob_bounds = obstacle_create(Ob1, Ob2, Ob3)

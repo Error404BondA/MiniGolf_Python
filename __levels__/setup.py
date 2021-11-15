@@ -41,11 +41,11 @@ try:
                 T1 = math.floor(T)
 
                 if T1 in L1 or T1 in L4:
-                    u, a = 15, 0.2
+                    u, a = 15, 0.1
                 if T1 in L2 or T1 in L5:
-                    u, a = 11, 0.2
+                    u, a = 11, 0.1
                 if T1 in L3 or T1 in L6:
-                    u, a = 8, 0.2
+                    u, a = 8, 0.1
 
             else:
 
@@ -53,23 +53,23 @@ try:
                 l = random.choice(L)
                 if l == L[0]:
                     u += 10
-                    a = 0.2
+                    a = 0.1
 
                 elif l == L[1]:
                     u += 7
-                    a = 0.2
+                    a = 0.1
 
                 elif l == L[2]:
                     u -= 3
-                    a = 0.2
+                    a = 0.1
 
                 elif l == L[3]:
                     u -= 5
-                    a = 0.2
+                    a = 0.1
 
                 else:
                     u -= u
-                    a = 0.2
+                    a = 0.1
 
             return u, a
 

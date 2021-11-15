@@ -367,6 +367,8 @@ try:
             "Strokes : " + str(Strokes), True, (255, 255, 255)
         )
         screen2.blit(stroke_text, (880, 0))
+        level_displayer = Strokes_font.render("Level :- Level 1", True, (255, 255, 255))
+        screen2.blit(level_displayer, (30, 0))
 
         global Ob1, Ob2, Ob3, Ob4, mybox
         Ob1 = pygame.draw.rect(screen2, (0, 0, 0), (500, 390, 80, 300))
