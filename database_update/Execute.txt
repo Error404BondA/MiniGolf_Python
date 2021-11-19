@@ -1,2 +1,0 @@
-delete from Data where Name <> "The Devs";
-update data set Strokes = 20, Current_Strokes = 31 where Name = "The Devs";
