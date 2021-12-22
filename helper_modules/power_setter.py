@@ -30,31 +30,31 @@ def move(self_obj, time_of_click, initial_velocity=0, has_hit_mystery_box=False)
         floor_value = math.floor(time_of_click)
 
         if floor_value in self_obj.first_AP or floor_value in self_obj.fourth_AP:
-            initial_velocity, deceleration = 15, 0.2
+            initial_velocity, deceleration = 15, 0.1
         if floor_value in self_obj.second_AP or floor_value in self_obj.fifth_AP:
-            initial_velocity, deceleration = 11, 0.2
+            initial_velocity, deceleration = 11, 0.1
         if floor_value in self_obj.third_AP or floor_value in self_obj.sixth_AP:
-            initial_velocity, deceleration = 8, 0.2
+            initial_velocity, deceleration = 8, 0.1
     else:
         list_of_choices = ["Very Fast", "Fast", "Slow", "Very Slow", "Stop"]
         choice = random.choice(list_of_choices)
         if choice == list_of_choices[0]:
             initial_velocity += 10
-            deceleration = 0.2
+            deceleration = 0.1
 
         elif choice == list_of_choices[1]:
             initial_velocity += 7
-            deceleration = 0.2
+            deceleration = 0.1
 
         elif choice == list_of_choices[2]:
             initial_velocity -= 3
-            deceleration = 0.2
+            deceleration = 0.1
 
         elif choice == list_of_choices[3]:
             initial_velocity -= 5
-            deceleration = 0.2
+            deceleration = 0.1
 
         else:
-            initial_velocity -= initial_velocity
-            deceleration = 0.2
+            initial_velocity = 0
+            deceleration = 0.1
     return initial_velocity, deceleration

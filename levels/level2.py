@@ -11,7 +11,6 @@ from levels.level3 import level3_play
 class Level2:
     def __init__(
         self,
-        screen,
         ball_colour,
         ball_position,
         user_text,
@@ -28,7 +27,6 @@ class Level2:
         self.HEADING_FONT = heading_font
         self.plot_line = False
         self.plot_power_bar = False
-        self.plot_mystery_box = True
         self.strokes = strokes
         self.ball_radius = 10
         self.ball_position = ball_position
@@ -39,6 +37,7 @@ class Level2:
         self.user_text = user_text
         self.cursor = cursor
         self.obj = obj
+        self.case = 0
 
     def create_objects(self):
         self.obstacles = []
@@ -150,6 +149,9 @@ class Level2:
                         self.ball_position[1] - self.line_endpoint_y
                     ) / (self.line_endpoint_x - self.ball_position[0])
                     self.case = 1
+                else:
+                    self.tan_of_angle = 0
+                    self.case = 0
             if key[pygame.K_a]:
                 velocity_of_motion = -2
                 self.line_endpoint_x -= velocity_of_motion * sine_angle
@@ -194,6 +196,9 @@ class Level2:
                         self.ball_position[1] - self.line_endpoint_y
                     ) / (self.line_endpoint_x - self.ball_position[0])
                     self.case = 1
+                else:
+                    self.tan_of_angle = 0
+                    self.case = 0
             if key[pygame.K_SPACE]:
                 self.plot_line = False
                 return None
@@ -209,12 +214,12 @@ class Level2:
         while True:
             if self.y_of_upper_line == 1040:
                 pygame.draw.rect(screen, (0, 0, 0), [5, 840, 20, 200])
-                self.velocity_of_power_bar = -0.75
+                self.velocity_of_power_bar = -0.5
                 self.case_for_power_bar = 1
                 pygame.display.update()
             if self.y_of_upper_line == 840:
                 pygame.draw.rect(screen, (0, 0, 0), [5, 840, 20, 200])
-                self.velocity_of_power_bar = 0.75
+                self.velocity_of_power_bar = 0.5
                 self.case_for_power_bar = 2
                 pygame.display.update()
             if self.case_for_power_bar == 1:
@@ -260,7 +265,7 @@ class Level2:
             self.ball_position[0] += velocity_x - deceleration_x / 2
         if self.case == 1:
             self.ball_position[0] += velocity_x - deceleration_x / 2
-            self.ball_position[1] -= velocity_x - deceleration_y / 2
+            self.ball_position[1] -= velocity_y - deceleration_y / 2
         elif self.case == 2:
             self.ball_position[0] -= velocity_x - deceleration_x / 2
             self.ball_position[1] -= velocity_y - deceleration_y / 2
@@ -428,7 +433,6 @@ def level2_play(obj, cursor, Strokes, user_text):
     SCREEN.fill((0, 175, 0))
     ball_colour, ball_position = get_ball_properties(obj, cursor, user_text)
     level2_obj = Level2(
-        SCREEN,
         ball_colour,
         ball_position,
         user_text,

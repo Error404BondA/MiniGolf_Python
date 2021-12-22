@@ -11,7 +11,6 @@ from levels.level4_1 import level4_1_play
 class Level3:
     def __init__(
         self,
-        screen,
         ball_colour,
         ball_position,
         user_text,
@@ -25,10 +24,12 @@ class Level3:
             (810, 132.5, 300, 15),
             (810, 932.5, 300, 15),
         ]
+        self.mystery_box_position = (680,950,90,90)
+        self.mystery_box_colour = (0,200,200)
+        self.plot_mystery_box = True
         self.HEADING_FONT = heading_font
         self.plot_line = False
         self.plot_power_bar = False
-        self.plot_mystery_box = True
         self.strokes = strokes
         self.ball_radius = 10
         self.ball_position = ball_position
@@ -39,6 +40,7 @@ class Level3:
         self.user_text = user_text
         self.cursor = cursor
         self.obj = obj
+        self.case = 0
 
     def create_objects(self):
         self.obstacles = []
@@ -54,6 +56,8 @@ class Level3:
 
     def plot_screen(self, screen):
         screen.fill((0, 175, 0))
+        if self.plot_mystery_box:
+            self.mystery_box = pygame.draw.rect(screen,self.mystery_box_colour,self.mystery_box_position)
         for obstacle in self.obstacles:
             pygame.draw.rect(
                 screen, (0, 0, 0), (obstacle.x, obstacle.y, obstacle.w, obstacle.h)
@@ -150,6 +154,9 @@ class Level3:
                         self.ball_position[1] - self.line_endpoint_y
                     ) / (self.line_endpoint_x - self.ball_position[0])
                     self.case = 1
+                else:
+                    self.tan_of_angle = 0
+                    self.case = 0
             if key[pygame.K_a]:
                 velocity_of_motion = -2
                 self.line_endpoint_x -= velocity_of_motion * sine_angle
@@ -194,6 +201,9 @@ class Level3:
                         self.ball_position[1] - self.line_endpoint_y
                     ) / (self.line_endpoint_x - self.ball_position[0])
                     self.case = 1
+                else:
+                    self.tan_of_angle = 0
+                    self.case = 0
             if key[pygame.K_SPACE]:
                 self.plot_line = False
                 return None
@@ -206,12 +216,12 @@ class Level3:
         while True:
             if self.y_of_upper_line == 1040:
                 pygame.draw.rect(screen, (0, 0, 0), [5, 840, 20, 200])
-                self.velocity_of_power_bar = -0.75
+                self.velocity_of_power_bar = -0.5
                 self.case_for_power_bar = 1
                 pygame.display.update()
             if self.y_of_upper_line == 840:
                 pygame.draw.rect(screen, (0, 0, 0), [5, 840, 20, 200])
-                self.velocity_of_power_bar = 0.75
+                self.velocity_of_power_bar = 0.5
                 self.case_for_power_bar = 2
                 pygame.display.update()
             if self.case_for_power_bar == 1:
@@ -257,7 +267,7 @@ class Level3:
             self.ball_position[0] += velocity_x - deceleration_x / 2
         if self.case == 1:
             self.ball_position[0] += velocity_x - deceleration_x / 2
-            self.ball_position[1] -= velocity_x - deceleration_y / 2
+            self.ball_position[1] -= velocity_y - deceleration_y / 2
         elif self.case == 2:
             self.ball_position[0] -= velocity_x - deceleration_x / 2
             self.ball_position[1] -= velocity_y - deceleration_y / 2
@@ -271,12 +281,12 @@ class Level3:
         return velocity_x, velocity_y, deceleration_x, deceleration_y
 
     def ball_move(self, screen, initial_velocity, deceleration):
-        sin_angle = (self.tan_of_angle) / (1 + (self.tan_of_angle) ** 2) ** (1 / 2)
-        cos_angle = (1) / (1 + (self.tan_of_angle) ** 2) ** (1 / 2)
-        velocity_y = initial_velocity * sin_angle
-        velocity_x = initial_velocity * cos_angle
-        deceleration_x = deceleration * cos_angle
-        deceleration_y = deceleration * sin_angle
+        self.sin_angle = (self.tan_of_angle) / (1 + (self.tan_of_angle) ** 2) ** (1 / 2)
+        self.cos_angle = (1) / (1 + (self.tan_of_angle) ** 2) ** (1 / 2)
+        velocity_y = initial_velocity * self.sin_angle
+        velocity_x = initial_velocity * self.cos_angle
+        deceleration_x = deceleration * self.cos_angle
+        deceleration_y = deceleration * self.sin_angle
         while initial_velocity > 0:
             boolean_list = obstacle_collide(self.obstacle_bounds, self.ball)
             (
@@ -352,6 +362,15 @@ class Level3:
                 self.cursor.execute(sql_query)
                 self.obj.commit()
                 return None, None, None, None, None, None
+        if self.ball.colliderect(self.mystery_box):
+            velocity_of_ball,deceleration = move(self,0,velocity_of_ball,True)
+            velocity_x = velocity_of_ball*self.cos_angle
+            velocity_y = velocity_of_ball*self.sin_angle
+            deceleration_x = deceleration*self.cos_angle
+            deceleration_y = deceleration*self.sin_angle
+            self.plot_mystery_box = False
+            self.mystery_box = (1930,1090,20,20)
+
         if self.ball.colliderect(self.left):
             velocity_x = -velocity_x
             deceleration_x = -deceleration_x
@@ -425,7 +444,6 @@ def level3_play(obj, cursor, Strokes, user_text):
     SCREEN.fill((0, 175, 0))
     ball_colour, ball_position = get_ball_properties(obj, cursor, user_text)
     level3_obj = Level3(
-        SCREEN,
         ball_colour,
         ball_position,
         user_text,
