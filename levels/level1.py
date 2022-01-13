@@ -2,21 +2,21 @@
 This is the Level1 module of MiniGolf.
 
 If you want the full experience of the game,
-try executing start.py located in 'MiniGolf/',
+try executing start.py located in 'MiniGolf',
 with:
     If you are using python3.x:
-        python3 <path to MiniGolf folder>/MiniGolf/start.py
+        $ python3 <absolute path to MiniGolf folder>/start.py
     If you are using python2.x:
-        python <path to MiniGolf folder>/MiniGolf/start.py
+        $ python <absolute path to MiniGolf folder>/start.py
 
-Or see the documentation under 'MiniGolf/start.py' to get more information.
+Or see the documentation under 'start.py' to get more information.
 
 Type in help(<Definition>) to get the full documentation of any definition.
 
 Remember :
 This module is assumed to be imported from
 'MiniGolf/' directory. So if you get any import errors,
-Please make sure that your current directory 'MiniGolf/' and then try
+Please make sure that your current directory is 'MiniGolf' and then try
 importing this module.
 
 Dependencies imported here:
@@ -41,9 +41,8 @@ from levels.level2 import level2_play
 
 class Level1:
     """
-    This class defines and manages all the core functionalities
+    Defines and manages all the core functionalities
     of Level1 of MiniGolf.
-
     """
 
     def __init__(
