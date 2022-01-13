@@ -54,10 +54,7 @@ from levels.level1 import level1_play
 path = os.getcwd()
 path = path[path.find("Users") + 7 : :]
 path = path[0 : path.find("\\") :]
-if path == "sathy":
-    user = "root"
-    PWD = "Sathyapramodh@1231123"
-elif path == "Akash":
+if path == "Akash":
     user = "root"
     PWD = "#1Ndr0med1_"
 else:
