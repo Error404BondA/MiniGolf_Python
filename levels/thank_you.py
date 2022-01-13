@@ -1,7 +1,22 @@
+"""
+This is the module that displays the thank you screen
+in MiniGolf.
+
+For the full experience of the game, refer to the
+documentation under 'start.py' to see how to do it.
+
+Dependencies imported here:
+    pygame
+"""
 import pygame
 
 
 def thank_you():
+    """
+    Initializes the screen and displays the thank you screen.
+    Returns None.
+    """
+    # Initializations.
     pygame.init()
     SCREEN = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -11,6 +26,8 @@ def thank_you():
     done = False
     message_x = 960 - THANK_YOU_MESSAGE.get_width() // 2
     message_y = 540 - THANK_YOU_MESSAGE.get_height() // 2
+
+    # Dynamic Rendering.
     while not done:
         SCREEN.blit(THANK_YOU_MESSAGE, (message_x, message_y))
         for event in pygame.event.get():
