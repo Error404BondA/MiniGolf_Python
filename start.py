@@ -1,6 +1,43 @@
 """
-This is the starting screen of MiniGolf.
+This is the module for the starting screen of MiniGolf.
+
+Pre-requisites:
+    - python (3.x is preferred)
+    - pygame (the version that comes with pip install)
+    - mysql-connector-python (installation instructions given below)
+    - a running mysql database with the name "Project"
+
+    For installation instructions of all these above listed modules,
+    refer your OS's documentation.(Or just google :D).
+
+Running the game:
+    After ensuring that all the pre-requisites are met,
+    open a terminal/command prompt and execute:
+        $ cd <absolute path to MiniGolf folder>
+        If you are using python3.x:
+           $ python3 start.py
+        If you are using python2.x:
+           $ python start.py
+
+    A fresh pygame screen should open up and you are all ready to go :).
+
+To get the documentation for any definition type help(<Definition>) in REPL mode
+(or interactive mode) after importing the necassary module.
+
+Dependencies imported here:
+    sys
+    os
+    mysql.connector
+    pygame
+    levels.level4_4
+    levels.level4_3
+    levels.level4_2
+    levels.level4_1
+    levels.level3
+    levels.level2
+    levels.level1
 """
+# imports
 import sys
 import os
 from mysql import connector as m
@@ -13,7 +50,8 @@ from levels.level3 import level3_play
 from levels.level2 import level2_play
 from levels.level1 import level1_play
 
-path = str(os.getcwd().encode("UTF-8"))
+# Connecting to the mysqldb and creating a new table
+path = os.getcwd()
 path = path[path.find("Users") + 7 : :]
 path = path[0 : path.find("\\") :]
 if path == "sathy":
@@ -36,10 +74,11 @@ sql1 = (
 cursor.execute(sql1)
 obj.commit()
 
+# pygame initializations
 pygame.init()
 screen = pygame.display.set_mode()
 pygame.display.toggle_fullscreen()
-capt = pygame.display.set_caption("MiniGolf!")
+pygame.display.set_caption("MiniGolf!")
 
 smallfont = pygame.font.SysFont("Corbel", 45)
 
@@ -49,8 +88,10 @@ text2 = smallfont.render("< Close >", True, (255, 255, 255))
 
 def instructions():
     """
-    This is the function that displays the instructions.
+    Displays the instructions to use MiniGolf.
+    Returns None.
     """
+    # Initializations
     screen = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
 
@@ -104,7 +145,7 @@ def instructions():
         True,
         (255, 255, 255),
     )
-
+    # Dynamic Rendering
     done = False
     while not done:
         heading_width = HEADING_LINE.get_width()
@@ -137,9 +178,11 @@ def instructions():
 
 def COLOUR_SELECT():
     """
-    This is a function that blits the ball colors list on the screen.
-    The user can select the color they like and proceed.
+    Manages and displays a list of colours for the user to select from.
+    This selected colour is stored in the database and can never be changed.
+    Returns a tuple.
     """
+    # Initializations
     color = ()
 
     screen_colour = pygame.display.set_mode()
@@ -174,6 +217,7 @@ def COLOUR_SELECT():
         "BLUE_LIGHT",
     ]
 
+    # Dynamic Rendering.
     for i in range(len(L)):
 
         x = 640
@@ -347,9 +391,11 @@ def COLOUR_SELECT():
 
 def leaderboard():
     """
-    This is a function that displays the leaderboard on the screen.
-    This is meant for users who have already played the game.
+    Displays the leaderboard.
+    Displayed only for users who have played the game atleast once.
+    Returns None.
     """
+    # Initializations.
     global cursor, screen_login, smallfont
     sql = "select * from Data order by Strokes"
     HEADER1 = smallfont.render("Name", True, (255, 255, 255))
@@ -362,11 +408,12 @@ def leaderboard():
     data = cursor.fetchall()
     list_of_zeros = []
     horizontal_count = 210
+
+    # Dynamic Rendering.
     for row in data:
         vertical_count = 70
         if row[1] == 0:
             list_of_zeros.append(row)
-            # vertical_count += 800
             continue
         for value in row:
             elem = smallfont.render(str(value), True, (255, 255, 255))
@@ -384,8 +431,10 @@ def leaderboard():
 
 def login():
     """
-    This is a function that displays the login screen.
+    Displays the login screen.
+    Returns None.
     """
+    # Initializations.
     global screen_login, smallfont2, user_text
     screen_login = pygame.display.set_mode()
     pygame.display.toggle_fullscreen()
@@ -394,6 +443,7 @@ def login():
     done = False
     smallfont2 = pygame.font.SysFont("Corbel", 55)
     user_text = ""
+    # Dynamic Rendering.
     while not done:
         mouse = pygame.mouse.get_pos()
         if 1880 <= mouse[0] <= 1920 and 0 <= mouse[1] <= 40:
@@ -422,6 +472,8 @@ def login():
                 screen_login.fill((0, 175, 0))
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 done = True
+
+            # Filtering using data provided by the sql database.
             if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
                 if user_text.strip():
                     flag = 0
@@ -494,7 +546,7 @@ def login():
                                     )
                                     cursor.execute(sql)
                                     levels = cursor.fetchall()
-
+                                    # Filtering based on the data from the database.
                                     for i in levels:
                                         if i[0] == "game" or i[0] == "DONE":
                                             level1_play(
@@ -543,8 +595,10 @@ def login():
 
 def main():
     """
-    This is the main function that loads in all the dependencies.
+    Loads the pygame screen and proceeds with the execution of the game.
+    Returns None.
     """
+    # Initializations.
     done = False
 
     while not done:
