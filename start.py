@@ -62,6 +62,9 @@ else:
         if path == "Akash":
             user = "root"
             PWD = "#1Ndr0med1_"
+        elif path == "anbal":
+            user = "root"
+            PWD = "Strong_pass161"
         else:
             user = "pramodhsathya"
             PWD = "Sathyapramodh@1231123"
