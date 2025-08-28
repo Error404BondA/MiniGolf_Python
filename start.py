@@ -56,18 +56,8 @@ except ModuleNotFoundError:
 else:
     try:
 # Connecting to the mysqldb and creating a new table
-        path = os.getcwd()
-        path = path[path.find("Users") + 7 : :]
-        path = path[0 : path.find("\\") :]
-        if path == "Akash":
-            user = "root"
-            PWD = "#1Ndr0med1_"
-        elif path == "anbal":
-            user = "root"
-            PWD = "Strong_pass161"
-        else:
-            user = "pramodhsathya"
-            PWD = "Sathyapramodh@1231123"
+        user="root"
+        PWD="Strong_pass161"
 
         try:
             obj = m.connect(host="localhost", user=user, password=PWD, db="Project")
